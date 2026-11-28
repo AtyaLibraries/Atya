@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Messaging.InMemory\\src\\InMemory\\InMemory.csproj",
+      "packages\\Messaging.InMemory\\tests\\InMemory.UnitTests\\InMemory.UnitTests.csproj",
+      "packages\\Messaging.InMemory\\samples\\InMemory.Samples.Console\\InMemory.Samples.Console.csproj",
+      "packages\\Messaging.InMemory\\benchmarks\\InMemory.Benchmarks\\InMemory.Benchmarks.csproj"
+    ]
+  }
+}

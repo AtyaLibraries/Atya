@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Idempotency\\src\\Idempotency\\Idempotency.csproj",
+      "packages\\Idempotency\\tests\\Idempotency.UnitTests\\Idempotency.UnitTests.csproj",
+      "packages\\Idempotency\\samples\\Idempotency.Samples.Console\\Idempotency.Samples.Console.csproj",
+      "packages\\Idempotency\\benchmarks\\Idempotency.Benchmarks\\Idempotency.Benchmarks.csproj"
+    ]
+  }
+}

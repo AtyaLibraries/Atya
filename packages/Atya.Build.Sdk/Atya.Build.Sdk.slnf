@@ -1,0 +1,8 @@
+{
+  "solution": {
+    "path": "..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Atya.Build.Sdk\\src\\Atya.Build.Sdk.csproj"
+    ]
+  }
+}

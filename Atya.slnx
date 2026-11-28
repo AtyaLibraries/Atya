@@ -12,6 +12,9 @@
     <File Path=".github/workflows/codeql.yml" />
     <File Path=".github/workflows/dependency-review.yml" />
   </Folder>
+  <Folder Name="/Atya.Build.Sdk/">
+    <Project Path="packages/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj" />
+  </Folder>
   <Folder Name="/Abstractions/">
     <Project Path="packages/Abstractions/src/Abstractions/Abstractions.csproj" />
     <Project Path="packages/Abstractions/tests/Abstractions.UnitTests/Abstractions.UnitTests.csproj" />

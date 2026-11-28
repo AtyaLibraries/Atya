@@ -45,6 +45,20 @@ Every package lives in `packages/<Name>/`, keeps its own version and has its own
 - Packages depend on each other through published package versions, never project references, so a release of one package cannot silently depend on unreleased code of another.
 - The two template packages and `Atya.Build.Sdk` keep their own build files where those files are template or test-fixture content.
 
+## Opening one package
+
+`Atya.slnx` holds every library package. To work on a single package, open its solution filter instead,
+`packages/<Name>/<Name>.slnf` (for example `packages/Guards/Guards.slnf`). A filter loads only that package's
+source, test, sample and benchmark projects; the two template packages have a filter over their own `.sln` file.
+
+- **Visual Studio 2022 17.13 or later:** File > Open > Project/Solution, choose the `.slnf`.
+- **JetBrains Rider:** open the `.slnf` file as a solution.
+- **VS Code with C# Dev Kit:** open the repository folder and pick the `.slnf` through "Open Solution".
+- **Command line:** `dotnet build packages/Guards/Guards.slnf`
+
+CI builds every filter and fails when a filter and its solution disagree (`eng/Test-SolutionFilters.ps1`), so add a
+new project to both `Atya.slnx` and its package's `.slnf`.
+
 ## Releasing a package
 
 1. Merge the change to `main` and make sure CI is green.

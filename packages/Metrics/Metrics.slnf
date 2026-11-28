@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Metrics\\src\\Metrics\\Metrics.csproj",
+      "packages\\Metrics\\tests\\Metrics.UnitTests\\Metrics.UnitTests.csproj",
+      "packages\\Metrics\\samples\\Metrics.Samples.Console\\Metrics.Samples.Console.csproj",
+      "packages\\Metrics\\benchmarks\\Metrics.Benchmarks\\Metrics.Benchmarks.csproj"
+    ]
+  }
+}

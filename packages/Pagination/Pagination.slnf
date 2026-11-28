@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Pagination\\src\\Pagination\\Pagination.csproj",
+      "packages\\Pagination\\tests\\Pagination.UnitTests\\Pagination.UnitTests.csproj",
+      "packages\\Pagination\\samples\\Pagination.Samples.Console\\Pagination.Samples.Console.csproj",
+      "packages\\Pagination\\benchmarks\\Pagination.Benchmarks\\Pagination.Benchmarks.csproj"
+    ]
+  }
+}

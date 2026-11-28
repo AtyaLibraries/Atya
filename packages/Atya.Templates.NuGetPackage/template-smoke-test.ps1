@@ -402,7 +402,7 @@ function Invoke-GeneratedLifecycle {
     Push-Location $OutputPath
     try {
         Invoke-NativeCommand -Description "$($Scenario.Name) git initialization" -Command {
-            git init --initial-branch development
+            git init --initial-branch main
             git config user.name "Template Smoke Test"
             git config user.email "template-smoke@example.invalid"
             git remote add origin "https://github.com/AtyaLibraries/$expectedPackageId.git"

@@ -51,7 +51,7 @@ Every package lives in `packages/<Name>/`, keeps its own version and has its own
 2. Tag the commit with an annotated tag `<PackageId>/v<SemVer>`, for example `Atya.Foundation.Guards/v1.2.0`. Never move or delete a release tag.
 3. Run the central publisher (`AtyaLibraries/publisher`, `publish.yml`) with `repository=AtyaLibraries/Atya` and the tag as `ref`, plus the solution and package project paths of that package (see the publisher RUNBOOK). The publisher requires the tag prefix to equal the package id inside the `.nupkg`.
 
-Nothing in this repository publishes to NuGet.
+The exact publisher inputs for every package are in [docs/RELEASING.md](docs/RELEASING.md). Nothing in this repository publishes to NuGet.
 
 ## License
 

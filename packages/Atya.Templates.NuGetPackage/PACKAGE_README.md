@@ -74,11 +74,12 @@ dotnet new atya-nuget \
 - Keyless publishing through the central `AtyaLibraries/publisher` workflow, started
   by a maintainer with `workflow_dispatch`. The generated repository has no
   release-trigger or publish workflow of its own.
-- Rulesets-based protection for `development` and `master`.
+- Rulesets-based protection for the single `main` branch.
 
 ## Versioning
 
-MinVer derives versions from `vMAJOR.MINOR.PATCH` tags. Generated repositories
+MinVer derives versions from `vMAJOR.MINOR.PATCH` tags on `main` (a repository that holds
+several packages uses `<PackageId>/vMAJOR.MINOR.PATCH`). Generated repositories
 publish without repo-local NuGet API keys, and pushing a tag publishes nothing. A
 maintainer starts a release by running `publish.yml` in `AtyaLibraries/publisher`
 with `workflow_dispatch`; that central workflow owns NuGet.org trusted publishing

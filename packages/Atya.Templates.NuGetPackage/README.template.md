@@ -8,7 +8,7 @@
   <a href="https://www.nuget.org/packages/Atya.Templates.NuGetPackage"><img src="https://img.shields.io/nuget/dt/Atya.Templates.NuGetPackage?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4" alt="NuGet Downloads"></a>
   <img src="https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Target Framework">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/__GITHUB_OWNER__/Atya.Templates.NuGetPackage?style=for-the-badge&color=512BD4" alt="License"></a>
-  <a href="https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/actions"><img src="https://img.shields.io/github/actions/workflow/status/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
+  <a href="https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/actions"><img src="https://img.shields.io/github/actions/workflow/status/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
   <a href="https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage"><img src="https://img.shields.io/github/stars/__GITHUB_OWNER__/Atya.Templates.NuGetPackage?style=for-the-badge&logo=github&logoColor=white&color=512BD4" alt="Stars"></a>
 </p>
 

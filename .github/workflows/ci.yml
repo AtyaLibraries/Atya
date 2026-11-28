@@ -54,7 +54,7 @@ jobs:
 
       - name: Test (per-package coverage gate)
         shell: pwsh
-        run: ./eng/Invoke-PackageTests.ps1 -Root packages -ExcludePackage Atya.Templates.NuGetPackage,Atya.Templates.UiAutomation -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux')
+        run: ./eng/Invoke-PackageTests.ps1 -Root packages -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux')
 
       - name: Upload test results
         if: always()
@@ -258,112 +258,6 @@ jobs:
           $bad = @($names | Where-Object { $_ -match '//' -or $_ -match '\\' -or $_.StartsWith('/') })
           if ($bad.Count -gt 0) { throw "Ambiguous archive entries: $($bad -join ', ')" }
           if ($names -cnotcontains 'Sdk/Sdk.props' -or $names -cnotcontains 'Sdk/Sdk.targets') { throw 'Sdk/Sdk.props or Sdk/Sdk.targets is missing.' }
-
-  template-nuget-package:
-    name: Atya.Templates.NuGetPackage (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          fetch-depth: 0
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: packages/Atya.Templates.NuGetPackage/global.json
-
-      - name: Restore template content solution (locked)
-        run: dotnet restore packages/Atya.Templates.NuGetPackage/NuGetPackage.sln --verbosity minimal --locked-mode -p:RestoreLockedMode=true
-
-      - name: Build template content solution
-        run: dotnet build packages/Atya.Templates.NuGetPackage/NuGetPackage.sln --configuration Release --no-restore --verbosity minimal
-
-      - name: Test template content (coverage gate)
-        shell: pwsh
-        run: ./eng/Invoke-PackageTests.ps1 -Root packages/Atya.Templates.NuGetPackage -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux') -ResultsDirectory artifacts/test-results-template
-
-      - name: Template smoke test
-        working-directory: packages/Atya.Templates.NuGetPackage
-        run: pwsh ./template-smoke-test.ps1
-
-      - name: Pack template (verification only)
-        if: matrix.os == 'ubuntu-latest'
-        run: >-
-          dotnet pack packages/Atya.Templates.NuGetPackage/Atya.Templates.NuGetPackage.csproj
-          --configuration Release --output artifacts/template-pack -p:MinVerVersionOverride=0.0.0-ci.1
-
-  template-ui-automation:
-    name: Atya.Templates.UiAutomation
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    permissions:
-      contents: read
-    defaults:
-      run:
-        working-directory: packages/Atya.Templates.UiAutomation
-
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          fetch-depth: 0
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: packages/Atya.Templates.UiAutomation/global.json
-
-      - name: Restore (locked)
-        run: dotnet restore UiAutomation.sln --locked-mode
-
-      - name: Build
-        run: dotnet build UiAutomation.sln --configuration Release --no-restore
-
-      - name: Install Playwright chromium
-        run: pwsh tests/UiAutomation.Tests/bin/Release/net10.0/playwright.ps1 install chromium --with-deps
-
-      - name: Framework tests (unit permutation, browser mechanics, spike)
-        run: >
-          dotnet test tests/UiAutomation.Framework.Tests/UiAutomation.Framework.Tests.csproj
-          --configuration Release --no-build
-          --filter-not-trait "RequiresApplication=true"
-          --report-trx --minimum-expected-tests 1
-        env:
-          TEST_PROFILE: chromium-headless
-
-      - name: Pack the template
-        run: dotnet pack Atya.Templates.UiAutomation.csproj -p:MinVerVersionOverride=0.0.0-test -o ${{ github.workspace }}/artifacts/pack
-
-      - name: Install the template from the produced nupkg
-        run: dotnet new install "$(ls ${{ github.workspace }}/artifacts/pack/Atya.Templates.UiAutomation.*.nupkg)"
-
-      - name: Instantiate
-        run: dotnet new atya-ui-automation --name Sample.App.UiAutomation --output ${{ github.workspace }}/artifacts/sample --skipRestore
-
-      - name: Restore generated solution (locked)
-        working-directory: artifacts/sample
-        run: dotnet restore --locked-mode
-
-      - name: Build generated solution
-        working-directory: artifacts/sample
-        run: dotnet build --configuration Release --no-restore
-
-      - name: Generated solution framework tests (chromium)
-        working-directory: artifacts/sample
-        run: >
-          dotnet test tests/Sample.App.UiAutomation.Framework.Tests/Sample.App.UiAutomation.Framework.Tests.csproj
-          --configuration Release --no-build
-          --filter-not-trait "RequiresApplication=true"
-          --report-trx --minimum-expected-tests 1
-        env:
-          TEST_PROFILE: chromium-headless
 
   no-second-publish-path:
     name: no second publishing path

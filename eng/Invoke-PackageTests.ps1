@@ -9,7 +9,7 @@
 
 .EXAMPLE
   ./eng/Invoke-PackageTests.ps1 -EnforceCoverage
-  ./eng/Invoke-PackageTests.ps1 -Root packages/Atya.Templates.NuGetPackage -EnforceCoverage -NoBuild
+  ./eng/Invoke-PackageTests.ps1 -Root packages/Foundation -EnforceCoverage -NoBuild
 #>
 [CmdletBinding()]
 param(
@@ -48,7 +48,7 @@ New-Item -ItemType Directory -Path $ResultsDirectory -Force | Out-Null
 '@ | Set-Content -Path $runSettings -Encoding UTF8
 
 function Get-PackageKey([string] $RelativeProjectPath) {
-    # packages/<Family>/<Name>/tests/... -> '<Family>/<Name>'; a flat package (a template) -> '<Name>'.
+    # packages/<Family>/<Name>/tests/... -> '<Family>/<Name>'; a package directly under packages/ -> '<Name>'.
     $segments = $RelativeProjectPath -split '/'
     $tests = [Array]::IndexOf($segments, 'tests')
     return ($segments[1..($tests - 1)] -join '/')

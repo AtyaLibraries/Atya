@@ -56,12 +56,10 @@ Library packages use the package project as both `solution` and `package_project
 | `Atya.Web.HealthChecks` | `packages/Web/HealthChecks/src/HealthChecks/HealthChecks.csproj` |
 | `Atya.Web.Middleware` | `packages/Web/Middleware/src/Middleware/Middleware.csproj` |
 
-Content-only packages (no binary, `symbols: none`) use the same two inputs:
+The content-only package `Atya.Build.Sdk` (no binary, `symbols: none`) uses the same two inputs:
 
 | Package id | `solution` and `package_project` |
 |---|---|
 | `Atya.Build.Sdk` | `packages/Build/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj` |
-| `Atya.Templates.NuGetPackage` | `packages/Atya.Templates.NuGetPackage/Atya.Templates.NuGetPackage.csproj` |
-| `Atya.Templates.UiAutomation` | `packages/Atya.Templates.UiAutomation/Atya.Templates.UiAutomation.csproj` |
 
 The publisher builds from the tag with the root `global.json`. See the publisher `docs/RUNBOOK.md` for the full list of inputs and failure handling.

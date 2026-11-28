@@ -14,7 +14,6 @@
       Microsoft.Extensions.DependencyInjection: 10.0.8 -> 10.0.15
       Microsoft.Extensions.DependencyInjection.Abstractions: 10.0.8 -> 10.0.15
       Microsoft.Extensions.Options: 10.0.8 -> 10.0.15
-    Templates keep their own Directory.Packages.props because it is template content.
   -->
   <ItemGroup Label="Benchmarking">
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />

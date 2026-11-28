@@ -155,12 +155,6 @@
     <Project Path="packages/Messaging/Outbox/samples/Outbox.Samples.Console/Outbox.Samples.Console.csproj" />
     <Project Path="packages/Messaging/Outbox/benchmarks/Outbox.Benchmarks/Outbox.Benchmarks.csproj" />
   </Folder>
-  <Folder Name="/Templates/NuGetPackage/">
-    <Project Path="packages/Atya.Templates.NuGetPackage/Atya.Templates.NuGetPackage.csproj" />
-  </Folder>
-  <Folder Name="/Templates/UiAutomation/">
-    <Project Path="packages/Atya.Templates.UiAutomation/Atya.Templates.UiAutomation.csproj" />
-  </Folder>
   <Folder Name="/Tooling/Cli/">
     <Project Path="packages/Tooling/Cli/src/Cli/Cli.csproj" />
     <Project Path="packages/Tooling/Cli/tests/Cli.UnitTests/Cli.UnitTests.csproj" />

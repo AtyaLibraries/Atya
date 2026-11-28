@@ -14,163 +14,426 @@
     <File Path=".github/workflows/dependency-review.yml" />
   </Folder>
   <Folder Name="/Application/Idempotency/">
-    <Project Path="packages/Application/Idempotency/src/Idempotency/Idempotency.csproj" />
-    <Project Path="packages/Application/Idempotency/tests/Idempotency.UnitTests/Idempotency.UnitTests.csproj" />
-    <Project Path="packages/Application/Idempotency/samples/Idempotency.Samples.Console/Idempotency.Samples.Console.csproj" />
+    <File Path="packages/Application/Idempotency/README.md" />
+    <File Path="packages/Application/Idempotency/LICENSE" />
+  </Folder>
+  <Folder Name="/Application/Idempotency/benchmarks/">
     <Project Path="packages/Application/Idempotency/benchmarks/Idempotency.Benchmarks/Idempotency.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Application/Idempotency/samples/">
+    <Project Path="packages/Application/Idempotency/samples/Idempotency.Samples.Console/Idempotency.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Application/Idempotency/src/">
+    <Project Path="packages/Application/Idempotency/src/Idempotency/Idempotency.csproj" />
+  </Folder>
+  <Folder Name="/Application/Idempotency/tests/">
+    <Project Path="packages/Application/Idempotency/tests/Idempotency.UnitTests/Idempotency.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Application/Mediator/">
-    <Project Path="packages/Application/Mediator/src/Mediator.SourceGeneration/Mediator.SourceGeneration.csproj" />
-    <Project Path="packages/Application/Mediator/src/Mediator/Mediator.csproj" />
-    <Project Path="packages/Application/Mediator/tests/Mediator.UnitTests/Mediator.UnitTests.csproj" />
-    <Project Path="packages/Application/Mediator/samples/Mediator.Samples.Console/Mediator.Samples.Console.csproj" />
+    <File Path="packages/Application/Mediator/README.md" />
+    <File Path="packages/Application/Mediator/LICENSE" />
+  </Folder>
+  <Folder Name="/Application/Mediator/benchmarks/">
     <Project Path="packages/Application/Mediator/benchmarks/Mediator.Benchmarks/Mediator.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Application/Mediator/samples/">
+    <Project Path="packages/Application/Mediator/samples/Mediator.Samples.Console/Mediator.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Application/Mediator/src/">
+    <Project Path="packages/Application/Mediator/src/Mediator.SourceGeneration/Mediator.SourceGeneration.csproj" />
+    <Project Path="packages/Application/Mediator/src/Mediator/Mediator.csproj" />
+  </Folder>
+  <Folder Name="/Application/Mediator/tests/">
+    <Project Path="packages/Application/Mediator/tests/Mediator.UnitTests/Mediator.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Build/Atya.Build.Sdk/">
+    <File Path="packages/Build/Atya.Build.Sdk/README.md" />
+  </Folder>
+  <Folder Name="/Build/Atya.Build.Sdk/src/">
     <Project Path="packages/Build/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj" />
   </Folder>
   <Folder Name="/Data/Pagination/">
-    <Project Path="packages/Data/Pagination/src/Pagination/Pagination.csproj" />
-    <Project Path="packages/Data/Pagination/tests/Pagination.UnitTests/Pagination.UnitTests.csproj" />
-    <Project Path="packages/Data/Pagination/samples/Pagination.Samples.Console/Pagination.Samples.Console.csproj" />
+    <File Path="packages/Data/Pagination/README.md" />
+    <File Path="packages/Data/Pagination/LICENSE" />
+  </Folder>
+  <Folder Name="/Data/Pagination/benchmarks/">
     <Project Path="packages/Data/Pagination/benchmarks/Pagination.Benchmarks/Pagination.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Data/Pagination/samples/">
+    <Project Path="packages/Data/Pagination/samples/Pagination.Samples.Console/Pagination.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Data/Pagination/src/">
+    <Project Path="packages/Data/Pagination/src/Pagination/Pagination.csproj" />
+  </Folder>
+  <Folder Name="/Data/Pagination/tests/">
+    <Project Path="packages/Data/Pagination/tests/Pagination.UnitTests/Pagination.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Diagnostics/Logging/">
-    <Project Path="packages/Diagnostics/Logging/src/Logging/Logging.csproj" />
-    <Project Path="packages/Diagnostics/Logging/tests/Logging.UnitTests/Logging.UnitTests.csproj" />
-    <Project Path="packages/Diagnostics/Logging/samples/Logging.Samples.Console/Logging.Samples.Console.csproj" />
+    <File Path="packages/Diagnostics/Logging/README.md" />
+    <File Path="packages/Diagnostics/Logging/LICENSE" />
+  </Folder>
+  <Folder Name="/Diagnostics/Logging/benchmarks/">
     <Project Path="packages/Diagnostics/Logging/benchmarks/Logging.Benchmarks/Logging.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Diagnostics/Logging/samples/">
+    <Project Path="packages/Diagnostics/Logging/samples/Logging.Samples.Console/Logging.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Logging/src/">
+    <Project Path="packages/Diagnostics/Logging/src/Logging/Logging.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Logging/tests/">
+    <Project Path="packages/Diagnostics/Logging/tests/Logging.UnitTests/Logging.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Diagnostics/Metrics/">
-    <Project Path="packages/Diagnostics/Metrics/src/Metrics/Metrics.csproj" />
-    <Project Path="packages/Diagnostics/Metrics/tests/Metrics.UnitTests/Metrics.UnitTests.csproj" />
-    <Project Path="packages/Diagnostics/Metrics/samples/Metrics.Samples.Console/Metrics.Samples.Console.csproj" />
+    <File Path="packages/Diagnostics/Metrics/README.md" />
+    <File Path="packages/Diagnostics/Metrics/LICENSE" />
+  </Folder>
+  <Folder Name="/Diagnostics/Metrics/benchmarks/">
     <Project Path="packages/Diagnostics/Metrics/benchmarks/Metrics.Benchmarks/Metrics.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Diagnostics/Metrics/samples/">
+    <Project Path="packages/Diagnostics/Metrics/samples/Metrics.Samples.Console/Metrics.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Metrics/src/">
+    <Project Path="packages/Diagnostics/Metrics/src/Metrics/Metrics.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Metrics/tests/">
+    <Project Path="packages/Diagnostics/Metrics/tests/Metrics.UnitTests/Metrics.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Diagnostics/Observation/">
-    <Project Path="packages/Diagnostics/Observation/src/Observation/Observation.csproj" />
-    <Project Path="packages/Diagnostics/Observation/tests/Observation.UnitTests/Observation.UnitTests.csproj" />
-    <Project Path="packages/Diagnostics/Observation/samples/Observation.Samples.Console/Observation.Samples.Console.csproj" />
+    <File Path="packages/Diagnostics/Observation/README.md" />
+    <File Path="packages/Diagnostics/Observation/LICENSE" />
+  </Folder>
+  <Folder Name="/Diagnostics/Observation/benchmarks/">
     <Project Path="packages/Diagnostics/Observation/benchmarks/Observation.Benchmarks/Observation.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Diagnostics/Observation/samples/">
+    <Project Path="packages/Diagnostics/Observation/samples/Observation.Samples.Console/Observation.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Observation/src/">
+    <Project Path="packages/Diagnostics/Observation/src/Observation/Observation.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Observation/tests/">
+    <Project Path="packages/Diagnostics/Observation/tests/Observation.UnitTests/Observation.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Diagnostics/OpenTelemetry/">
-    <Project Path="packages/Diagnostics/OpenTelemetry/src/OpenTelemetry/OpenTelemetry.csproj" />
-    <Project Path="packages/Diagnostics/OpenTelemetry/tests/OpenTelemetry.UnitTests/OpenTelemetry.UnitTests.csproj" />
-    <Project Path="packages/Diagnostics/OpenTelemetry/samples/OpenTelemetry.Samples.Console/OpenTelemetry.Samples.Console.csproj" />
+    <File Path="packages/Diagnostics/OpenTelemetry/README.md" />
+    <File Path="packages/Diagnostics/OpenTelemetry/LICENSE" />
+  </Folder>
+  <Folder Name="/Diagnostics/OpenTelemetry/benchmarks/">
     <Project Path="packages/Diagnostics/OpenTelemetry/benchmarks/OpenTelemetry.Benchmarks/OpenTelemetry.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Diagnostics/OpenTelemetry/samples/">
+    <Project Path="packages/Diagnostics/OpenTelemetry/samples/OpenTelemetry.Samples.Console/OpenTelemetry.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/OpenTelemetry/src/">
+    <Project Path="packages/Diagnostics/OpenTelemetry/src/OpenTelemetry/OpenTelemetry.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/OpenTelemetry/tests/">
+    <Project Path="packages/Diagnostics/OpenTelemetry/tests/OpenTelemetry.UnitTests/OpenTelemetry.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Diagnostics/Tracing/">
-    <Project Path="packages/Diagnostics/Tracing/src/Tracing/Tracing.csproj" />
-    <Project Path="packages/Diagnostics/Tracing/tests/Tracing.UnitTests/Tracing.UnitTests.csproj" />
-    <Project Path="packages/Diagnostics/Tracing/samples/Tracing.Samples.Console/Tracing.Samples.Console.csproj" />
+    <File Path="packages/Diagnostics/Tracing/README.md" />
+    <File Path="packages/Diagnostics/Tracing/LICENSE" />
+  </Folder>
+  <Folder Name="/Diagnostics/Tracing/benchmarks/">
     <Project Path="packages/Diagnostics/Tracing/benchmarks/Tracing.Benchmarks/Tracing.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Diagnostics/Tracing/samples/">
+    <Project Path="packages/Diagnostics/Tracing/samples/Tracing.Samples.Console/Tracing.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Tracing/src/">
+    <Project Path="packages/Diagnostics/Tracing/src/Tracing/Tracing.csproj" />
+  </Folder>
+  <Folder Name="/Diagnostics/Tracing/tests/">
+    <Project Path="packages/Diagnostics/Tracing/tests/Tracing.UnitTests/Tracing.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Errors/Exceptions/">
-    <Project Path="packages/Errors/Exceptions/src/Exceptions/Exceptions.csproj" />
-    <Project Path="packages/Errors/Exceptions/tests/Exceptions.UnitTests/Exceptions.UnitTests.csproj" />
-    <Project Path="packages/Errors/Exceptions/samples/Exceptions.Samples.Console/Exceptions.Samples.Console.csproj" />
+    <File Path="packages/Errors/Exceptions/README.md" />
+    <File Path="packages/Errors/Exceptions/LICENSE" />
+  </Folder>
+  <Folder Name="/Errors/Exceptions/benchmarks/">
     <Project Path="packages/Errors/Exceptions/benchmarks/Exceptions.Benchmarks/Exceptions.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Errors/Exceptions/samples/">
+    <Project Path="packages/Errors/Exceptions/samples/Exceptions.Samples.Console/Exceptions.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Errors/Exceptions/src/">
+    <Project Path="packages/Errors/Exceptions/src/Exceptions/Exceptions.csproj" />
+  </Folder>
+  <Folder Name="/Errors/Exceptions/tests/">
+    <Project Path="packages/Errors/Exceptions/tests/Exceptions.UnitTests/Exceptions.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Errors/ProblemDetails/">
-    <Project Path="packages/Errors/ProblemDetails/src/ProblemDetails/ProblemDetails.csproj" />
-    <Project Path="packages/Errors/ProblemDetails/tests/ProblemDetails.UnitTests/ProblemDetails.UnitTests.csproj" />
-    <Project Path="packages/Errors/ProblemDetails/samples/ProblemDetails.Samples.Console/ProblemDetails.Samples.Console.csproj" />
+    <File Path="packages/Errors/ProblemDetails/README.md" />
+    <File Path="packages/Errors/ProblemDetails/LICENSE" />
+  </Folder>
+  <Folder Name="/Errors/ProblemDetails/benchmarks/">
     <Project Path="packages/Errors/ProblemDetails/benchmarks/ProblemDetails.Benchmarks/ProblemDetails.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Errors/ProblemDetails/samples/">
+    <Project Path="packages/Errors/ProblemDetails/samples/ProblemDetails.Samples.Console/ProblemDetails.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Errors/ProblemDetails/src/">
+    <Project Path="packages/Errors/ProblemDetails/src/ProblemDetails/ProblemDetails.csproj" />
+  </Folder>
+  <Folder Name="/Errors/ProblemDetails/tests/">
+    <Project Path="packages/Errors/ProblemDetails/tests/ProblemDetails.UnitTests/ProblemDetails.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Errors/Validation/">
-    <Project Path="packages/Errors/Validation/src/Validation/Validation.csproj" />
-    <Project Path="packages/Errors/Validation/tests/Validation.UnitTests/Validation.UnitTests.csproj" />
-    <Project Path="packages/Errors/Validation/samples/Validation.Samples.Console/Validation.Samples.Console.csproj" />
+    <File Path="packages/Errors/Validation/README.md" />
+    <File Path="packages/Errors/Validation/LICENSE" />
+  </Folder>
+  <Folder Name="/Errors/Validation/benchmarks/">
     <Project Path="packages/Errors/Validation/benchmarks/Validation.Benchmarks/Validation.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Errors/Validation/samples/">
+    <Project Path="packages/Errors/Validation/samples/Validation.Samples.Console/Validation.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Errors/Validation/src/">
+    <Project Path="packages/Errors/Validation/src/Validation/Validation.csproj" />
+  </Folder>
+  <Folder Name="/Errors/Validation/tests/">
+    <Project Path="packages/Errors/Validation/tests/Validation.UnitTests/Validation.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Foundation/Abstractions/">
-    <Project Path="packages/Foundation/Abstractions/src/Abstractions/Abstractions.csproj" />
-    <Project Path="packages/Foundation/Abstractions/tests/Abstractions.UnitTests/Abstractions.UnitTests.csproj" />
-    <Project Path="packages/Foundation/Abstractions/samples/Abstractions.Samples.Console/Abstractions.Samples.Console.csproj" />
+    <File Path="packages/Foundation/Abstractions/README.md" />
+    <File Path="packages/Foundation/Abstractions/LICENSE" />
+  </Folder>
+  <Folder Name="/Foundation/Abstractions/benchmarks/">
     <Project Path="packages/Foundation/Abstractions/benchmarks/Abstractions.Benchmarks/Abstractions.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Foundation/Abstractions/samples/">
+    <Project Path="packages/Foundation/Abstractions/samples/Abstractions.Samples.Console/Abstractions.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Abstractions/src/">
+    <Project Path="packages/Foundation/Abstractions/src/Abstractions/Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Abstractions/tests/">
+    <Project Path="packages/Foundation/Abstractions/tests/Abstractions.UnitTests/Abstractions.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Foundation/Guards/">
-    <Project Path="packages/Foundation/Guards/src/Guards/Guards.csproj" />
-    <Project Path="packages/Foundation/Guards/tests/Guards.UnitTests/Guards.UnitTests.csproj" />
-    <Project Path="packages/Foundation/Guards/samples/Guards.Samples.Console/Guards.Samples.Console.csproj" />
+    <File Path="packages/Foundation/Guards/README.md" />
+    <File Path="packages/Foundation/Guards/LICENSE" />
+  </Folder>
+  <Folder Name="/Foundation/Guards/benchmarks/">
     <Project Path="packages/Foundation/Guards/benchmarks/Guards.Benchmarks/Guards.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Foundation/Guards/samples/">
+    <Project Path="packages/Foundation/Guards/samples/Guards.Samples.Console/Guards.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Guards/src/">
+    <Project Path="packages/Foundation/Guards/src/Guards/Guards.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Guards/tests/">
+    <Project Path="packages/Foundation/Guards/tests/Guards.UnitTests/Guards.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Foundation/Primitives/">
-    <Project Path="packages/Foundation/Primitives/src/Primitives/Primitives.csproj" />
-    <Project Path="packages/Foundation/Primitives/tests/Primitives.UnitTests/Primitives.UnitTests.csproj" />
-    <Project Path="packages/Foundation/Primitives/samples/Primitives.Samples.Console/Primitives.Samples.Console.csproj" />
+    <File Path="packages/Foundation/Primitives/README.md" />
+    <File Path="packages/Foundation/Primitives/LICENSE" />
+  </Folder>
+  <Folder Name="/Foundation/Primitives/benchmarks/">
     <Project Path="packages/Foundation/Primitives/benchmarks/Primitives.Benchmarks/Primitives.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Foundation/Primitives/samples/">
+    <Project Path="packages/Foundation/Primitives/samples/Primitives.Samples.Console/Primitives.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Primitives/src/">
+    <Project Path="packages/Foundation/Primitives/src/Primitives/Primitives.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Primitives/tests/">
+    <Project Path="packages/Foundation/Primitives/tests/Primitives.UnitTests/Primitives.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Foundation/Results/">
-    <Project Path="packages/Foundation/Results/src/Results/Results.csproj" />
-    <Project Path="packages/Foundation/Results/tests/Results.UnitTests/Results.UnitTests.csproj" />
-    <Project Path="packages/Foundation/Results/samples/Results.Samples.Console/Results.Samples.Console.csproj" />
+    <File Path="packages/Foundation/Results/README.md" />
+    <File Path="packages/Foundation/Results/LICENSE" />
+  </Folder>
+  <Folder Name="/Foundation/Results/benchmarks/">
     <Project Path="packages/Foundation/Results/benchmarks/Results.Benchmarks/Results.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Foundation/Results/samples/">
+    <Project Path="packages/Foundation/Results/samples/Results.Samples.Console/Results.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Results/src/">
+    <Project Path="packages/Foundation/Results/src/Results/Results.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Results/tests/">
+    <Project Path="packages/Foundation/Results/tests/Results.UnitTests/Results.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Foundation/Serialization/">
-    <Project Path="packages/Foundation/Serialization/src/Serialization/Serialization.csproj" />
-    <Project Path="packages/Foundation/Serialization/tests/Serialization.UnitTests/Serialization.UnitTests.csproj" />
-    <Project Path="packages/Foundation/Serialization/samples/Serialization.Samples.Console/Serialization.Samples.Console.csproj" />
+    <File Path="packages/Foundation/Serialization/README.md" />
+    <File Path="packages/Foundation/Serialization/LICENSE" />
+  </Folder>
+  <Folder Name="/Foundation/Serialization/benchmarks/">
     <Project Path="packages/Foundation/Serialization/benchmarks/Serialization.Benchmarks/Serialization.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Foundation/Serialization/samples/">
+    <Project Path="packages/Foundation/Serialization/samples/Serialization.Samples.Console/Serialization.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Serialization/src/">
+    <Project Path="packages/Foundation/Serialization/src/Serialization/Serialization.csproj" />
+  </Folder>
+  <Folder Name="/Foundation/Serialization/tests/">
+    <Project Path="packages/Foundation/Serialization/tests/Serialization.UnitTests/Serialization.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Governance/CodeQuality/">
-    <Project Path="packages/Governance/CodeQuality/src/CodeQuality/CodeQuality.csproj" />
-    <Project Path="packages/Governance/CodeQuality/tests/CodeQuality.UnitTests/CodeQuality.UnitTests.csproj" />
-    <Project Path="packages/Governance/CodeQuality/samples/CodeQuality.Samples.Console/CodeQuality.Samples.Console.csproj" />
+    <File Path="packages/Governance/CodeQuality/README.md" />
+    <File Path="packages/Governance/CodeQuality/LICENSE" />
+  </Folder>
+  <Folder Name="/Governance/CodeQuality/benchmarks/">
     <Project Path="packages/Governance/CodeQuality/benchmarks/CodeQuality.Benchmarks/CodeQuality.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Governance/CodeQuality/samples/">
+    <Project Path="packages/Governance/CodeQuality/samples/CodeQuality.Samples.Console/CodeQuality.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Governance/CodeQuality/src/">
+    <Project Path="packages/Governance/CodeQuality/src/CodeQuality/CodeQuality.csproj" />
+  </Folder>
+  <Folder Name="/Governance/CodeQuality/tests/">
+    <Project Path="packages/Governance/CodeQuality/tests/CodeQuality.UnitTests/CodeQuality.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Governance/Testing/">
-    <Project Path="packages/Governance/Testing/src/Testing/Testing.csproj" />
-    <Project Path="packages/Governance/Testing/tests/Testing.UnitTests/Testing.UnitTests.csproj" />
-    <Project Path="packages/Governance/Testing/samples/Testing.Samples.Console/Testing.Samples.Console.csproj" />
+    <File Path="packages/Governance/Testing/README.md" />
+    <File Path="packages/Governance/Testing/LICENSE" />
+  </Folder>
+  <Folder Name="/Governance/Testing/benchmarks/">
     <Project Path="packages/Governance/Testing/benchmarks/Testing.Benchmarks/Testing.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Governance/Testing/samples/">
+    <Project Path="packages/Governance/Testing/samples/Testing.Samples.Console/Testing.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Governance/Testing/src/">
+    <Project Path="packages/Governance/Testing/src/Testing/Testing.csproj" />
+  </Folder>
+  <Folder Name="/Governance/Testing/tests/">
+    <Project Path="packages/Governance/Testing/tests/Testing.UnitTests/Testing.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Hosting/BackgroundServices/">
-    <Project Path="packages/Hosting/BackgroundServices/src/BackgroundServices/BackgroundServices.csproj" />
-    <Project Path="packages/Hosting/BackgroundServices/tests/BackgroundServices.UnitTests/BackgroundServices.UnitTests.csproj" />
-    <Project Path="packages/Hosting/BackgroundServices/samples/BackgroundServices.Samples.Console/BackgroundServices.Samples.Console.csproj" />
+    <File Path="packages/Hosting/BackgroundServices/README.md" />
+    <File Path="packages/Hosting/BackgroundServices/LICENSE" />
+  </Folder>
+  <Folder Name="/Hosting/BackgroundServices/benchmarks/">
     <Project Path="packages/Hosting/BackgroundServices/benchmarks/BackgroundServices.Benchmarks/BackgroundServices.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Hosting/BackgroundServices/samples/">
+    <Project Path="packages/Hosting/BackgroundServices/samples/BackgroundServices.Samples.Console/BackgroundServices.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Hosting/BackgroundServices/src/">
+    <Project Path="packages/Hosting/BackgroundServices/src/BackgroundServices/BackgroundServices.csproj" />
+  </Folder>
+  <Folder Name="/Hosting/BackgroundServices/tests/">
+    <Project Path="packages/Hosting/BackgroundServices/tests/BackgroundServices.UnitTests/BackgroundServices.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Http/Client/">
-    <Project Path="packages/Http/Client/src/Client/Client.csproj" />
-    <Project Path="packages/Http/Client/tests/Client.UnitTests/Client.UnitTests.csproj" />
-    <Project Path="packages/Http/Client/samples/Client.Samples.Console/Client.Samples.Console.csproj" />
+    <File Path="packages/Http/Client/README.md" />
+    <File Path="packages/Http/Client/LICENSE" />
+  </Folder>
+  <Folder Name="/Http/Client/benchmarks/">
     <Project Path="packages/Http/Client/benchmarks/Client.Benchmarks/Client.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Http/Client/samples/">
+    <Project Path="packages/Http/Client/samples/Client.Samples.Console/Client.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Http/Client/src/">
+    <Project Path="packages/Http/Client/src/Client/Client.csproj" />
+  </Folder>
+  <Folder Name="/Http/Client/tests/">
+    <Project Path="packages/Http/Client/tests/Client.UnitTests/Client.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Messaging/Abstractions/">
-    <Project Path="packages/Messaging/Abstractions/src/Abstractions/Abstractions.csproj" />
-    <Project Path="packages/Messaging/Abstractions/tests/Abstractions.UnitTests/Abstractions.UnitTests.csproj" />
-    <Project Path="packages/Messaging/Abstractions/samples/Abstractions.Samples.Console/Abstractions.Samples.Console.csproj" />
+    <File Path="packages/Messaging/Abstractions/README.md" />
+    <File Path="packages/Messaging/Abstractions/LICENSE" />
+  </Folder>
+  <Folder Name="/Messaging/Abstractions/benchmarks/">
     <Project Path="packages/Messaging/Abstractions/benchmarks/Abstractions.Benchmarks/Abstractions.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Messaging/Abstractions/samples/">
+    <Project Path="packages/Messaging/Abstractions/samples/Abstractions.Samples.Console/Abstractions.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/Abstractions/src/">
+    <Project Path="packages/Messaging/Abstractions/src/Abstractions/Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/Abstractions/tests/">
+    <Project Path="packages/Messaging/Abstractions/tests/Abstractions.UnitTests/Abstractions.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Messaging/InMemory/">
-    <Project Path="packages/Messaging/InMemory/src/InMemory/InMemory.csproj" />
-    <Project Path="packages/Messaging/InMemory/tests/InMemory.UnitTests/InMemory.UnitTests.csproj" />
-    <Project Path="packages/Messaging/InMemory/samples/InMemory.Samples.Console/InMemory.Samples.Console.csproj" />
+    <File Path="packages/Messaging/InMemory/README.md" />
+    <File Path="packages/Messaging/InMemory/LICENSE" />
+  </Folder>
+  <Folder Name="/Messaging/InMemory/benchmarks/">
     <Project Path="packages/Messaging/InMemory/benchmarks/InMemory.Benchmarks/InMemory.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Messaging/InMemory/samples/">
+    <Project Path="packages/Messaging/InMemory/samples/InMemory.Samples.Console/InMemory.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/InMemory/src/">
+    <Project Path="packages/Messaging/InMemory/src/InMemory/InMemory.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/InMemory/tests/">
+    <Project Path="packages/Messaging/InMemory/tests/InMemory.UnitTests/InMemory.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Messaging/Outbox/">
-    <Project Path="packages/Messaging/Outbox/src/Outbox/Outbox.csproj" />
-    <Project Path="packages/Messaging/Outbox/tests/Outbox.UnitTests/Outbox.UnitTests.csproj" />
-    <Project Path="packages/Messaging/Outbox/samples/Outbox.Samples.Console/Outbox.Samples.Console.csproj" />
+    <File Path="packages/Messaging/Outbox/README.md" />
+    <File Path="packages/Messaging/Outbox/LICENSE" />
+  </Folder>
+  <Folder Name="/Messaging/Outbox/benchmarks/">
     <Project Path="packages/Messaging/Outbox/benchmarks/Outbox.Benchmarks/Outbox.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Messaging/Outbox/samples/">
+    <Project Path="packages/Messaging/Outbox/samples/Outbox.Samples.Console/Outbox.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/Outbox/src/">
+    <Project Path="packages/Messaging/Outbox/src/Outbox/Outbox.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/Outbox/tests/">
+    <Project Path="packages/Messaging/Outbox/tests/Outbox.UnitTests/Outbox.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Tooling/Cli/">
-    <Project Path="packages/Tooling/Cli/src/Cli/Cli.csproj" />
-    <Project Path="packages/Tooling/Cli/tests/Cli.UnitTests/Cli.UnitTests.csproj" />
-    <Project Path="packages/Tooling/Cli/samples/Cli.Samples.Console/Cli.Samples.Console.csproj" />
+    <File Path="packages/Tooling/Cli/README.md" />
+    <File Path="packages/Tooling/Cli/LICENSE" />
+  </Folder>
+  <Folder Name="/Tooling/Cli/benchmarks/">
     <Project Path="packages/Tooling/Cli/benchmarks/Cli.Benchmarks/Cli.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Tooling/Cli/samples/">
+    <Project Path="packages/Tooling/Cli/samples/Cli.Samples.Console/Cli.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Tooling/Cli/src/">
+    <Project Path="packages/Tooling/Cli/src/Cli/Cli.csproj" />
+  </Folder>
+  <Folder Name="/Tooling/Cli/tests/">
+    <Project Path="packages/Tooling/Cli/tests/Cli.UnitTests/Cli.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Web/HealthChecks/">
-    <Project Path="packages/Web/HealthChecks/src/HealthChecks/HealthChecks.csproj" />
-    <Project Path="packages/Web/HealthChecks/tests/HealthChecks.UnitTests/HealthChecks.UnitTests.csproj" />
-    <Project Path="packages/Web/HealthChecks/samples/HealthChecks.Samples.Console/HealthChecks.Samples.Console.csproj" />
+    <File Path="packages/Web/HealthChecks/README.md" />
+    <File Path="packages/Web/HealthChecks/LICENSE" />
+  </Folder>
+  <Folder Name="/Web/HealthChecks/benchmarks/">
     <Project Path="packages/Web/HealthChecks/benchmarks/HealthChecks.Benchmarks/HealthChecks.Benchmarks.csproj" />
   </Folder>
+  <Folder Name="/Web/HealthChecks/samples/">
+    <Project Path="packages/Web/HealthChecks/samples/HealthChecks.Samples.Console/HealthChecks.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Web/HealthChecks/src/">
+    <Project Path="packages/Web/HealthChecks/src/HealthChecks/HealthChecks.csproj" />
+  </Folder>
+  <Folder Name="/Web/HealthChecks/tests/">
+    <Project Path="packages/Web/HealthChecks/tests/HealthChecks.UnitTests/HealthChecks.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Web/Middleware/">
-    <Project Path="packages/Web/Middleware/src/Middleware/Middleware.csproj" />
-    <Project Path="packages/Web/Middleware/tests/Middleware.UnitTests/Middleware.UnitTests.csproj" />
-    <Project Path="packages/Web/Middleware/samples/Middleware.Samples.Console/Middleware.Samples.Console.csproj" />
+    <File Path="packages/Web/Middleware/README.md" />
+    <File Path="packages/Web/Middleware/LICENSE" />
+  </Folder>
+  <Folder Name="/Web/Middleware/benchmarks/">
     <Project Path="packages/Web/Middleware/benchmarks/Middleware.Benchmarks/Middleware.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/Web/Middleware/samples/">
+    <Project Path="packages/Web/Middleware/samples/Middleware.Samples.Console/Middleware.Samples.Console.csproj" />
+  </Folder>
+  <Folder Name="/Web/Middleware/src/">
+    <Project Path="packages/Web/Middleware/src/Middleware/Middleware.csproj" />
+  </Folder>
+  <Folder Name="/Web/Middleware/tests/">
+    <Project Path="packages/Web/Middleware/tests/Middleware.UnitTests/Middleware.UnitTests.csproj" />
   </Folder>
 </Solution>

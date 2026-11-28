@@ -1,0 +1,8 @@
+﻿<Project Sdk="Atya.Build.Sdk">
+  <PropertyGroup>
+  </PropertyGroup>
+  <!-- Framework, analyzers, and default test packages are provided by Atya.Build.Sdk. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Primitives\Primitives.csproj" />
+  </ItemGroup>
+</Project>

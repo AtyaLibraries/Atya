@@ -93,10 +93,12 @@ jobs:
         run: dotnet restore Atya.slnx --verbosity minimal --locked-mode -p:RestoreLockedMode=true
 
       # Verification only. Releases go through AtyaLibraries/publisher, never from this repository.
+      # MinVer computes the next version from the <PackageId>/v<SemVer> tags, so the assembly
+      # version is never lower than the published baseline that package validation compares with.
       - name: Pack every package with package validation
         run: >-
           dotnet pack Atya.slnx --configuration Release --no-restore --output artifacts/packages
-          --verbosity minimal -p:MinVerVersionOverride=0.0.0-ci.1 -p:EnablePackageValidation=true
+          --verbosity minimal -p:EnablePackageValidation=true
 
       - name: Upload packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -227,9 +229,8 @@ jobs:
         run: ./eng/Invoke-PackageTests.ps1 -Root packages/Atya.Templates.NuGetPackage -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux') -ResultsDirectory artifacts/test-results-template
 
       - name: Template smoke test
-        shell: pwsh
         working-directory: packages/Atya.Templates.NuGetPackage
-        run: ./template-smoke-test.ps1
+        run: pwsh ./template-smoke-test.ps1
 
       - name: Pack template (verification only)
         if: matrix.os == 'ubuntu-latest'

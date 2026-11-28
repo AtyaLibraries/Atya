@@ -27,8 +27,7 @@
     <Project Path="packages/Application/Mediator/benchmarks/Mediator.Benchmarks/Mediator.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/Build/Atya.Build.Sdk/">
-    <Project Path="packages/Build/Atya.Build.Sdk/tests/InjectedTestConsumer/InjectedTestConsumer.csproj" />
-    <Project Path="packages/Build/Atya.Build.Sdk/tests/IntegrationConsumer/Consumer.csproj" />
+    <Project Path="packages/Build/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj" />
   </Folder>
   <Folder Name="/Data/Pagination/">
     <Project Path="packages/Data/Pagination/src/Pagination/Pagination.csproj" />

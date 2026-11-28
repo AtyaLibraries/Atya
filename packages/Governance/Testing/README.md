@@ -12,6 +12,7 @@ This package is intended for test projects only. Production projects should not 
 - `FakeCurrentUser` provides a mutable authenticated or anonymous current user.
 - `ResultAssertions` checks common result-like shapes without referencing a specific result package.
 - `ValidationFailureBuilder` creates framework-neutral validation failure data.
+- `ValidationWireSchema` is the golden definition of the validation wire shape (the `errors` extension member: a JSON object keyed by target whose values are arrays of `{ propertyName, message, errorCode }`). `GoldenJson` exposes the fixture, shipped as an embedded resource; `AssertConforms(problemJson)` asserts a problem-details body conforms. See [Validation wire shape](src/Testing/README.md#validation-wire-shape).
 
 ## Development
 

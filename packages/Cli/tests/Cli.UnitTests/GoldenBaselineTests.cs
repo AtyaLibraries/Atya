@@ -82,17 +82,7 @@ public sealed class GoldenBaselineTests
         return normalized;
     }
 
-    private static string FindRepositoryRoot()
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "Cli.sln")))
-        {
-            directory = directory.Parent;
-        }
-
-        directory.Should().NotBeNull();
-        return directory!.FullName;
-    }
+    private static string FindRepositoryRoot() => RepositoryView.Root;
 
     private sealed class CommandResult
     {

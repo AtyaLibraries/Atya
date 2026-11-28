@@ -6,17 +6,17 @@
     <RootNamespace>Atya.Foundation.Abstractions</RootNamespace>
     <IsPackable>true</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <PackageValidationBaselineVersion>1.0.3</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>1.0.4</PackageValidationBaselineVersion>
     <Authors>Arsen Asulyan</Authors>
     <Company>Atya</Company>
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>Common abstractions for Atya foundation packages.</Description>
     <PackageTags>dotnet;foundation;abstractions;atya</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/Abstractions</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Foundation.Abstractions/v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>
 

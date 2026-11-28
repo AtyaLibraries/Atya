@@ -4,9 +4,9 @@
 
 <p align="center">
   <a href="https://www.nuget.org/packages/Atya.Tooling.Cli"><img src="https://img.shields.io/nuget/v/Atya.Tooling.Cli?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4" alt="NuGet Version"></a>
-  <a href="https://github.com/AtyaLibraries/Cli/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Cli/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
   <img src="https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Target Framework">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Cli?style=for-the-badge&color=512BD4" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Atya?style=for-the-badge&color=512BD4" alt="License"></a>
 </p>
 
 ## Overview

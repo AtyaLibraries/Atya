@@ -5,7 +5,7 @@ In-memory messaging transport for tests, local development, and contract validat
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Messaging.InMemory?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Messaging.InMemory)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Messaging.InMemory?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Messaging.InMemory)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Messaging.InMemory/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.InMemory/LICENSE)
 
 ## Overview
 
@@ -92,7 +92,7 @@ This package does not define Result error codes. Invalid programmer input is rej
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Messaging.InMemory
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging.InMemory
 - NuGet: https://www.nuget.org/packages/Atya.Messaging.InMemory
-- Samples: https://github.com/AtyaLibraries/Messaging.InMemory/tree/development/samples
-- License: https://github.com/AtyaLibraries/Messaging.InMemory/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging.InMemory/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.InMemory/LICENSE

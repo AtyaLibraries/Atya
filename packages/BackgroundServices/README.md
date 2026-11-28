@@ -6,8 +6,8 @@
   <a href="https://www.nuget.org/packages/Atya.Hosting.BackgroundServices"><img src="https://img.shields.io/nuget/v/Atya.Hosting.BackgroundServices?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4" alt="NuGet Version"></a>
   <a href="https://www.nuget.org/packages/Atya.Hosting.BackgroundServices"><img src="https://img.shields.io/nuget/dt/Atya.Hosting.BackgroundServices?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4" alt="NuGet Downloads"></a>
   <img src="https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Target Framework">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/BackgroundServices?style=for-the-badge&color=512BD4" alt="License"></a>
-  <a href="https://github.com/AtyaLibraries/BackgroundServices/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/BackgroundServices/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Atya?style=for-the-badge&color=512BD4" alt="License"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
 </p>
 
 ---
@@ -126,10 +126,10 @@ This package does not define error codes. Programmer errors are reported through
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/BackgroundServices
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/BackgroundServices
 - NuGet: https://www.nuget.org/packages/Atya.Hosting.BackgroundServices
-- Samples: https://github.com/AtyaLibraries/BackgroundServices/tree/development/samples
-- License: https://github.com/AtyaLibraries/BackgroundServices/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/BackgroundServices/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/BackgroundServices/LICENSE
 
 ## License
 

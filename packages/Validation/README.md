@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/Validation](https://github.com/AtyaLibraries/Validation) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/Validation) |
 | NuGet | `Atya.Errors.Validation` |
 | License | MIT |
 

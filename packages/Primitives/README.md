@@ -4,7 +4,7 @@ Low-level reusable primitives for Atya foundation packages.
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/Primitives](https://github.com/AtyaLibraries/Primitives) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/Primitives) |
 | NuGet | `Atya.Foundation.Primitives` |
 | License | MIT |
 

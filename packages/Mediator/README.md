@@ -209,5 +209,5 @@ Released under the MIT license. See [LICENSE](LICENSE).
 ## Links
 
 - [NuGet package](https://www.nuget.org/packages/Atya.Application.Mediator)
-- [Source repository](https://github.com/AtyaLibraries/Mediator)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Mediator)
 - [Atya Libraries](https://github.com/AtyaLibraries)

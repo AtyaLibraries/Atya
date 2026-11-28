@@ -5,7 +5,7 @@
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Foundation.Guards?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Guards)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Foundation.Guards?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Guards)
 ![.NET 10.0](https://img.shields.io/badge/.NET%2010.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Guards/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Guards/LICENSE)
 
 ## 📖 Overview
 
@@ -155,11 +155,11 @@ dotnet run --project benchmarks/Guards.Benchmarks/Guards.Benchmarks.csproj --con
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Guards).
+Contributions are welcome! Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Atya/tree/main/packages/Guards).
 
 ## 📄 License
 
-Released under the **MIT** license. See [LICENSE](https://github.com/AtyaLibraries/Guards/blob/development/LICENSE) for details.
+Released under the **MIT** license. See [LICENSE](https://github.com/AtyaLibraries/Atya/blob/main/packages/Guards/LICENSE) for details.
 
 ---
 

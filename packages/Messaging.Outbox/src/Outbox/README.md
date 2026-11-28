@@ -3,7 +3,7 @@
 Transactional outbox store and relay primitives for reliable Atya messaging.
 
 [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.Outbox)](https://www.nuget.org/packages/Atya.Messaging.Outbox)
-[![Build](https://github.com/AtyaLibraries/Messaging.Outbox/actions/workflows/ci.yml/badge.svg?branch=development)](https://github.com/AtyaLibraries/Messaging.Outbox/actions)
+[![Build](https://github.com/AtyaLibraries/Atya/actions/workflows/ci.yml/badge.svg?branch=development)](https://github.com/AtyaLibraries/Atya/actions)
 
 ## Overview
 
@@ -76,4 +76,4 @@ dotnet run -c Release --project benchmarks/Outbox.Benchmarks
 
 ## License
 
-MIT. See [LICENSE](https://github.com/AtyaLibraries/Messaging.Outbox/blob/development/LICENSE).
+MIT. See [LICENSE](https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.Outbox/LICENSE).

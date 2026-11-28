@@ -14,13 +14,13 @@
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>A read-only maintainer CLI for validating Atya package repositories and release state.</Description>
     <PackageTags>dotnet;atya;cli;tooling;release</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/Cli</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <!-- Set PackageValidationBaselineVersion to the last stable package version after first stable release. -->
     <!-- <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion> -->
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Tooling.Cli/v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
     <NoWarn Condition="'$(RepositoryUrl)' != '' And $(RepositoryUrl.Contains('__'))">$(NoWarn);CA1707;SA1300</NoWarn>
   </PropertyGroup>

@@ -13,7 +13,7 @@
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>Centralized reusable StyleCop and .NET analyzer configuration for Atya repositories.</Description>
     <PackageTags>dotnet;analyzers;stylecop;codequality;roslyn;governance</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/CodeQuality</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <AtyaDisableInjectedReferences>true</AtyaDisableInjectedReferences>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
@@ -22,7 +22,7 @@
     <NoWarn>$(NoWarn);NU5128</NoWarn>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Governance.CodeQuality/v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>
 

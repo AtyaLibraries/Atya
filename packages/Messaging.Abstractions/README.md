@@ -5,8 +5,8 @@ Transport-agnostic messaging contracts for publishers, consumers, subscriptions,
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Messaging.Abstractions?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Messaging.Abstractions)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Messaging.Abstractions?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Messaging.Abstractions)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Messaging.Abstractions/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Messaging.Abstractions/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Messaging.Abstractions/blob/development/LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Atya/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.Abstractions/LICENSE)
 
 ## Overview
 
@@ -130,10 +130,10 @@ dotnet run --project benchmarks/Abstractions.Benchmarks/Abstractions.Benchmarks.
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Messaging.Abstractions
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging.Abstractions
 - NuGet: https://www.nuget.org/packages/Atya.Messaging.Abstractions
-- Samples: https://github.com/AtyaLibraries/Messaging.Abstractions/tree/development/samples
-- License: https://github.com/AtyaLibraries/Messaging.Abstractions/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging.Abstractions/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.Abstractions/LICENSE
 
 ## License
 

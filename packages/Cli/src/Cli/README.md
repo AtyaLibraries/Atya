@@ -3,8 +3,8 @@
 Read-only diagnostics and release-state checks for Atya package repositories.
 
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Tooling.Cli?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Tooling.Cli)
-[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Cli/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Cli/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Cli/blob/development/LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Atya/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Cli/LICENSE)
 
 ## Install
 
@@ -75,6 +75,6 @@ The CLI reports diagnostic codes, not domain error codes.
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Cli
-- Issues: https://github.com/AtyaLibraries/Cli/issues
-- License: https://github.com/AtyaLibraries/Cli/blob/development/LICENSE
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Cli
+- Issues: https://github.com/AtyaLibraries/Atya/issues
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Cli/LICENSE

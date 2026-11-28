@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/Exceptions](https://github.com/AtyaLibraries/Exceptions) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/Exceptions) |
 | NuGet | `Atya.Errors.Exceptions` |
 | License | MIT |
 

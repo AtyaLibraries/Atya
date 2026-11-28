@@ -12,11 +12,11 @@
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>Unified diagnostics observation helpers that compose logging, metrics, and tracing.</Description>
     <PackageTags>dotnet;diagnostics;observability;logging;metrics;tracing;atya</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/Observation</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Diagnostics.Observation/v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>
 

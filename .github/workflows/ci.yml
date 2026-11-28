@@ -1,0 +1,335 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  NUGET_XMLDOC_MODE: skip
+
+jobs:
+  libraries:
+    name: libraries (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0 # MinVer needs the full git history and tags
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore (locked)
+        run: dotnet restore Atya.slnx --verbosity minimal --locked-mode -p:RestoreLockedMode=true
+
+      - name: Format
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet format Atya.slnx --verify-no-changes --verbosity minimal --no-restore
+
+      - name: Build
+        run: dotnet build Atya.slnx --configuration Release --no-restore --verbosity minimal
+
+      - name: Test (per-package coverage gate)
+        shell: pwsh
+        run: ./eng/Invoke-PackageTests.ps1 -Root packages -ExcludePackage Atya.Templates.NuGetPackage,Atya.Templates.UiAutomation -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux')
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: test-results-${{ matrix.os }}
+          path: artifacts/test-results
+          if-no-files-found: warn
+
+      - name: Publish test results
+        if: always() && matrix.os == 'ubuntu-latest' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: dorny/test-reporter@a43b3a5f7366b97d083190328d2c652e1a8b6aa2 # v3.0.0
+        with:
+          name: .NET test results
+          path: artifacts/test-results/**/*.trx
+          reporter: dotnet-trx
+          fail-on-error: true
+
+  pack:
+    name: pack and validate all packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore (locked)
+        run: dotnet restore Atya.slnx --verbosity minimal --locked-mode -p:RestoreLockedMode=true
+
+      # Verification only. Releases go through AtyaLibraries/publisher, never from this repository.
+      - name: Pack every package with package validation
+        run: >-
+          dotnet pack Atya.slnx --configuration Release --no-restore --output artifacts/packages
+          --verbosity minimal -p:MinVerVersionOverride=0.0.0-ci.1 -p:EnablePackageValidation=true
+
+      - name: Upload packages
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: packages
+          path: |
+            artifacts/packages/*.nupkg
+            artifacts/packages/*.snupkg
+          if-no-files-found: error
+
+  build-sdk:
+    name: Atya.Build.Sdk (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: packages/Atya.Build.Sdk
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: packages/Atya.Build.Sdk/tests/InjectedTestConsumer/global.json
+
+      - name: Pack SDK
+        run: dotnet pack ./src/Atya.Build.Sdk.csproj -c Release -o ./_localfeed -p:PackageVersion=1.5.0
+
+      - name: Restore integration consumer
+        run: dotnet restore ./tests/IntegrationConsumer/Consumer.csproj
+
+      - name: Verify injected package references
+        shell: pwsh
+        run: |
+          $packages = dotnet list ./tests/IntegrationConsumer/Consumer.csproj package
+          $packages | Write-Output
+          $packageList = $packages -join [Environment]::NewLine
+
+          foreach ($package in @(
+            "Atya.Governance.CodeQuality",
+            "Microsoft.SourceLink.GitHub",
+            "MinVer"
+          )) {
+            if ($packageList -notmatch [regex]::Escape($package)) {
+              throw "Expected SDK-injected package reference '$package' was not resolved."
+            }
+          }
+
+      - name: Verify package validation default
+        shell: pwsh
+        run: |
+          $value = dotnet msbuild ./tests/IntegrationConsumer/Consumer.csproj -getProperty:EnablePackageValidation
+          if (($value | Select-Object -Last 1) -ne "true") {
+            throw "Expected EnablePackageValidation=true for packable SDK consumers."
+          }
+
+      - name: Build integration consumer
+        run: dotnet build ./tests/IntegrationConsumer/Consumer.csproj -c Release --no-restore
+
+      - name: Pack integration consumer
+        run: dotnet pack ./tests/IntegrationConsumer/Consumer.csproj -c Release -o ./_localfeed_out --no-restore
+
+      - name: Restore injected test consumer
+        run: dotnet restore ./tests/InjectedTestConsumer/InjectedTestConsumer.csproj
+
+      - name: Verify injected test package references
+        shell: pwsh
+        run: |
+          $packages = dotnet list ./tests/InjectedTestConsumer/InjectedTestConsumer.csproj package
+          $packages | Write-Output
+          $packageList = $packages -join [Environment]::NewLine
+
+          foreach ($expected in @{
+            "Microsoft.NET.Test.Sdk" = "18.6.0"
+            "xunit.v3" = "3.2.2"
+            "xunit.runner.visualstudio" = "3.1.5"
+            "coverlet.collector" = "10.0.1"
+            "FluentAssertions" = "7.2.0"
+            "NSubstitute" = "5.3.0"
+            "NSubstitute.Analyzers.CSharp" = "1.0.17"
+            "Atya.Governance.Testing" = "1.1.0"
+          }.GetEnumerator()) {
+            $pattern = "(?m)^\s*>\s+$([regex]::Escape($expected.Key))\s+\S+\s+$([regex]::Escape($expected.Value))\s*$"
+            if ($packageList -notmatch $pattern) {
+              throw "Expected SDK-injected package reference '$($expected.Key)' at version '$($expected.Value)'."
+            }
+          }
+
+      - name: Test injected test consumer
+        run: dotnet test ./tests/InjectedTestConsumer/InjectedTestConsumer.csproj -c Release --no-restore
+
+  template-nuget-package:
+    name: Atya.Templates.NuGetPackage (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: packages/Atya.Templates.NuGetPackage/global.json
+
+      - name: Restore template content solution (locked)
+        run: dotnet restore packages/Atya.Templates.NuGetPackage/NuGetPackage.sln --verbosity minimal --locked-mode -p:RestoreLockedMode=true
+
+      - name: Build template content solution
+        run: dotnet build packages/Atya.Templates.NuGetPackage/NuGetPackage.sln --configuration Release --no-restore --verbosity minimal
+
+      - name: Test template content (coverage gate)
+        shell: pwsh
+        run: ./eng/Invoke-PackageTests.ps1 -Root packages/Atya.Templates.NuGetPackage -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux') -ResultsDirectory artifacts/test-results-template
+
+      - name: Template smoke test
+        shell: pwsh
+        working-directory: packages/Atya.Templates.NuGetPackage
+        run: ./template-smoke-test.ps1
+
+      - name: Pack template (verification only)
+        if: matrix.os == 'ubuntu-latest'
+        run: >-
+          dotnet pack packages/Atya.Templates.NuGetPackage/Atya.Templates.NuGetPackage.csproj
+          --configuration Release --output artifacts/template-pack -p:MinVerVersionOverride=0.0.0-ci.1
+
+  template-ui-automation:
+    name: Atya.Templates.UiAutomation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: packages/Atya.Templates.UiAutomation
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: packages/Atya.Templates.UiAutomation/global.json
+
+      - name: Restore (locked)
+        run: dotnet restore UiAutomation.sln --locked-mode
+
+      - name: Build
+        run: dotnet build UiAutomation.sln --configuration Release --no-restore
+
+      - name: Install Playwright chromium
+        run: pwsh tests/UiAutomation.Tests/bin/Release/net10.0/playwright.ps1 install chromium --with-deps
+
+      - name: Framework tests (unit permutation, browser mechanics, spike)
+        run: >
+          dotnet test tests/UiAutomation.Framework.Tests/UiAutomation.Framework.Tests.csproj
+          --configuration Release --no-build
+          --filter-not-trait "RequiresApplication=true"
+          --report-trx --minimum-expected-tests 1
+        env:
+          TEST_PROFILE: chromium-headless
+
+      - name: Pack the template
+        run: dotnet pack Atya.Templates.UiAutomation.csproj -p:MinVerVersionOverride=0.0.0-test -o ${{ github.workspace }}/artifacts/pack
+
+      - name: Install the template from the produced nupkg
+        run: dotnet new install "$(ls ${{ github.workspace }}/artifacts/pack/Atya.Templates.UiAutomation.*.nupkg)"
+
+      - name: Instantiate
+        run: dotnet new atya-ui-automation --name Sample.App.UiAutomation --output ${{ github.workspace }}/artifacts/sample --skipRestore
+
+      - name: Restore generated solution (locked)
+        working-directory: artifacts/sample
+        run: dotnet restore --locked-mode
+
+      - name: Build generated solution
+        working-directory: artifacts/sample
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Generated solution framework tests (chromium)
+        working-directory: artifacts/sample
+        run: >
+          dotnet test tests/Sample.App.UiAutomation.Framework.Tests/Sample.App.UiAutomation.Framework.Tests.csproj
+          --configuration Release --no-build
+          --filter-not-trait "RequiresApplication=true"
+          --report-trx --minimum-expected-tests 1
+        env:
+          TEST_PROFILE: chromium-headless
+
+  no-second-publish-path:
+    name: no second publishing path
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Forbid repository-local NuGet publishing (ATYA-031)
+        shell: pwsh
+        run: |
+          # Releases go through AtyaLibraries/publisher only. Patterns are assembled from
+          # fragments so this file does not match itself.
+          $forbidden = @(
+            ('dotnet nuget' + ' push'),
+            ('NUGET_API' + '_KEY'),
+            ('NuGet/' + 'login'),
+            ('id-token:' + ' write'),
+            ('repository_' + 'dispatch'),
+            ('environment:' + ' production')
+          )
+          $hits = Get-ChildItem -Path .github/workflows -File |
+            Select-String -SimpleMatch -Pattern $forbidden
+          if ($hits) {
+            $hits | ForEach-Object { Write-Host "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }
+            throw 'Repository-local publishing is not allowed; release through AtyaLibraries/publisher.'
+          }
+          if (Test-Path -LiteralPath .github/workflows/publish.yml) {
+            throw 'A repository-local publish.yml must not exist.'
+          }

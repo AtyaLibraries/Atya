@@ -5,8 +5,8 @@ Result and Error primitives for expected, recoverable outcomes in Atya libraries
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Foundation.Results?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Results)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Foundation.Results?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Results)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Results/blob/development/LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Results/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Results/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Results/LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Atya/actions/workflows/ci.yml)
 
 ## Overview
 
@@ -154,7 +154,7 @@ dotnet run --project benchmarks/Results.Benchmarks/Results.Benchmarks.csproj -c 
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Results
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Results
 - NuGet: https://www.nuget.org/packages/Atya.Foundation.Results
-- Samples: https://github.com/AtyaLibraries/Results/tree/development/samples
-- License: https://github.com/AtyaLibraries/Results/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Results/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Results/LICENSE

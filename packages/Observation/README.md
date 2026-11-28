@@ -4,7 +4,7 @@ Observation is the repository for the Atya.Diagnostics.Observation NuGet package
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/Observation](https://github.com/AtyaLibraries/Observation) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/Observation) |
 | NuGet | Atya.Diagnostics.Observation |
 | License | MIT |
 

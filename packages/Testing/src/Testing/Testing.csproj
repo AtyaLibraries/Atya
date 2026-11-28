@@ -12,11 +12,11 @@
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>Small test-only helpers for Atya packages and applications.</Description>
     <PackageTags>dotnet;testing;test-helpers;builders;assertions;governance</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/Testing</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Governance.Testing/v</MinVerTagPrefix>
     <MinVerMinimumMajorMinor>1.0</MinVerMinimumMajorMinor>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>

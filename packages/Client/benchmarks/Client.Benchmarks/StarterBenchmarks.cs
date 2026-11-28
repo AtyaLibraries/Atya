@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Attributes;
+using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
 namespace Atya.Http.Client.Benchmarks;
@@ -21,7 +22,8 @@ public class StarterBenchmarks
         _requestUri = new Uri("https://example.test/ping");
         _client = new AtyaHttpClient(
             new HttpClient(new BenchmarkHandler()),
-            Options.Create(new AtyaHttpClientOptions()));
+            Options.Create(new AtyaHttpClientOptions()),
+            NullLogger<AtyaHttpClient>.Instance);
     }
 
     /// <summary>

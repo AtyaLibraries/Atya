@@ -12,7 +12,12 @@ public sealed class AtyaHttpClientErrorsTests
     [InlineData(HttpStatusCode.NotFound, ErrorKind.NotFound)]
     [InlineData(HttpStatusCode.Conflict, ErrorKind.Conflict)]
     [InlineData(HttpStatusCode.InternalServerError, ErrorKind.Unexpected)]
-    [InlineData(HttpStatusCode.TooManyRequests, ErrorKind.Failure)]
+    [InlineData(HttpStatusCode.TooManyRequests, ErrorKind.TooManyRequests)]
+    [InlineData(HttpStatusCode.ServiceUnavailable, ErrorKind.Unavailable)]
+    [InlineData(HttpStatusCode.GatewayTimeout, ErrorKind.Timeout)]
+    [InlineData(HttpStatusCode.RequestTimeout, ErrorKind.Timeout)]
+    [InlineData(HttpStatusCode.BadGateway, ErrorKind.Unexpected)]
+    [InlineData(HttpStatusCode.UnprocessableEntity, ErrorKind.Failure)]
     public void HttpFailure_Should_Classify_Status(HttpStatusCode statusCode, ErrorKind expectedKind)
     {
         var error = AtyaHttpClientErrors.HttpFailure(statusCode, requestUri: new Uri("https://example.test/"));

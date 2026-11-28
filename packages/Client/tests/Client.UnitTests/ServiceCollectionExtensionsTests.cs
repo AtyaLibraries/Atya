@@ -39,4 +39,20 @@ public sealed class ServiceCollectionExtensionsTests
 
         options.Value.CorrelationIdHeaderName.Should().Be("X-Correlation-ID");
     }
+
+    [Fact]
+    public void AddAtyaHttpClient_Should_Register_The_Correlation_Handler_Once_Even_When_Called_Twice()
+    {
+        var services = new ServiceCollection();
+
+        services.AddAtyaHttpClient(o => o.MaxJsonDepth = 10);
+        services.AddAtyaHttpClient(o => o.MaxProblemBodyBytes = 99);
+        using var provider = services.BuildServiceProvider();
+
+        services.Count(d => d.ServiceType == typeof(CorrelationPropagationHandler)).Should().Be(1);
+        var options = provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<AtyaHttpClientOptions>>().Value;
+        options.MaxJsonDepth.Should().Be(10);
+        options.MaxProblemBodyBytes.Should().Be(99);
+        provider.GetRequiredService<AtyaHttpClient>().Should().NotBeNull();
+    }
 }

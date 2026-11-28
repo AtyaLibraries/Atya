@@ -1,9 +1,23 @@
 <Project Sdk="Atya.Build.Sdk">
 
+  <PropertyGroup>
+    <!-- Coverlet must resolve Microsoft.Extensions.* referenced by the Client assembly. With the ASP.NET Core
+         shared framework they are otherwise not copied next to the test assembly and the module is silently skipped. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <PreserveCompilationContext>true</PreserveCompilationContext>
+  </PropertyGroup>
+
   <!-- Framework, analyzers, and default test packages are provided by Atya.Build.Sdk. -->
 
+  <!-- The test project (never the Client package) references ASP.NET Core for the end-to-end and parity tests. -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Atya.Errors.ProblemDetails" />
+    <PackageReference Include="Atya.Web.Middleware" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
     <ProjectReference Include="..\..\src\Client\Client.csproj" />
   </ItemGroup>
 

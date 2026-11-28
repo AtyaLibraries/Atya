@@ -30,6 +30,13 @@ public static class ServiceCollectionExtensions
             services.Configure(configure);
         }
 
-        return services.AddHttpClient<AtyaHttpClient>();
+        if (services.Any(static descriptor => descriptor.ServiceType == typeof(CorrelationPropagationHandler)))
+        {
+            return services.AddHttpClient<AtyaHttpClient>();
+        }
+
+        services.AddTransient<CorrelationPropagationHandler>();
+        return services.AddHttpClient<AtyaHttpClient>().AddHttpMessageHandler<CorrelationPropagationHandler>();
+
     }
 }

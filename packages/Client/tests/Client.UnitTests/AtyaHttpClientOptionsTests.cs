@@ -40,4 +40,27 @@ public sealed class AtyaHttpClientOptionsTests
 
         act.Should().Throw<ArgumentNullException>();
     }
+
+    [Fact]
+    public void Defaults_Should_Match_The_Documented_Bounds()
+    {
+        var options = new AtyaHttpClientOptions();
+
+        options.MaxResponseBodyBytes.Should().Be(1_048_576);
+        options.MaxProblemBodyBytes.Should().Be(65_536);
+        options.MaxJsonDepth.Should().Be(32);
+        options.ErrorTarget.Should().Be(AtyaHttpErrorTarget.OriginAndPath);
+        options.StatusKindOverrides.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void Bounds_Should_Reject_Non_Positive_Values()
+    {
+        var options = new AtyaHttpClientOptions();
+
+        options.Invoking(o => o.MaxResponseBodyBytes = 0).Should().Throw<ArgumentOutOfRangeException>();
+        options.Invoking(o => o.MaxProblemBodyBytes = 0).Should().Throw<ArgumentOutOfRangeException>();
+        options.Invoking(o => o.MaxJsonDepth = 0).Should().Throw<ArgumentOutOfRangeException>();
+        options.Invoking(o => o.CorrelationPolicy = null!).Should().Throw<ArgumentNullException>();
+    }
 }

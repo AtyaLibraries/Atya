@@ -14,6 +14,18 @@
     <PackageReference Include="NSubstitute" />
   </ItemGroup>
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!-- Test-only edges for the cross-package validation wire contract; Atya.Governance.Testing itself takes none of them. -->
+  <ItemGroup>
+    <PackageReference Include="Atya.Errors.ProblemDetails" />
+    <PackageReference Include="Atya.Web.Middleware" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <ProjectReference Include="..\..\..\..\Http\Client\src\Client\Client.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Testing\Testing.csproj" />
   </ItemGroup>
 </Project>

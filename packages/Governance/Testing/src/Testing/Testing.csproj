@@ -24,6 +24,7 @@
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <EmbeddedResource Include="Contracts\validation-wire.golden.json" LogicalName="Atya.Governance.Testing.Contracts.validation-wire.golden.json" />
   </ItemGroup>
 
 </Project>

@@ -21,6 +21,8 @@ The NuGet package includes the full consumer README from
 configuration, default exception mappings, extension members, security behavior,
 versioning, and support guidance.
 
+The `errors` validation shape is frozen as a golden fixture in `Atya.Governance.Testing` (`ValidationWireSchema`); the `ValidationWireContract` tests there run this package's producers against `Atya.Http.Client`.
+
 ## Included APIs
 
 - `AddAtyaProblemDetails`

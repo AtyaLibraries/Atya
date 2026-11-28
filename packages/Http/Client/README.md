@@ -115,6 +115,8 @@ Targets `net10.0`.
 dotnet test
 ```
 
+The validation `errors` wire shape this client reads is defined by the golden fixture `ValidationWireSchema.GoldenJson` in `Atya.Governance.Testing`, which the `ValidationWireContract` tests assert against a real server.
+
 ## Benchmarks
 
 ```bash

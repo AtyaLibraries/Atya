@@ -1,0 +1,21 @@
+{
+  "email": [
+    {
+      "propertyName": "email",
+      "message": "Email is required.",
+      "errorCode": "atya.contract.email_required"
+    },
+    {
+      "propertyName": "email",
+      "message": "Email is malformed.",
+      "errorCode": "atya.contract.email_malformed"
+    }
+  ],
+  "age": [
+    {
+      "propertyName": "age",
+      "message": "Age must be positive.",
+      "errorCode": "atya.contract.age_not_positive"
+    }
+  ]
+}

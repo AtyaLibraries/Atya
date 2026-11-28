@@ -4,39 +4,39 @@ The Atya .NET libraries: independently versioned NuGet packages, project templat
 
 ## Packages
 
-Every package lives in `packages/<Name>/`, keeps its own version and has its own release tag `<PackageId>/v<SemVer>`.
+Every package lives in `packages/<Family>/<Name>/` (the family is the area in the package id, as in `Atya.<Area>.<Name>`), keeps its own version and has its own release tag `<PackageId>/v<SemVer>`.
 
 | Package | Folder | NuGet |
 |---|---|---|
-| `Atya.Application.Idempotency` | [`packages/Idempotency`](packages/Idempotency) | [![NuGet](https://img.shields.io/nuget/v/Atya.Application.Idempotency)](https://www.nuget.org/packages/Atya.Application.Idempotency) |
-| `Atya.Application.Mediator` | [`packages/Mediator`](packages/Mediator) | [![NuGet](https://img.shields.io/nuget/v/Atya.Application.Mediator)](https://www.nuget.org/packages/Atya.Application.Mediator) |
-| `Atya.Build.Sdk` | [`packages/Atya.Build.Sdk`](packages/Atya.Build.Sdk) | [![NuGet](https://img.shields.io/nuget/v/Atya.Build.Sdk)](https://www.nuget.org/packages/Atya.Build.Sdk) |
-| `Atya.Data.Pagination` | [`packages/Pagination`](packages/Pagination) | [![NuGet](https://img.shields.io/nuget/v/Atya.Data.Pagination)](https://www.nuget.org/packages/Atya.Data.Pagination) |
-| `Atya.Diagnostics.Logging` | [`packages/Logging`](packages/Logging) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Logging)](https://www.nuget.org/packages/Atya.Diagnostics.Logging) |
-| `Atya.Diagnostics.Metrics` | [`packages/Metrics`](packages/Metrics) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Metrics)](https://www.nuget.org/packages/Atya.Diagnostics.Metrics) |
-| `Atya.Diagnostics.Observation` | [`packages/Observation`](packages/Observation) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Observation)](https://www.nuget.org/packages/Atya.Diagnostics.Observation) |
-| `Atya.Diagnostics.OpenTelemetry` | [`packages/OpenTelemetry`](packages/OpenTelemetry) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.OpenTelemetry)](https://www.nuget.org/packages/Atya.Diagnostics.OpenTelemetry) |
-| `Atya.Diagnostics.Tracing` | [`packages/Tracing`](packages/Tracing) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Tracing)](https://www.nuget.org/packages/Atya.Diagnostics.Tracing) |
-| `Atya.Errors.Exceptions` | [`packages/Exceptions`](packages/Exceptions) | [![NuGet](https://img.shields.io/nuget/v/Atya.Errors.Exceptions)](https://www.nuget.org/packages/Atya.Errors.Exceptions) |
-| `Atya.Errors.ProblemDetails` | [`packages/ProblemDetails`](packages/ProblemDetails) | [![NuGet](https://img.shields.io/nuget/v/Atya.Errors.ProblemDetails)](https://www.nuget.org/packages/Atya.Errors.ProblemDetails) |
-| `Atya.Errors.Validation` | [`packages/Validation`](packages/Validation) | [![NuGet](https://img.shields.io/nuget/v/Atya.Errors.Validation)](https://www.nuget.org/packages/Atya.Errors.Validation) |
-| `Atya.Foundation.Abstractions` | [`packages/Abstractions`](packages/Abstractions) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Abstractions)](https://www.nuget.org/packages/Atya.Foundation.Abstractions) |
-| `Atya.Foundation.Guards` | [`packages/Guards`](packages/Guards) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Guards)](https://www.nuget.org/packages/Atya.Foundation.Guards) |
-| `Atya.Foundation.Primitives` | [`packages/Primitives`](packages/Primitives) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Primitives)](https://www.nuget.org/packages/Atya.Foundation.Primitives) |
-| `Atya.Foundation.Results` | [`packages/Results`](packages/Results) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Results)](https://www.nuget.org/packages/Atya.Foundation.Results) |
-| `Atya.Foundation.Serialization` | [`packages/Serialization`](packages/Serialization) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Serialization)](https://www.nuget.org/packages/Atya.Foundation.Serialization) |
-| `Atya.Governance.CodeQuality` | [`packages/CodeQuality`](packages/CodeQuality) | [![NuGet](https://img.shields.io/nuget/v/Atya.Governance.CodeQuality)](https://www.nuget.org/packages/Atya.Governance.CodeQuality) |
-| `Atya.Governance.Testing` | [`packages/Testing`](packages/Testing) | [![NuGet](https://img.shields.io/nuget/v/Atya.Governance.Testing)](https://www.nuget.org/packages/Atya.Governance.Testing) |
-| `Atya.Hosting.BackgroundServices` | [`packages/BackgroundServices`](packages/BackgroundServices) | [![NuGet](https://img.shields.io/nuget/v/Atya.Hosting.BackgroundServices)](https://www.nuget.org/packages/Atya.Hosting.BackgroundServices) |
-| `Atya.Http.Client` | [`packages/Client`](packages/Client) | [![NuGet](https://img.shields.io/nuget/v/Atya.Http.Client)](https://www.nuget.org/packages/Atya.Http.Client) |
-| `Atya.Messaging.Abstractions` | [`packages/Messaging.Abstractions`](packages/Messaging.Abstractions) | [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.Abstractions)](https://www.nuget.org/packages/Atya.Messaging.Abstractions) |
-| `Atya.Messaging.InMemory` | [`packages/Messaging.InMemory`](packages/Messaging.InMemory) | [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.InMemory)](https://www.nuget.org/packages/Atya.Messaging.InMemory) |
-| `Atya.Messaging.Outbox` | [`packages/Messaging.Outbox`](packages/Messaging.Outbox) | [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.Outbox)](https://www.nuget.org/packages/Atya.Messaging.Outbox) |
+| `Atya.Application.Idempotency` | [`packages/Application/Idempotency`](packages/Application/Idempotency) | [![NuGet](https://img.shields.io/nuget/v/Atya.Application.Idempotency)](https://www.nuget.org/packages/Atya.Application.Idempotency) |
+| `Atya.Application.Mediator` | [`packages/Application/Mediator`](packages/Application/Mediator) | [![NuGet](https://img.shields.io/nuget/v/Atya.Application.Mediator)](https://www.nuget.org/packages/Atya.Application.Mediator) |
+| `Atya.Build.Sdk` | [`packages/Build/Atya.Build.Sdk`](packages/Build/Atya.Build.Sdk) | [![NuGet](https://img.shields.io/nuget/v/Atya.Build.Sdk)](https://www.nuget.org/packages/Atya.Build.Sdk) |
+| `Atya.Data.Pagination` | [`packages/Data/Pagination`](packages/Data/Pagination) | [![NuGet](https://img.shields.io/nuget/v/Atya.Data.Pagination)](https://www.nuget.org/packages/Atya.Data.Pagination) |
+| `Atya.Diagnostics.Logging` | [`packages/Diagnostics/Logging`](packages/Diagnostics/Logging) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Logging)](https://www.nuget.org/packages/Atya.Diagnostics.Logging) |
+| `Atya.Diagnostics.Metrics` | [`packages/Diagnostics/Metrics`](packages/Diagnostics/Metrics) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Metrics)](https://www.nuget.org/packages/Atya.Diagnostics.Metrics) |
+| `Atya.Diagnostics.Observation` | [`packages/Diagnostics/Observation`](packages/Diagnostics/Observation) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Observation)](https://www.nuget.org/packages/Atya.Diagnostics.Observation) |
+| `Atya.Diagnostics.OpenTelemetry` | [`packages/Diagnostics/OpenTelemetry`](packages/Diagnostics/OpenTelemetry) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.OpenTelemetry)](https://www.nuget.org/packages/Atya.Diagnostics.OpenTelemetry) |
+| `Atya.Diagnostics.Tracing` | [`packages/Diagnostics/Tracing`](packages/Diagnostics/Tracing) | [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.Tracing)](https://www.nuget.org/packages/Atya.Diagnostics.Tracing) |
+| `Atya.Errors.Exceptions` | [`packages/Errors/Exceptions`](packages/Errors/Exceptions) | [![NuGet](https://img.shields.io/nuget/v/Atya.Errors.Exceptions)](https://www.nuget.org/packages/Atya.Errors.Exceptions) |
+| `Atya.Errors.ProblemDetails` | [`packages/Errors/ProblemDetails`](packages/Errors/ProblemDetails) | [![NuGet](https://img.shields.io/nuget/v/Atya.Errors.ProblemDetails)](https://www.nuget.org/packages/Atya.Errors.ProblemDetails) |
+| `Atya.Errors.Validation` | [`packages/Errors/Validation`](packages/Errors/Validation) | [![NuGet](https://img.shields.io/nuget/v/Atya.Errors.Validation)](https://www.nuget.org/packages/Atya.Errors.Validation) |
+| `Atya.Foundation.Abstractions` | [`packages/Foundation/Abstractions`](packages/Foundation/Abstractions) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Abstractions)](https://www.nuget.org/packages/Atya.Foundation.Abstractions) |
+| `Atya.Foundation.Guards` | [`packages/Foundation/Guards`](packages/Foundation/Guards) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Guards)](https://www.nuget.org/packages/Atya.Foundation.Guards) |
+| `Atya.Foundation.Primitives` | [`packages/Foundation/Primitives`](packages/Foundation/Primitives) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Primitives)](https://www.nuget.org/packages/Atya.Foundation.Primitives) |
+| `Atya.Foundation.Results` | [`packages/Foundation/Results`](packages/Foundation/Results) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Results)](https://www.nuget.org/packages/Atya.Foundation.Results) |
+| `Atya.Foundation.Serialization` | [`packages/Foundation/Serialization`](packages/Foundation/Serialization) | [![NuGet](https://img.shields.io/nuget/v/Atya.Foundation.Serialization)](https://www.nuget.org/packages/Atya.Foundation.Serialization) |
+| `Atya.Governance.CodeQuality` | [`packages/Governance/CodeQuality`](packages/Governance/CodeQuality) | [![NuGet](https://img.shields.io/nuget/v/Atya.Governance.CodeQuality)](https://www.nuget.org/packages/Atya.Governance.CodeQuality) |
+| `Atya.Governance.Testing` | [`packages/Governance/Testing`](packages/Governance/Testing) | [![NuGet](https://img.shields.io/nuget/v/Atya.Governance.Testing)](https://www.nuget.org/packages/Atya.Governance.Testing) |
+| `Atya.Hosting.BackgroundServices` | [`packages/Hosting/BackgroundServices`](packages/Hosting/BackgroundServices) | [![NuGet](https://img.shields.io/nuget/v/Atya.Hosting.BackgroundServices)](https://www.nuget.org/packages/Atya.Hosting.BackgroundServices) |
+| `Atya.Http.Client` | [`packages/Http/Client`](packages/Http/Client) | [![NuGet](https://img.shields.io/nuget/v/Atya.Http.Client)](https://www.nuget.org/packages/Atya.Http.Client) |
+| `Atya.Messaging.Abstractions` | [`packages/Messaging/Abstractions`](packages/Messaging/Abstractions) | [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.Abstractions)](https://www.nuget.org/packages/Atya.Messaging.Abstractions) |
+| `Atya.Messaging.InMemory` | [`packages/Messaging/InMemory`](packages/Messaging/InMemory) | [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.InMemory)](https://www.nuget.org/packages/Atya.Messaging.InMemory) |
+| `Atya.Messaging.Outbox` | [`packages/Messaging/Outbox`](packages/Messaging/Outbox) | [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.Outbox)](https://www.nuget.org/packages/Atya.Messaging.Outbox) |
 | `Atya.Templates.NuGetPackage` | [`packages/Atya.Templates.NuGetPackage`](packages/Atya.Templates.NuGetPackage) | [![NuGet](https://img.shields.io/nuget/v/Atya.Templates.NuGetPackage)](https://www.nuget.org/packages/Atya.Templates.NuGetPackage) |
 | `Atya.Templates.UiAutomation` | [`packages/Atya.Templates.UiAutomation`](packages/Atya.Templates.UiAutomation) | [![NuGet](https://img.shields.io/nuget/v/Atya.Templates.UiAutomation)](https://www.nuget.org/packages/Atya.Templates.UiAutomation) |
-| `Atya.Tooling.Cli` | [`packages/Cli`](packages/Cli) | [![NuGet](https://img.shields.io/nuget/v/Atya.Tooling.Cli)](https://www.nuget.org/packages/Atya.Tooling.Cli) |
-| `Atya.Web.HealthChecks` | [`packages/HealthChecks`](packages/HealthChecks) | [![NuGet](https://img.shields.io/nuget/v/Atya.Web.HealthChecks)](https://www.nuget.org/packages/Atya.Web.HealthChecks) |
-| `Atya.Web.Middleware` | [`packages/Middleware`](packages/Middleware) | [![NuGet](https://img.shields.io/nuget/v/Atya.Web.Middleware)](https://www.nuget.org/packages/Atya.Web.Middleware) |
+| `Atya.Tooling.Cli` | [`packages/Tooling/Cli`](packages/Tooling/Cli) | [![NuGet](https://img.shields.io/nuget/v/Atya.Tooling.Cli)](https://www.nuget.org/packages/Atya.Tooling.Cli) |
+| `Atya.Web.HealthChecks` | [`packages/Web/HealthChecks`](packages/Web/HealthChecks) | [![NuGet](https://img.shields.io/nuget/v/Atya.Web.HealthChecks)](https://www.nuget.org/packages/Atya.Web.HealthChecks) |
+| `Atya.Web.Middleware` | [`packages/Web/Middleware`](packages/Web/Middleware) | [![NuGet](https://img.shields.io/nuget/v/Atya.Web.Middleware)](https://www.nuget.org/packages/Atya.Web.Middleware) |
 
 ## Working in this repository
 
@@ -48,13 +48,13 @@ Every package lives in `packages/<Name>/`, keeps its own version and has its own
 ## Opening one package
 
 `Atya.slnx` holds every library package. To work on a single package, open its solution filter instead,
-`packages/<Name>/<Name>.slnf` (for example `packages/Guards/Guards.slnf`). A filter loads only that package's
+`packages/<Family>/<Name>/<Name>.slnf` (for example `packages/Foundation/Guards/Guards.slnf`). A filter loads only that package's
 source, test, sample and benchmark projects; the two template packages have a filter over their own `.sln` file.
 
 - **Visual Studio 2022 17.13 or later:** File > Open > Project/Solution, choose the `.slnf`.
 - **JetBrains Rider:** open the `.slnf` file as a solution.
 - **VS Code with C# Dev Kit:** open the repository folder and pick the `.slnf` through "Open Solution".
-- **Command line:** `dotnet build packages/Guards/Guards.slnf`
+- **Command line:** `dotnet build packages/Foundation/Guards/Guards.slnf`
 
 CI builds every filter and fails when a filter and its solution disagree (`eng/Test-SolutionFilters.ps1`), so add a
 new project to both `Atya.slnx` and its package's `.slnf`.

@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Messaging\\Outbox\\src\\Outbox\\Outbox.csproj",
+      "packages\\Messaging\\Outbox\\tests\\Outbox.UnitTests\\Outbox.UnitTests.csproj",
+      "packages\\Messaging\\Outbox\\samples\\Outbox.Samples.Console\\Outbox.Samples.Console.csproj",
+      "packages\\Messaging\\Outbox\\benchmarks\\Outbox.Benchmarks\\Outbox.Benchmarks.csproj"
+    ]
+  }
+}

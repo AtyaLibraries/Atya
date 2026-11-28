@@ -16,7 +16,7 @@ Every package in this repository is released on its own (ADR-14). The flow is th
    ```powershell
    gh workflow run publish.yml --repo AtyaLibraries/publisher `
      -f repository=AtyaLibraries/Atya -f ref=Atya.Foundation.Guards/v1.2.0 `
-     -f solution=packages/Guards/src/Guards/Guards.csproj -f package_project=packages/Guards/src/Guards/Guards.csproj
+     -f solution=packages/Foundation/Guards/src/Guards/Guards.csproj -f package_project=packages/Foundation/Guards/src/Guards/Guards.csproj
    ```
 
    The publisher requires the tag prefix to equal the package id inside the `.nupkg`, so a tag for one package can never publish another. Paths are repository-relative and must not start with `./`.
@@ -29,38 +29,38 @@ Library packages use the package project as both `solution` and `package_project
 
 | Package id | `solution` and `package_project` |
 |---|---|
-| `Atya.Application.Idempotency` | `packages/Idempotency/src/Idempotency/Idempotency.csproj` |
-| `Atya.Application.Mediator` | `packages/Mediator/src/Mediator/Mediator.csproj` |
-| `Atya.Data.Pagination` | `packages/Pagination/src/Pagination/Pagination.csproj` |
-| `Atya.Diagnostics.Logging` | `packages/Logging/src/Logging/Logging.csproj` |
-| `Atya.Diagnostics.Metrics` | `packages/Metrics/src/Metrics/Metrics.csproj` |
-| `Atya.Diagnostics.Observation` | `packages/Observation/src/Observation/Observation.csproj` |
-| `Atya.Diagnostics.OpenTelemetry` | `packages/OpenTelemetry/src/OpenTelemetry/OpenTelemetry.csproj` |
-| `Atya.Diagnostics.Tracing` | `packages/Tracing/src/Tracing/Tracing.csproj` |
-| `Atya.Errors.Exceptions` | `packages/Exceptions/src/Exceptions/Exceptions.csproj` |
-| `Atya.Errors.ProblemDetails` | `packages/ProblemDetails/src/ProblemDetails/ProblemDetails.csproj` |
-| `Atya.Errors.Validation` | `packages/Validation/src/Validation/Validation.csproj` |
-| `Atya.Foundation.Abstractions` | `packages/Abstractions/src/Abstractions/Abstractions.csproj` |
-| `Atya.Foundation.Guards` | `packages/Guards/src/Guards/Guards.csproj` |
-| `Atya.Foundation.Primitives` | `packages/Primitives/src/Primitives/Primitives.csproj` |
-| `Atya.Foundation.Results` | `packages/Results/src/Results/Results.csproj` |
-| `Atya.Foundation.Serialization` | `packages/Serialization/src/Serialization/Serialization.csproj` |
-| `Atya.Governance.CodeQuality` | `packages/CodeQuality/src/CodeQuality/CodeQuality.csproj` |
-| `Atya.Governance.Testing` | `packages/Testing/src/Testing/Testing.csproj` |
-| `Atya.Hosting.BackgroundServices` | `packages/BackgroundServices/src/BackgroundServices/BackgroundServices.csproj` |
-| `Atya.Http.Client` | `packages/Client/src/Client/Client.csproj` |
-| `Atya.Messaging.Abstractions` | `packages/Messaging.Abstractions/src/Abstractions/Abstractions.csproj` |
-| `Atya.Messaging.InMemory` | `packages/Messaging.InMemory/src/InMemory/InMemory.csproj` |
-| `Atya.Messaging.Outbox` | `packages/Messaging.Outbox/src/Outbox/Outbox.csproj` |
-| `Atya.Tooling.Cli` | `packages/Cli/src/Cli/Cli.csproj` |
-| `Atya.Web.HealthChecks` | `packages/HealthChecks/src/HealthChecks/HealthChecks.csproj` |
-| `Atya.Web.Middleware` | `packages/Middleware/src/Middleware/Middleware.csproj` |
+| `Atya.Application.Idempotency` | `packages/Application/Idempotency/src/Idempotency/Idempotency.csproj` |
+| `Atya.Application.Mediator` | `packages/Application/Mediator/src/Mediator/Mediator.csproj` |
+| `Atya.Data.Pagination` | `packages/Data/Pagination/src/Pagination/Pagination.csproj` |
+| `Atya.Diagnostics.Logging` | `packages/Diagnostics/Logging/src/Logging/Logging.csproj` |
+| `Atya.Diagnostics.Metrics` | `packages/Diagnostics/Metrics/src/Metrics/Metrics.csproj` |
+| `Atya.Diagnostics.Observation` | `packages/Diagnostics/Observation/src/Observation/Observation.csproj` |
+| `Atya.Diagnostics.OpenTelemetry` | `packages/Diagnostics/OpenTelemetry/src/OpenTelemetry/OpenTelemetry.csproj` |
+| `Atya.Diagnostics.Tracing` | `packages/Diagnostics/Tracing/src/Tracing/Tracing.csproj` |
+| `Atya.Errors.Exceptions` | `packages/Errors/Exceptions/src/Exceptions/Exceptions.csproj` |
+| `Atya.Errors.ProblemDetails` | `packages/Errors/ProblemDetails/src/ProblemDetails/ProblemDetails.csproj` |
+| `Atya.Errors.Validation` | `packages/Errors/Validation/src/Validation/Validation.csproj` |
+| `Atya.Foundation.Abstractions` | `packages/Foundation/Abstractions/src/Abstractions/Abstractions.csproj` |
+| `Atya.Foundation.Guards` | `packages/Foundation/Guards/src/Guards/Guards.csproj` |
+| `Atya.Foundation.Primitives` | `packages/Foundation/Primitives/src/Primitives/Primitives.csproj` |
+| `Atya.Foundation.Results` | `packages/Foundation/Results/src/Results/Results.csproj` |
+| `Atya.Foundation.Serialization` | `packages/Foundation/Serialization/src/Serialization/Serialization.csproj` |
+| `Atya.Governance.CodeQuality` | `packages/Governance/CodeQuality/src/CodeQuality/CodeQuality.csproj` |
+| `Atya.Governance.Testing` | `packages/Governance/Testing/src/Testing/Testing.csproj` |
+| `Atya.Hosting.BackgroundServices` | `packages/Hosting/BackgroundServices/src/BackgroundServices/BackgroundServices.csproj` |
+| `Atya.Http.Client` | `packages/Http/Client/src/Client/Client.csproj` |
+| `Atya.Messaging.Abstractions` | `packages/Messaging/Abstractions/src/Abstractions/Abstractions.csproj` |
+| `Atya.Messaging.InMemory` | `packages/Messaging/InMemory/src/InMemory/InMemory.csproj` |
+| `Atya.Messaging.Outbox` | `packages/Messaging/Outbox/src/Outbox/Outbox.csproj` |
+| `Atya.Tooling.Cli` | `packages/Tooling/Cli/src/Cli/Cli.csproj` |
+| `Atya.Web.HealthChecks` | `packages/Web/HealthChecks/src/HealthChecks/HealthChecks.csproj` |
+| `Atya.Web.Middleware` | `packages/Web/Middleware/src/Middleware/Middleware.csproj` |
 
 Content-only packages (no binary, `symbols: none`) use the same two inputs:
 
 | Package id | `solution` and `package_project` |
 |---|---|
-| `Atya.Build.Sdk` | `packages/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj` |
+| `Atya.Build.Sdk` | `packages/Build/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj` |
 | `Atya.Templates.NuGetPackage` | `packages/Atya.Templates.NuGetPackage/Atya.Templates.NuGetPackage.csproj` |
 | `Atya.Templates.UiAutomation` | `packages/Atya.Templates.UiAutomation/Atya.Templates.UiAutomation.csproj` |
 

@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Http\\Client\\src\\Client\\Client.csproj",
+      "packages\\Http\\Client\\tests\\Client.UnitTests\\Client.UnitTests.csproj",
+      "packages\\Http\\Client\\samples\\Client.Samples.Console\\Client.Samples.Console.csproj",
+      "packages\\Http\\Client\\benchmarks\\Client.Benchmarks\\Client.Benchmarks.csproj"
+    ]
+  }
+}

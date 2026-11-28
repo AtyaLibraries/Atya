@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Web\\Middleware\\src\\Middleware\\Middleware.csproj",
+      "packages\\Web\\Middleware\\tests\\Middleware.UnitTests\\Middleware.UnitTests.csproj",
+      "packages\\Web\\Middleware\\samples\\Middleware.Samples.Console\\Middleware.Samples.Console.csproj",
+      "packages\\Web\\Middleware\\benchmarks\\Middleware.Benchmarks\\Middleware.Benchmarks.csproj"
+    ]
+  }
+}

@@ -132,7 +132,7 @@ jobs:
         shell: pwsh
         run: |
           $failed = @()
-          foreach ($filter in Get-ChildItem -Path packages -Filter '*.slnf' -File -Recurse -Depth 1 | Sort-Object FullName) {
+          foreach ($filter in Get-ChildItem -Path packages -Filter '*.slnf' -File -Recurse -Depth 2 | Sort-Object FullName) {
             Write-Host "::group::build $($filter.Name)"
             dotnet build $filter.FullName --configuration Release --nologo --verbosity minimal -p:RestoreLockedMode=true
             if ($LASTEXITCODE -ne 0) { $failed += $filter.Name }
@@ -152,7 +152,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     defaults:
       run:
-        working-directory: packages/Atya.Build.Sdk
+        working-directory: packages/Build/Atya.Build.Sdk
 
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -160,7 +160,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          global-json-file: packages/Atya.Build.Sdk/tests/InjectedTestConsumer/global.json
+          global-json-file: packages/Build/Atya.Build.Sdk/tests/InjectedTestConsumer/global.json
 
       - name: Pack SDK
         run: dotnet pack ./src/Atya.Build.Sdk.csproj -c Release -o ./_localfeed -p:PackageVersion=1.5.0
@@ -244,7 +244,7 @@ jobs:
           global-json-file: global.json
 
       - name: Pack SDK
-        run: dotnet pack packages/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj -c Release -o ./_localfeed -p:PackageVersion=0.0.0-ci.1
+        run: dotnet pack packages/Build/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj -c Release -o ./_localfeed -p:PackageVersion=0.0.0-ci.1
 
       # The publisher rejects ambiguous archive entries such as "Sdk//Sdk.props".
       - name: Verify the SDK package has canonical archive entries

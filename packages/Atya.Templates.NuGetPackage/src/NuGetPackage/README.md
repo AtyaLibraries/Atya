@@ -6,7 +6,7 @@
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Templates.NuGetPackage?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Templates.NuGetPackage)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Templates.NuGetPackage?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Templates.NuGetPackage)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/blob/main/LICENSE)
 
 ## 📖 Overview
 
@@ -97,7 +97,7 @@ Contributions are welcome! Please open an issue or pull request on [GitHub](http
 
 ## 📄 License
 
-Released under the **MIT** license. See [LICENSE](https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/blob/development/LICENSE) for details.
+Released under the **MIT** license. See [LICENSE](https://github.com/__GITHUB_OWNER__/Atya.Templates.NuGetPackage/blob/main/LICENSE) for details.
 
 ---
 

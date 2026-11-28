@@ -1,0 +1,66 @@
+<Project Sdk="Atya.Build.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Atya.Application.Mediator</AssemblyName>
+    <PackageId>Atya.Application.Mediator</PackageId>
+    <RootNamespace>Atya.Application.Mediator</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <Authors>Arsen Asulyan</Authors>
+    <Company>Atya</Company>
+    <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
+    <Description>Source-generated, reflection-free mediator contracts and dispatch for .NET applications.</Description>
+    <PackageTags>dotnet;atya;mediator;source-generator;results</PackageTags>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Mediator</RepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PackageValidationBaselineVersion>2.0.1</PackageValidationBaselineVersion>
+
+    <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>2.0</MinVerMinimumMajorMinor>
+    <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
+    <NoWarn Condition="'$(RepositoryUrl)' != '' And $(RepositoryUrl.Contains('__'))">$(NoWarn);CA1707;SA1300</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup Label="Runtime dependency">
+    <PackageReference Include="Atya.Foundation.Guards" />
+    <PackageReference Include="Atya.Foundation.Results" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup Label="Analyzer dependency">
+    <ProjectReference Include="..\Mediator.SourceGeneration\Mediator.SourceGeneration.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Pack the generator exactly as built for the current configuration: the path comes from the project reference
+       output, so a Release pack cannot ship a stale or missing DLL from another configuration. -->
+  <!-- The symbol package must carry the generator PDB at the same path as the analyzer DLL in the primary package. -->
+  <PropertyGroup>
+    <TargetsForTfmSpecificDebugSymbolsInPackage>$(TargetsForTfmSpecificDebugSymbolsInPackage);IncludeMediatorGeneratorSymbols</TargetsForTfmSpecificDebugSymbolsInPackage>
+  </PropertyGroup>
+
+  <Target Name="IncludeMediatorGeneratorSymbols">
+    <MSBuild Projects="..\Mediator.SourceGeneration\Mediator.SourceGeneration.csproj" Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=netstandard2.0">
+      <Output TaskParameter="TargetOutputs" ItemName="MediatorGeneratorSymbolsAssembly" />
+    </MSBuild>
+    <ItemGroup>
+      <TfmSpecificDebugSymbolsFile Include="@(MediatorGeneratorSymbolsAssembly->'%(RootDir)%(Directory)%(Filename).pdb')"
+                                   TargetPath="/analyzers/dotnet/cs/%(Filename).pdb"
+                                   TargetFramework="netstandard2.0" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="IncludeMediatorGeneratorInPackage" BeforeTargets="_GetPackageFiles">
+    <MSBuild Projects="..\Mediator.SourceGeneration\Mediator.SourceGeneration.csproj" Targets="GetTargetPath" Properties="Configuration=$(Configuration);TargetFramework=netstandard2.0">
+      <Output TaskParameter="TargetOutputs" ItemName="MediatorGeneratorAssembly" />
+    </MSBuild>
+    <ItemGroup>
+      <None Include="@(MediatorGeneratorAssembly)" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    </ItemGroup>
+  </Target>
+
+</Project>

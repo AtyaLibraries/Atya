@@ -29,7 +29,7 @@
   <ItemGroup Label="Runtime dependency">
     <PackageReference Include="Atya.Foundation.Guards" />
     <PackageReference Include="Atya.Foundation.Serialization" />
-    <PackageReference Include="Atya.Foundation.Time" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="Atya.Messaging.Abstractions" />
   </ItemGroup>
 

@@ -3,15 +3,29 @@ using Atya.Foundation.Guards;
 namespace Atya.Messaging.Outbox;
 
 /// <summary>
-/// Stores outbox messages in memory.
+/// A thread-safe, single-process outbox store for tests, samples and contract exercises. It is not durable and does not
+/// participate in any transaction, so it is not a production outbox.
 /// </summary>
 public sealed class InMemoryOutboxStore : IOutboxStore
 {
     private readonly object _sync = new();
     private readonly List<OutboxMessage> _messages = [];
+    private readonly TimeProvider _timeProvider;
 
     /// <summary>
-    /// Gets a snapshot of all stored messages.
+    /// Initializes a new instance of the <see cref="InMemoryOutboxStore"/> class.
+    /// </summary>
+    /// <param name="timeProvider">The time provider that defines now.</param>
+    public InMemoryOutboxStore(TimeProvider timeProvider)
+    {
+        _timeProvider = Guard.AgainstNull(timeProvider);
+    }
+
+    /// <inheritdoc />
+    public bool IsEphemeral => true;
+
+    /// <summary>
+    /// Gets a snapshot of every stored message.
     /// </summary>
     public IReadOnlyList<OutboxMessage> Messages
     {
@@ -46,64 +60,147 @@ public sealed class InMemoryOutboxStore : IOutboxStore
     }
 
     /// <inheritdoc />
-    public ValueTask<IReadOnlyList<OutboxMessage>> LoadPendingAsync(
+    public ValueTask<OutboxClaim> ClaimAsync(
         int maxCount,
+        TimeSpan lease,
+        string owner,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         Guard.AgainstZeroOrNegative(maxCount);
+        Guard.AgainstNullOrWhiteSpace(owner);
+        ValidatePositive(lease, nameof(lease));
 
         lock (_sync)
         {
-            IReadOnlyList<OutboxMessage> messages = _messages
-                .Where(message => message.Status == OutboxMessageStatus.Pending)
-                .OrderBy(message => message.OccurredAt)
+            DateTimeOffset now = _timeProvider.GetUtcNow();
+            DateTimeOffset expiresAt = now + lease;
+            var token = new OutboxClaimToken(Guid.NewGuid().ToString("N"));
+
+            // One atomic selection and stamp. Expired claims are reclaimed here, so a crashed relay needs no recovery job.
+            string[] ids = _messages
+                .Where(message => IsEligible(message, now))
+                .OrderBy(message => message.NextAttemptAt)
+                .ThenBy(message => message.OccurredAt)
                 .ThenBy(message => message.Id, StringComparer.Ordinal)
                 .Take(maxCount)
+                .Select(message => message.Id)
                 .ToArray();
 
-            return ValueTask.FromResult(messages);
+            var claimed = new List<OutboxMessage>(ids.Length);
+            foreach (string id in ids)
+            {
+                int index = IndexOf(id);
+                OutboxMessage stamped = _messages[index].Claim(token, owner, expiresAt);
+                _messages[index] = stamped;
+                claimed.Add(stamped);
+            }
+
+            return ValueTask.FromResult(new OutboxClaim(token, expiresAt, claimed));
         }
     }
 
     /// <inheritdoc />
-    public ValueTask MarkPublishedAsync(
-        string id,
-        DateTimeOffset publishedAt,
+    public ValueTask<OutboxTransition> RenewAsync(
+        OutboxClaimToken token,
+        TimeSpan extension,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        Update(id, message => message.MarkPublished(publishedAt));
-        return ValueTask.CompletedTask;
-    }
-
-    /// <inheritdoc />
-    public ValueTask MarkFailedAsync(
-        string id,
-        DateTimeOffset attemptedAt,
-        string failure,
-        bool terminal = false,
-        CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        Update(id, message => message.MarkFailed(attemptedAt, failure, terminal));
-        return ValueTask.CompletedTask;
-    }
-
-    private void Update(string id, Func<OutboxMessage, OutboxMessage> update)
-    {
-        Guard.AgainstNullOrWhiteSpace(id);
-        Guard.AgainstNull(update);
+        Guard.AgainstNull(token);
+        ValidatePositive(extension, nameof(extension));
 
         lock (_sync)
         {
-            var index = _messages.FindIndex(message => string.Equals(message.Id, id, StringComparison.Ordinal));
-            if (index < 0)
+            DateTimeOffset expiresAt = _timeProvider.GetUtcNow() + extension;
+            bool renewed = false;
+            for (int index = 0; index < _messages.Count; index++)
             {
-                throw new KeyNotFoundException($"Outbox message '{id}' was not found.");
+                OutboxMessage message = _messages[index];
+                if (message.Status == OutboxMessageStatus.Claimed && message.ClaimToken == token)
+                {
+                    _messages[index] = message.Renew(expiresAt);
+                    renewed = true;
+                }
             }
 
-            _messages[index] = update(_messages[index]);
+            return ValueTask.FromResult(renewed ? OutboxTransition.Applied : OutboxTransition.ClaimLost);
+        }
+    }
+
+    /// <inheritdoc />
+    public ValueTask<OutboxTransition> MarkPublishedAsync(
+        OutboxClaimToken token,
+        string id,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Guard.AgainstNull(token);
+        Guard.AgainstNullOrWhiteSpace(id);
+
+        return ValueTask.FromResult(Transition(token, id, message => message.MarkPublished(_timeProvider.GetUtcNow())));
+    }
+
+    /// <inheritdoc />
+    public ValueTask<OutboxTransition> MarkFailedAsync(
+        OutboxClaimToken token,
+        string id,
+        OutboxFailure failure,
+        DateTimeOffset? nextAttemptAt,
+        bool terminal,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Guard.AgainstNull(token);
+        Guard.AgainstNullOrWhiteSpace(id);
+        Guard.AgainstNull(failure);
+        if (!terminal && nextAttemptAt is null)
+        {
+            throw new ArgumentNullException(nameof(nextAttemptAt), "A retryable failure needs the next attempt time.");
+        }
+
+        return ValueTask.FromResult(Transition(
+            token,
+            id,
+            message => message.MarkFailed(_timeProvider.GetUtcNow(), failure, nextAttemptAt, terminal)));
+    }
+
+    private static void ValidatePositive(TimeSpan value, string name)
+    {
+        if (value <= TimeSpan.Zero)
+        {
+            throw new ArgumentOutOfRangeException(name, value, "The value must be greater than zero.");
+        }
+    }
+
+    private static bool IsEligible(OutboxMessage message, DateTimeOffset now) => message.Status switch
+    {
+        OutboxMessageStatus.Pending => message.NextAttemptAt <= now,
+        OutboxMessageStatus.Claimed => message.ClaimLeaseExpiresAt <= now,
+        _ => false,
+    };
+
+    private int IndexOf(string id) =>
+        _messages.FindIndex(message => string.Equals(message.Id, id, StringComparison.Ordinal));
+
+    private OutboxTransition Transition(OutboxClaimToken token, string id, Func<OutboxMessage, OutboxMessage> update)
+    {
+        lock (_sync)
+        {
+            int index = IndexOf(id);
+            if (index < 0)
+            {
+                return OutboxTransition.NotFound;
+            }
+
+            OutboxMessage current = _messages[index];
+            if (current.Status != OutboxMessageStatus.Claimed || current.ClaimToken != token)
+            {
+                return OutboxTransition.ClaimLost;
+            }
+
+            _messages[index] = update(current);
+            return OutboxTransition.Applied;
         }
     }
 }

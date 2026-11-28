@@ -1,4 +1,3 @@
-using Atya.Foundation.Time;
 using Atya.Messaging.Abstractions;
 
 namespace Atya.Messaging.Outbox.Samples.ConsoleApp;
@@ -14,9 +13,9 @@ public static class Program
     /// <returns>A task that completes when the sample has run.</returns>
     public static async Task Main()
     {
-        var store = new InMemoryOutboxStore();
-        var clock = new SystemClock();
-        var outboxPublisher = new OutboxPublisher<OrderSubmitted>(store, clock);
+        var registry = new OutboxContractRegistry().Register<OrderSubmitted>("orders.submitted");
+        var store = new InMemoryOutboxStore(TimeProvider.System);
+        var outboxPublisher = new OutboxPublisher<OrderSubmitted>(store, TimeProvider.System, new OutboxMessageSerializer(registry));
 
         await outboxPublisher.PublishAsync(
             new OrderSubmitted("order-123"),
@@ -25,9 +24,9 @@ public static class Program
                 "correlation-123"));
 
         var transportPublisher = new ConsolePublisher();
-        var relay = new OutboxRelay(store, transportPublisher, clock);
+        var relay = new OutboxRelay(store, transportPublisher, TimeProvider.System, registry, new OutboxRelayOptions());
 
-        var result = await relay.PublishPendingAsync(10);
+        var result = await relay.PublishPendingAsync();
 
         Console.WriteLine($"Attempted: {result.AttemptedCount}");
         Console.WriteLine($"Published: {result.PublishedCount}");

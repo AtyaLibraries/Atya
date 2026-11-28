@@ -1,4 +1,3 @@
-using Atya.Foundation.Time;
 using Atya.Messaging.Abstractions;
 using BenchmarkDotNet.Attributes;
 
@@ -10,7 +9,6 @@ namespace Atya.Messaging.Outbox.Benchmarks;
 [MemoryDiagnoser]
 public class OutboxBenchmarks
 {
-    private readonly SystemClock _clock = new();
     private InMemoryOutboxStore _store = null!;
     private OutboxPublisher<BenchmarkMessage> _publisher = null!;
 
@@ -26,8 +24,9 @@ public class OutboxBenchmarks
     [IterationSetup]
     public void Setup()
     {
-        _store = new InMemoryOutboxStore();
-        _publisher = new OutboxPublisher<BenchmarkMessage>(_store, _clock);
+        var registry = new OutboxContractRegistry().Register<BenchmarkMessage>("benchmark.message");
+        _store = new InMemoryOutboxStore(TimeProvider.System);
+        _publisher = new OutboxPublisher<BenchmarkMessage>(_store, TimeProvider.System, new OutboxMessageSerializer(registry));
     }
 
     /// <summary>

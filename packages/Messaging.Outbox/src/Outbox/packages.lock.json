@@ -4,21 +4,15 @@
     "net10.0": {
       "Atya.Foundation.Guards": {
         "type": "Direct",
-        "requested": "[1.0.2, )",
-        "resolved": "1.0.2",
-        "contentHash": "pK0hllKNECWmAK1XInrp94OSon9NFnbkPL/P37WzUD1riSR/AuaeRo0/VkPP8fw6KuAR3IrqsIHNv2l+soKBhA=="
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "AKdLrehqfdZjwgSzm3TkeOChzL934l28eraXaYyJEN3VNopVWa7/cVRAwFY7bs4UbwmnReYyczCnzM5mrVZQag=="
       },
       "Atya.Foundation.Serialization": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "c4WK6TByQ0MD7OyO8smGt7vBDgxqLGWZ0+0xOXfVCqHrob9L0iH/JVrmFY9Fabyi+LtBAqrPzuP2QrxY12GF5Q=="
-      },
-      "Atya.Foundation.Time": {
-        "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "tfr4e0DEQFrNpq0/bGULhKpFnqLfokWxRjGoo5Q+P3/wDpVMPzwzKovS3i/A2jYN4r4dZUXzgJFymF44kqQN0g=="
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "bkTYD7guhzWm4EIDj6Dl1y9AjEjl/+AdDP8+uhnLYGv1G9ozB+QeqLR2CvS8ObZZjqIEWrut67WnPnJfO4DQSQ=="
       },
       "Atya.Governance.CodeQuality": {
         "type": "Direct",
@@ -34,6 +28,15 @@
         "dependencies": {
           "Atya.Foundation.Abstractions": "1.0.4",
           "Atya.Foundation.Guards": "1.0.2"
+        }
+      },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "type": "Direct",
+        "requested": "[10.0.15, )",
+        "resolved": "10.0.15",
+        "contentHash": "s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
         }
       },
       "Microsoft.SourceLink.GitHub": {
@@ -65,6 +68,11 @@
         "dependencies": {
           "System.IO.Hashing": "10.0.11"
         }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.15",
+        "contentHash": "KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA=="
       },
       "Microsoft.SourceLink.Common": {
         "type": "Transitive",

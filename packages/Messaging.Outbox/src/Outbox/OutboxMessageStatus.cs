@@ -6,7 +6,7 @@ namespace Atya.Messaging.Outbox;
 public enum OutboxMessageStatus
 {
     /// <summary>
-    /// The message is waiting to be published.
+    /// The message is waiting to be claimed. It becomes eligible when its next-attempt time has passed.
     /// </summary>
     Pending = 0,
 
@@ -16,7 +16,12 @@ public enum OutboxMessageStatus
     Published = 1,
 
     /// <summary>
-    /// The message exhausted retry attempts and will not be loaded for publishing again.
+    /// The message failed terminally and will not be retried.
     /// </summary>
     Failed = 2,
+
+    /// <summary>
+    /// A relay holds a claim on the message until its lease expires.
+    /// </summary>
+    Claimed = 3,
 }

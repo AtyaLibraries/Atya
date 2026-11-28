@@ -1,257 +1,421 @@
-using Atya.Foundation.Time;
+using System.Text.Json;
 using Atya.Messaging.Abstractions;
+using Microsoft.Extensions.Time.Testing;
 
 namespace Atya.Messaging.Outbox.UnitTests;
 
-public sealed class OutboxTests
+/// <summary>
+/// The store contract. Every <see cref="IOutboxStore"/> implementation must pass this suite by deriving from it.
+/// </summary>
+public abstract class OutboxStoreConformanceTests
 {
+    protected FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 11, 27, 10, 0, 0, TimeSpan.Zero));
+
+    protected abstract IOutboxStore CreateStore(TimeProvider timeProvider);
+
     [Fact]
-    public async Task Publisher_Stores_Serialized_Pending_Message()
+    public async Task Claim_RacingRelays_NeverReceiveTheSameRow()
     {
-        var clock = new TestClock(new DateTimeOffset(2026, 7, 12, 20, 0, 0, TimeSpan.Zero));
-        var store = new InMemoryOutboxStore();
-        var publisher = new OutboxPublisher<TestMessage>(store, clock);
-        var cancellationToken = TestContext.Current.CancellationToken;
-        var options = new MessagePublishOptions(
-            "message-1",
-            "correlation-1",
-            new Dictionary<string, string>
+        for (int round = 0; round < 50; round++)
+        {
+            IOutboxStore store = CreateStore(Time);
+            for (int i = 0; i < 40; i++)
             {
-                ["tenant"] = "test",
-            });
+                await store.AddAsync(Row($"r{round}-{i}"), CancellationToken.None);
+            }
 
-        await publisher.PublishAsync(new TestMessage("created"), options, cancellationToken);
+            using var barrier = new Barrier(6);
+            Task<OutboxClaim>[] tasks = Enumerable.Range(0, 6)
+                .Select(n => Task.Run(async () =>
+                {
+                    barrier.SignalAndWait();
+                    return await store.ClaimAsync(10, TimeSpan.FromMinutes(1), "relay" + n, CancellationToken.None);
+                }, TestContext.Current.CancellationToken))
+                .ToArray();
+            OutboxClaim[] claims = await Task.WhenAll(tasks);
 
-        var stored = store.Messages.Should().ContainSingle().Subject;
-        stored.Status.Should().Be(OutboxMessageStatus.Pending);
-        stored.MessageId.Should().Be("message-1");
-        stored.CorrelationId.Should().Be("correlation-1");
-        stored.Headers.Should().Contain("tenant", "test");
-        stored.OccurredAt.Should().Be(clock.UtcNowOffset);
-        stored.MessageTypeName.Should().Contain(nameof(TestMessage));
-        stored.Payload.Should().Contain("created");
+            string[] ids = claims.SelectMany(c => c.Messages).Select(m => m.Id).ToArray();
+            ids.Should().OnlyHaveUniqueItems();
+            ids.Length.Should().Be(40);
+        }
     }
 
     [Fact]
-    public async Task Relay_Publishes_Runtime_Message_Type_And_Marks_Published()
+    public async Task StaleAcknowledgement_AfterAnotherClaimTookTheRow_IsClaimLost()
     {
-        var clock = new TestClock(new DateTimeOffset(2026, 7, 12, 20, 0, 0, TimeSpan.Zero));
-        var store = new InMemoryOutboxStore();
-        var source = new OutboxPublisher<TestMessage>(store, clock);
-        var cancellationToken = TestContext.Current.CancellationToken;
-        await source.PublishAsync(
-            new TestMessage("created"),
-            new MessagePublishOptions("message-1", "correlation-1"),
-            cancellationToken);
-        var publishedAt = clock.UtcNowOffset.AddMinutes(1);
-        clock.UtcNowOffset = publishedAt;
-        var transport = new RecordingPublisher();
-        var relay = new OutboxRelay(store, transport, clock);
+        IOutboxStore store = CreateStore(Time);
+        await store.AddAsync(Row("a"), CancellationToken.None);
+        OutboxClaim first = await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "A", CancellationToken.None);
+        Time.Advance(TimeSpan.FromSeconds(11));
+        OutboxClaim second = await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "B", CancellationToken.None);
 
-        var result = await relay.PublishPendingAsync(10, cancellationToken);
+        (await store.MarkPublishedAsync(first.Token, "a", CancellationToken.None)).Should().Be(OutboxTransition.ClaimLost);
+        (await store.RenewAsync(first.Token, TimeSpan.FromSeconds(10), CancellationToken.None)).Should().Be(OutboxTransition.ClaimLost);
+        (await store.MarkFailedAsync(first.Token, "a", Failure(), Time.GetUtcNow(), false, CancellationToken.None)).Should().Be(OutboxTransition.ClaimLost);
+        (await store.MarkPublishedAsync(second.Token, "a", CancellationToken.None)).Should().Be(OutboxTransition.Applied);
+    }
 
-        result.AttemptedCount.Should().Be(1);
+    [Fact]
+    public async Task UnknownRow_IsNotFound()
+    {
+        IOutboxStore store = CreateStore(Time);
+        OutboxClaim claim = await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "A", CancellationToken.None);
+
+        (await store.MarkPublishedAsync(claim.Token, "missing", CancellationToken.None)).Should().Be(OutboxTransition.NotFound);
+    }
+
+    [Fact]
+    public async Task Claim_HonoursNextAttemptAt_AndReclaimsExpiredLeases()
+    {
+        IOutboxStore store = CreateStore(Time);
+        await store.AddAsync(Row("a"), CancellationToken.None);
+        OutboxClaim claim = await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "A", CancellationToken.None);
+        await store.MarkFailedAsync(claim.Token, "a", Failure(), Time.GetUtcNow().AddSeconds(30), false, CancellationToken.None);
+
+        (await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "A", CancellationToken.None)).Messages.Should().BeEmpty();
+        Time.Advance(TimeSpan.FromSeconds(30));
+        OutboxClaim again = await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "A", CancellationToken.None);
+        again.Messages.Should().ContainSingle();
+        (await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "B", CancellationToken.None)).Messages.Should().BeEmpty();
+        Time.Advance(TimeSpan.FromSeconds(11));
+        (await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "B", CancellationToken.None)).Messages.Should().ContainSingle();
+    }
+
+    [Fact]
+    public async Task Renew_ExtendsTheWholeClaim()
+    {
+        IOutboxStore store = CreateStore(Time);
+        await store.AddAsync(Row("a"), CancellationToken.None);
+        await store.AddAsync(Row("b"), CancellationToken.None);
+        OutboxClaim claim = await store.ClaimAsync(2, TimeSpan.FromSeconds(10), "A", CancellationToken.None);
+        Time.Advance(TimeSpan.FromSeconds(8));
+
+        (await store.RenewAsync(claim.Token, TimeSpan.FromSeconds(30), CancellationToken.None)).Should().Be(OutboxTransition.Applied);
+        Time.Advance(TimeSpan.FromSeconds(20));
+
+        (await store.ClaimAsync(2, TimeSpan.FromSeconds(10), "B", CancellationToken.None)).Messages.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Cancellation_DoesNotReleaseSilently_RowsBecomeClaimableWhenTheLeaseLapses()
+    {
+        IOutboxStore store = CreateStore(Time);
+        await store.AddAsync(Row("a"), CancellationToken.None);
+        await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "A", CancellationToken.None);
+
+        (await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "B", CancellationToken.None)).Messages.Should().BeEmpty();
+        Time.Advance(TimeSpan.FromSeconds(10));
+        (await store.ClaimAsync(1, TimeSpan.FromSeconds(10), "B", CancellationToken.None)).Messages.Should().ContainSingle();
+    }
+
+    protected static OutboxMessage Row(string id) =>
+        new(id, "orders.placed", 1, "{}", "m-" + id, null, null, new DateTimeOffset(2026, 11, 27, 10, 0, 0, TimeSpan.Zero));
+
+    protected static OutboxFailure Failure() => new("System.Exception", "Exception", "h");
+}
+
+public sealed class InMemoryOutboxStoreConformanceTests : OutboxStoreConformanceTests
+{
+    protected override IOutboxStore CreateStore(TimeProvider timeProvider) => new InMemoryOutboxStore(timeProvider);
+
+    [Fact]
+    public void Store_IsEphemeral() => CreateStore(Time).IsEphemeral.Should().BeTrue();
+}
+
+public sealed class OutboxRelayTests
+{
+    private readonly FakeTimeProvider _time = new(new DateTimeOffset(2026, 11, 27, 10, 0, 0, TimeSpan.Zero));
+    private readonly OutboxContractRegistry _registry = new OutboxContractRegistry().Register<OrderPlaced>("orders.placed");
+
+    [Fact]
+    public async Task Publisher_StoresContractNameAndNoAssemblyQualifiedName()
+    {
+        InMemoryOutboxStore store = new(_time);
+        await Publisher(store).PublishAsync(new OrderPlaced("o-1"), new MessagePublishOptions("m-1", "c-1", new Dictionary<string, string> { ["tenant"] = "t" }), TestContext.Current.CancellationToken);
+
+        OutboxMessage stored = store.Messages.Should().ContainSingle().Subject;
+        stored.ContractName.Should().Be("orders.placed");
+        stored.SchemaVersion.Should().Be(1);
+        stored.Status.Should().Be(OutboxMessageStatus.Pending);
+        stored.OccurredAt.Should().Be(_time.GetUtcNow());
+        string everything = JsonSerializer.Serialize(new object?[] { stored.Id, stored.ContractName, stored.Payload, stored.MessageId, stored.CorrelationId, stored.Headers, stored.LastFailure });
+        everything.Should().NotContain("Version=").And.NotContain("PublicKeyToken").And.NotContain(typeof(OrderPlaced).Assembly.GetName().Name!);
+    }
+
+    [Fact]
+    public async Task Relay_PublishesRegisteredType_AndAcknowledges()
+    {
+        InMemoryOutboxStore store = new(_time);
+        await Publisher(store).PublishAsync(new OrderPlaced("o-1"), new MessagePublishOptions("m-1", "c-1"), TestContext.Current.CancellationToken);
+        RecordingPublisher transport = new();
+
+        OutboxRelayResult result = await Relay(store, transport).PublishPendingAsync(TestContext.Current.CancellationToken);
+
         result.PublishedCount.Should().Be(1);
-        result.FailedCount.Should().Be(0);
-        transport.Published.Should().ContainSingle()
-            .Which.Should().BeEquivalentTo(new PublishedMessage(typeof(TestMessage), "created", "message-1", "correlation-1"));
-        var stored = store.Messages.Should().ContainSingle().Subject;
-        stored.Status.Should().Be(OutboxMessageStatus.Published);
-        stored.PublishedAt.Should().Be(publishedAt);
-        stored.LastError.Should().BeNull();
+        transport.Published.Should().ContainSingle().Which.Type.Should().Be(typeof(OrderPlaced));
+        store.Messages.Single().Status.Should().Be(OutboxMessageStatus.Published);
     }
 
     [Fact]
-    public async Task Relay_Records_Failure_And_Keeps_Message_Pending()
+    public async Task PoisonMessage_FollowsTheBackoffSchedule_AndIsTerminalAfterMaxAttempts()
     {
-        var clock = new TestClock(new DateTimeOffset(2026, 7, 12, 20, 0, 0, TimeSpan.Zero));
-        var store = new InMemoryOutboxStore();
-        var source = new OutboxPublisher<TestMessage>(store, clock);
-        var cancellationToken = TestContext.Current.CancellationToken;
-        await source.PublishAsync(new TestMessage("created"), cancellationToken: cancellationToken);
-        var failedAt = clock.UtcNowOffset.AddMinutes(1);
-        clock.UtcNowOffset = failedAt;
-        var relay = new OutboxRelay(store, new ThrowingPublisher(), clock);
+        InMemoryOutboxStore store = new(_time);
+        await Publisher(store).PublishAsync(new OrderPlaced("o"), null, TestContext.Current.CancellationToken);
+        OutboxRelay relay = Relay(store, new ThrowingPublisher());
+        DateTimeOffset start = _time.GetUtcNow();
+        int[] expectedOffsets = [0, 5, 15, 35, 75];
 
-        var result = await relay.PublishPendingAsync(10, cancellationToken);
+        for (int attempt = 0; attempt < expectedOffsets.Length; attempt++)
+        {
+            if (attempt > 0)
+            {
+                _time.Advance(TimeSpan.FromSeconds(expectedOffsets[attempt] - expectedOffsets[attempt - 1] - 1));
+                (await relay.PublishPendingAsync(TestContext.Current.CancellationToken)).AttemptedCount.Should().Be(0, "no claim is possible before NextAttemptAt");
+                _time.Advance(TimeSpan.FromSeconds(1));
+            }
 
-        result.AttemptedCount.Should().Be(1);
-        result.PublishedCount.Should().Be(0);
-        result.FailedCount.Should().Be(1);
-        var stored = store.Messages.Should().ContainSingle().Subject;
-        stored.Status.Should().Be(OutboxMessageStatus.Pending);
-        stored.AttemptCount.Should().Be(1);
-        stored.LastAttemptAt.Should().Be(failedAt);
-        stored.LastError.Should().Be("transport unavailable");
+            _time.GetUtcNow().Should().Be(start.AddSeconds(expectedOffsets[attempt]));
+            (await relay.PublishPendingAsync(TestContext.Current.CancellationToken)).AttemptedCount.Should().Be(1);
+        }
+
+        OutboxMessage final = store.Messages.Single();
+        final.Status.Should().Be(OutboxMessageStatus.Failed);
+        final.AttemptCount.Should().Be(5);
+        _time.Advance(TimeSpan.FromHours(1));
+        (await relay.PublishPendingAsync(TestContext.Current.CancellationToken)).AttemptedCount.Should().Be(0);
     }
 
     [Fact]
-    public async Task Relay_Marks_Message_Failed_After_Max_Attempts_And_Stops_Reloading()
+    public async Task UnknownContract_IsTerminalOnFirstSight()
     {
-        var clock = new TestClock(new DateTimeOffset(2026, 7, 12, 20, 0, 0, TimeSpan.Zero));
-        var store = new InMemoryOutboxStore();
-        var source = new OutboxPublisher<TestMessage>(store, clock);
-        var cancellationToken = TestContext.Current.CancellationToken;
-        await source.PublishAsync(new TestMessage("created"), cancellationToken: cancellationToken);
-        var relay = new OutboxRelay(store, new ThrowingPublisher(), clock, maxAttempts: 2);
+        InMemoryOutboxStore store = new(_time);
+        await store.AddAsync(new OutboxMessage("x", "legacy.thing", 1, "{}", "m", null, null, _time.GetUtcNow()), TestContext.Current.CancellationToken);
 
-        var firstResult = await relay.PublishPendingAsync(10, cancellationToken);
-        clock.UtcNowOffset = clock.UtcNowOffset.AddMinutes(1);
-        var secondResult = await relay.PublishPendingAsync(10, cancellationToken);
-        var pending = await store.LoadPendingAsync(10, cancellationToken);
-        var thirdResult = await relay.PublishPendingAsync(10, cancellationToken);
+        OutboxRelayResult result = await Relay(store, new RecordingPublisher()).PublishPendingAsync(TestContext.Current.CancellationToken);
 
-        firstResult.AttemptedCount.Should().Be(1);
-        secondResult.AttemptedCount.Should().Be(1);
-        thirdResult.AttemptedCount.Should().Be(0);
-        pending.Should().BeEmpty();
-        var stored = store.Messages.Should().ContainSingle().Subject;
-        stored.Status.Should().Be(OutboxMessageStatus.Failed);
-        stored.AttemptCount.Should().Be(2);
-        stored.LastError.Should().Be("transport unavailable");
+        result.TerminalCount.Should().Be(1);
+        store.Messages.Single().Status.Should().Be(OutboxMessageStatus.Failed);
     }
 
     [Fact]
-    public async Task Store_Loads_Pending_Messages_In_Occurred_Order()
+    public async Task UnknownVersionAndBadPayload_AreTerminal()
     {
-        var store = new InMemoryOutboxStore();
-        var cancellationToken = TestContext.Current.CancellationToken;
-        await store.AddAsync(CreateMessage("c", 3), cancellationToken);
-        await store.AddAsync(CreateMessage("a", 1), cancellationToken);
-        await store.AddAsync(CreateMessage("b", 2), cancellationToken);
+        InMemoryOutboxStore store = new(_time);
+        await store.AddAsync(new OutboxMessage("v2", "orders.placed", 2, "{}", "m1", null, null, _time.GetUtcNow()), TestContext.Current.CancellationToken);
+        await store.AddAsync(new OutboxMessage("bad", "orders.placed", 1, "not json", "m2", null, null, _time.GetUtcNow()), TestContext.Current.CancellationToken);
+        await store.AddAsync(new OutboxMessage("null", "orders.placed", 1, "null", "m3", null, null, _time.GetUtcNow()), TestContext.Current.CancellationToken);
 
-        var messages = await store.LoadPendingAsync(2, cancellationToken);
+        OutboxRelayResult result = await Relay(store, new RecordingPublisher()).PublishPendingAsync(TestContext.Current.CancellationToken);
 
-        messages.Select(message => message.Id).Should().Equal("a", "b");
+        result.TerminalCount.Should().Be(3);
     }
 
     [Fact]
-    public async Task Store_Does_Not_Load_Published_Or_Failed_Messages()
+    public async Task HostileExceptionMessages_NeverReachLastFailure_AndTheBoundHolds()
     {
-        var store = new InMemoryOutboxStore();
-        var cancellationToken = TestContext.Current.CancellationToken;
-        await store.AddAsync(CreateMessage("pending", 1), cancellationToken);
-        await store.AddAsync(CreateMessage("published", 2), cancellationToken);
-        await store.AddAsync(CreateMessage("failed", 3), cancellationToken);
+        string[] corpus =
+        [
+            "Server=tcp:prod.db.example;Password=hunter2;User Id=sa",
+            "connect failed amqps://user:secretpass@broker.example.com:5671/vhost",
+            "SELECT * FROM users WHERE token='abc123'",
+            "Authorization: Bearer abc.def.ghi",
+            new string('A', 100_000),
+        ];
 
-        await store.MarkPublishedAsync(
-            "published",
-            new DateTimeOffset(2026, 7, 12, 20, 1, 0, TimeSpan.Zero),
-            cancellationToken);
-        await store.MarkFailedAsync(
-            "failed",
-            new DateTimeOffset(2026, 7, 12, 20, 1, 0, TimeSpan.Zero),
-            "transport unavailable",
-            terminal: true,
-            cancellationToken);
+        foreach (string hostile in corpus)
+        {
+            InMemoryOutboxStore store = new(_time);
+            await Publisher(store).PublishAsync(new OrderPlaced("o"), null, TestContext.Current.CancellationToken);
+            OutboxRelayOptions options = Options();
+            options.MaxFailureLength = 128;
+            options.DescribeFailure = ex => new OutboxFailure(ex.GetType().FullName!, ex.Message, null);
+            await new OutboxRelay(store, new ThrowingPublisher(hostile), _time, _registry, options).PublishPendingAsync(TestContext.Current.CancellationToken);
 
-        var messages = await store.LoadPendingAsync(10, cancellationToken);
-
-        messages.Should().ContainSingle()
-            .Which.Id.Should().Be("pending");
+            OutboxFailure failure = store.Messages.Single().LastFailure!;
+            failure.Description.Length.Should().BeLessThanOrEqualTo(128);
+            failure.Description.Should().NotContain("hunter2").And.NotContain("secretpass").And.NotContain("broker.example").And.NotContain("abc123").And.NotContain("abc.def").And.NotContain("prod.db");
+            failure.Handle.Should().NotBeNullOrWhiteSpace();
+        }
     }
 
     [Fact]
-    public void Message_Copies_Empty_Headers_And_Normalizes_Blank_Correlation_And_Error()
+    public async Task DefaultFailure_PersistsOnlyTheTypeName()
     {
-        var message = new OutboxMessage(
-            "message",
-            typeof(TestMessage).AssemblyQualifiedName!,
-            """{"name":"created"}""",
-            "message-1",
-            " ",
-            null,
-            new DateTimeOffset(2026, 7, 12, 20, 0, 0, TimeSpan.Zero),
-            lastError: " ");
+        InMemoryOutboxStore store = new(_time);
+        await Publisher(store).PublishAsync(new OrderPlaced("o"), null, TestContext.Current.CancellationToken);
 
-        message.CorrelationId.Should().BeNull();
-        message.Headers.Should().BeEmpty();
-        message.LastError.Should().BeNull();
+        await Relay(store, new ThrowingPublisher("Password=hunter2")).PublishPendingAsync(TestContext.Current.CancellationToken);
+
+        OutboxFailure failure = store.Messages.Single().LastFailure!;
+        failure.Description.Should().Be(nameof(InvalidOperationException));
+        failure.ErrorType.Should().Be(typeof(InvalidOperationException).FullName);
     }
 
     [Fact]
-    public void Message_Requires_Utc_Timestamps()
+    public async Task AcknowledgeFailure_DoesNotRecordAFailure_AndTheRowIsResentAfterTheLease()
     {
-        var create = () => new OutboxMessage(
-            "message",
-            typeof(TestMessage).AssemblyQualifiedName!,
-            """{"name":"created"}""",
-            "message-1",
-            null,
-            null,
-            new DateTimeOffset(2026, 7, 12, 20, 0, 0, TimeSpan.FromHours(1)));
+        InMemoryOutboxStore inner = new(_time);
+        await Publisher(inner).PublishAsync(new OrderPlaced("o"), null, TestContext.Current.CancellationToken);
+        AckFailingStore store = new(inner);
+        RecordingPublisher transport = new();
+        OutboxRelay relay = Relay(store, transport);
 
-        create.Should().Throw<ArgumentException>()
-            .WithMessage("The value must use a UTC offset.*");
+        await relay.PublishPendingAsync(TestContext.Current.CancellationToken);
+        inner.Messages.Single().LastFailure.Should().BeNull();
+        inner.Messages.Single().Status.Should().Be(OutboxMessageStatus.Claimed);
+        _time.Advance(TimeSpan.FromMinutes(3));
+        store.Fail = false;
+        await relay.PublishPendingAsync(TestContext.Current.CancellationToken);
+
+        transport.Published.Should().HaveCount(2);
+        inner.Messages.Single().Status.Should().Be(OutboxMessageStatus.Published);
     }
 
     [Fact]
-    public async Task Store_Rejects_Duplicate_Message_Ids()
+    public async Task CancelledPass_LeavesUnprocessedRowsClaimableAfterTheLease()
     {
-        var store = new InMemoryOutboxStore();
-        var cancellationToken = TestContext.Current.CancellationToken;
-        await store.AddAsync(CreateMessage("duplicate", 1), cancellationToken);
+        InMemoryOutboxStore store = new(_time);
+        for (int i = 0; i < 3; i++)
+        {
+            await Publisher(store).PublishAsync(new OrderPlaced("o" + i), null, TestContext.Current.CancellationToken);
+        }
 
-        var addDuplicate = async () => await store.AddAsync(CreateMessage("duplicate", 2), cancellationToken);
+        using CancellationTokenSource cts = new();
+        RecordingPublisher transport = new() { OnPublish = () => cts.Cancel() };
+        Func<Task> pass = async () => await Relay(store, transport).PublishPendingAsync(cts.Token);
 
-        await addDuplicate.Should().ThrowAsync<ArgumentException>()
-            .WithMessage("Outbox message 'duplicate' already exists.*");
+        await pass.Should().ThrowAsync<OperationCanceledException>();
+        _time.Advance(TimeSpan.FromMinutes(3));
+        OutboxClaim claim = await store.ClaimAsync(10, TimeSpan.FromMinutes(1), "next", CancellationToken.None);
+
+        claim.Messages.Should().NotBeEmpty();
     }
 
-    private static OutboxMessage CreateMessage(string id, int seconds)
-        => new(
-            id,
-            typeof(TestMessage).AssemblyQualifiedName!,
-            """{"name":"created"}""",
-            $"message-{id}",
-            null,
-            new Dictionary<string, string>(),
-            new DateTimeOffset(2026, 7, 12, 20, 0, seconds, TimeSpan.Zero));
-
-    private sealed record TestMessage(string Name);
-
-    private sealed class TestClock(DateTimeOffset utcNowOffset) : IClock
+    [Fact]
+    public async Task LostClaim_StopsTheBatch()
     {
-        public DateTime UtcNow => UtcNowOffset.UtcDateTime;
+        InMemoryOutboxStore inner = new(_time);
+        for (int i = 0; i < 3; i++)
+        {
+            await Publisher(inner).PublishAsync(new OrderPlaced("o" + i), null, TestContext.Current.CancellationToken);
+        }
 
-        public DateTimeOffset UtcNowOffset { get; set; } = utcNowOffset;
+        RecordingPublisher transport = new() { OnPublish = () => { _time.Advance(TimeSpan.FromMinutes(3)); _ = inner.ClaimAsync(10, TimeSpan.FromMinutes(5), "thief", CancellationToken.None).AsTask().Result; } };
 
-        public DateOnly TodayUtc => DateOnly.FromDateTime(UtcNow);
+        OutboxRelayResult result = await Relay(inner, transport).PublishPendingAsync(TestContext.Current.CancellationToken);
+
+        transport.Published.Should().HaveCount(1);
+        result.ClaimLostCount.Should().Be(2);
     }
+
+    [Fact]
+    public void Registry_RejectsDuplicatesBadNamesAndLateRegistration()
+    {
+        OutboxContractRegistry registry = new OutboxContractRegistry().Register<OrderPlaced>("orders.placed");
+
+        Action duplicateName = () => registry.Register<string>("orders.placed");
+        Action duplicateType = () => registry.Register<OrderPlaced>("other");
+        Action badName = () => registry.Register<int>("Bad Name, Version=1.0");
+        registry.TryResolve("orders.placed", 1, out Type? resolved).Should().BeTrue();
+        Action late = () => registry.Register<int>("late");
+
+        duplicateName.Should().Throw<InvalidOperationException>();
+        duplicateType.Should().Throw<InvalidOperationException>();
+        badName.Should().Throw<ArgumentException>();
+        late.Should().Throw<InvalidOperationException>();
+        resolved.Should().Be(typeof(OrderPlaced));
+        registry.TryResolve("nope", 1, out _).Should().BeFalse();
+        Action unregistered = () => registry.GetContract(typeof(Guid));
+        unregistered.Should().Throw<InvalidOperationException>();
+    }
+
+    [Fact]
+    public void Options_AreValidated()
+    {
+        InMemoryOutboxStore store = new(_time);
+        OutboxRelayOptions bad = Options();
+        bad.Backoff.Factor = 0.5;
+
+        Action action = () => _ = new OutboxRelay(store, new RecordingPublisher(), _time, _registry, bad);
+
+        action.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
+    [Fact]
+    public async Task Jitter_StaysWithinBoundsAndNeverExceedsMax()
+    {
+        InMemoryOutboxStore store = new(_time);
+        await Publisher(store).PublishAsync(new OrderPlaced("o"), null, TestContext.Current.CancellationToken);
+        OutboxRelayOptions options = Options();
+        options.Backoff.JitterFactor = 0.2;
+        await new OutboxRelay(store, new ThrowingPublisher(), _time, _registry, options).PublishPendingAsync(TestContext.Current.CancellationToken);
+
+        TimeSpan delay = store.Messages.Single().NextAttemptAt - _time.GetUtcNow();
+
+        delay.Should().BeGreaterThanOrEqualTo(TimeSpan.FromSeconds(4)).And.BeLessThanOrEqualTo(TimeSpan.FromSeconds(6));
+    }
+
+    private OutboxRelayOptions Options()
+    {
+        OutboxRelayOptions options = new();
+        options.Backoff.JitterFactor = 0;
+        return options;
+    }
+
+    private OutboxRelay Relay(IOutboxStore store, IMessagePublisher transport) =>
+        new(store, transport, _time, _registry, Options());
+
+    private OutboxPublisher<OrderPlaced> Publisher(IOutboxStore store) =>
+        new(store, _time, new OutboxMessageSerializer(_registry));
+
+    private sealed record OrderPlaced(string OrderId);
+
+    private sealed record PublishedMessage(Type Type, object Message);
 
     private sealed class RecordingPublisher : IMessagePublisher
     {
-        public List<PublishedMessage> Published { get; } = [];
+        public List<PublishedMessage> Published { get; } = new();
 
-        public ValueTask PublishAsync(
-            Type messageType,
-            object message,
-            MessagePublishOptions? options = null,
-            CancellationToken cancellationToken = default)
+        public Action? OnPublish { get; init; }
+
+        public ValueTask PublishAsync(Type messageType, object message, MessagePublishOptions? options = null, CancellationToken cancellationToken = default)
         {
-            var testMessage = message.Should().BeOfType<TestMessage>().Subject;
-            Published.Add(new PublishedMessage(
-                messageType,
-                testMessage.Name,
-                options?.MessageId,
-                options?.CorrelationId));
+            Published.Add(new PublishedMessage(messageType, message));
+            OnPublish?.Invoke();
             return ValueTask.CompletedTask;
         }
     }
 
     private sealed class ThrowingPublisher : IMessagePublisher
     {
-        public ValueTask PublishAsync(
-            Type messageType,
-            object message,
-            MessagePublishOptions? options = null,
-            CancellationToken cancellationToken = default)
-            => throw new InvalidOperationException("transport unavailable");
+        private readonly string _message;
+
+        public ThrowingPublisher(string message = "transport down") => _message = message;
+
+        public ValueTask PublishAsync(Type messageType, object message, MessagePublishOptions? options = null, CancellationToken cancellationToken = default) =>
+            throw new InvalidOperationException(_message);
     }
 
-    private sealed record PublishedMessage(
-        Type MessageType,
-        string Name,
-        string? MessageId,
-        string? CorrelationId);
+    private sealed class AckFailingStore : IOutboxStore
+    {
+        private readonly InMemoryOutboxStore _inner;
+
+        public AckFailingStore(InMemoryOutboxStore inner) => _inner = inner;
+
+        public bool Fail { get; set; } = true;
+
+        public bool IsEphemeral => true;
+
+        public ValueTask AddAsync(OutboxMessage message, CancellationToken cancellationToken = default) => _inner.AddAsync(message, cancellationToken);
+
+        public ValueTask<OutboxClaim> ClaimAsync(int maxCount, TimeSpan lease, string owner, CancellationToken cancellationToken = default) => _inner.ClaimAsync(maxCount, lease, owner, cancellationToken);
+
+        public ValueTask<OutboxTransition> RenewAsync(OutboxClaimToken token, TimeSpan extension, CancellationToken cancellationToken = default) => _inner.RenewAsync(token, extension, cancellationToken);
+
+        public ValueTask<OutboxTransition> MarkPublishedAsync(OutboxClaimToken token, string id, CancellationToken cancellationToken = default) =>
+            Fail ? throw new InvalidOperationException("ack down") : _inner.MarkPublishedAsync(token, id, cancellationToken);
+
+        public ValueTask<OutboxTransition> MarkFailedAsync(OutboxClaimToken token, string id, OutboxFailure failure, DateTimeOffset? nextAttemptAt, bool terminal, CancellationToken cancellationToken = default) =>
+            _inner.MarkFailedAsync(token, id, failure, nextAttemptAt, terminal, cancellationToken);
+    }
 }

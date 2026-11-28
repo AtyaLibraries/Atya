@@ -107,8 +107,8 @@
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
         "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "xlzi2IYREJH3/m6+lUrQlujzX8wDitm4QGnUu6kUXTQAWPuZY8i+ticFJbzfqaetLA6KR/rO6Ew/HuYD+bxifg=="
+        "resolved": "10.0.15",
+        "contentHash": "KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA=="
       },
       "Microsoft.Extensions.Logging": {
         "type": "Transitive",
@@ -120,11 +120,6 @@
           "Microsoft.Extensions.Logging.Abstractions": "6.0.0",
           "Microsoft.Extensions.Options": "6.0.0"
         }
-      },
-      "Microsoft.Extensions.Logging.Abstractions": {
-        "type": "Transitive",
-        "resolved": "6.0.0",
-        "contentHash": "/HggWBbTwy8TgebGSX5DBZ24ndhzi93sHUBDvP1IxbZD7FDokYzdAr6+vbWGjw2XAfR2EJ1sfKUotpjHnFWPxA=="
       },
       "Microsoft.Extensions.Options": {
         "type": "Transitive",
@@ -174,29 +169,23 @@
       "Atya.Messaging.Outbox": {
         "type": "Project",
         "dependencies": {
-          "Atya.Foundation.Guards": "[1.0.2, )",
-          "Atya.Foundation.Serialization": "[1.0.0, )",
-          "Atya.Foundation.Time": "[1.0.0, )",
-          "Atya.Messaging.Abstractions": "[1.1.0, )"
+          "Atya.Foundation.Guards": "[1.1.0, )",
+          "Atya.Foundation.Serialization": "[1.1.0, )",
+          "Atya.Messaging.Abstractions": "[1.1.0, )",
+          "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
       "Atya.Foundation.Guards": {
         "type": "CentralTransitive",
-        "requested": "[1.0.2, )",
-        "resolved": "1.0.2",
-        "contentHash": "pK0hllKNECWmAK1XInrp94OSon9NFnbkPL/P37WzUD1riSR/AuaeRo0/VkPP8fw6KuAR3IrqsIHNv2l+soKBhA=="
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "AKdLrehqfdZjwgSzm3TkeOChzL934l28eraXaYyJEN3VNopVWa7/cVRAwFY7bs4UbwmnReYyczCnzM5mrVZQag=="
       },
       "Atya.Foundation.Serialization": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "c4WK6TByQ0MD7OyO8smGt7vBDgxqLGWZ0+0xOXfVCqHrob9L0iH/JVrmFY9Fabyi+LtBAqrPzuP2QrxY12GF5Q=="
-      },
-      "Atya.Foundation.Time": {
-        "type": "CentralTransitive",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "tfr4e0DEQFrNpq0/bGULhKpFnqLfokWxRjGoo5Q+P3/wDpVMPzwzKovS3i/A2jYN4r4dZUXzgJFymF44kqQN0g=="
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "bkTYD7guhzWm4EIDj6Dl1y9AjEjl/+AdDP8+uhnLYGv1G9ozB+QeqLR2CvS8ObZZjqIEWrut67WnPnJfO4DQSQ=="
       },
       "Atya.Messaging.Abstractions": {
         "type": "CentralTransitive",
@@ -206,6 +195,15 @@
         "dependencies": {
           "Atya.Foundation.Abstractions": "1.0.4",
           "Atya.Foundation.Guards": "1.0.2"
+        }
+      },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.15, )",
+        "resolved": "10.0.15",
+        "contentHash": "s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15"
         }
       }
     }

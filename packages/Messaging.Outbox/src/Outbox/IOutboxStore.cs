@@ -1,56 +1,84 @@
 namespace Atya.Messaging.Outbox;
 
 /// <summary>
-/// Stores outbox messages until a relay publishes them.
+/// Persists outbox messages and arbitrates which relay may deliver them.
 /// </summary>
+/// <remarks>
+/// A durable implementation must make <see cref="AddAsync"/> participate in the caller's ambient transaction so that a
+/// message is stored atomically with the business change that produced it, and must make <see cref="ClaimAsync"/> a single
+/// atomic selection-and-update. The <c>OutboxStoreConformanceTests</c> suite in the repository is the contract.
+/// </remarks>
 public interface IOutboxStore
 {
     /// <summary>
-    /// Adds a pending outbox message. Durable store implementations must participate in the caller's transaction so
-    /// message persistence commits atomically with the state change that produced the message.
+    /// Gets a value indicating whether stored messages are lost when the process ends. Informational only.
     /// </summary>
-    /// <param name="message">The message to store.</param>
-    /// <param name="cancellationToken">A token that cancels the operation.</param>
-    /// <returns>A task that completes when the message has been stored.</returns>
+    public bool IsEphemeral { get; }
+
+    /// <summary>
+    /// Adds a message.
+    /// </summary>
+    /// <param name="message">The message.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
     public ValueTask AddAsync(
         OutboxMessage message,
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Loads pending outbox messages in relay order.
+    /// Atomically claims up to <paramref name="maxCount"/> eligible messages under one fresh token. Eligible messages are
+    /// Pending messages whose next-attempt time has passed and Claimed messages whose lease has expired.
     /// </summary>
-    /// <param name="maxCount">The maximum number of messages to load.</param>
-    /// <param name="cancellationToken">A token that cancels the operation.</param>
-    /// <returns>The pending messages.</returns>
-    public ValueTask<IReadOnlyList<OutboxMessage>> LoadPendingAsync(
+    /// <param name="maxCount">The maximum number of messages to claim.</param>
+    /// <param name="lease">How long the claim holds the messages.</param>
+    /// <param name="owner">A name for the claiming relay.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>The claim, possibly with no messages.</returns>
+    public ValueTask<OutboxClaim> ClaimAsync(
         int maxCount,
+        TimeSpan lease,
+        string owner,
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Marks a stored message as published.
+    /// Extends the lease of the whole claim, counted from now.
     /// </summary>
-    /// <param name="id">The outbox message identifier.</param>
-    /// <param name="publishedAt">The UTC time when the message was published.</param>
-    /// <param name="cancellationToken">A token that cancels the operation.</param>
-    /// <returns>A task that completes when the message has been updated.</returns>
-    public ValueTask MarkPublishedAsync(
-        string id,
-        DateTimeOffset publishedAt,
+    /// <param name="token">The claim token.</param>
+    /// <param name="extension">The new lease length.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>The transition outcome.</returns>
+    public ValueTask<OutboxTransition> RenewAsync(
+        OutboxClaimToken token,
+        TimeSpan extension,
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Records a failed publish attempt.
+    /// Marks a claimed message as published, if the token is still its current claim.
     /// </summary>
-    /// <param name="id">The outbox message identifier.</param>
-    /// <param name="attemptedAt">The UTC time when the publish attempt failed.</param>
-    /// <param name="failure">The failure description.</param>
-    /// <param name="terminal">A value indicating whether the message exhausted retry attempts.</param>
-    /// <param name="cancellationToken">A token that cancels the operation.</param>
-    /// <returns>A task that completes when the message has been updated.</returns>
-    public ValueTask MarkFailedAsync(
+    /// <param name="token">The claim token.</param>
+    /// <param name="id">The message row id.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>The transition outcome.</returns>
+    public ValueTask<OutboxTransition> MarkPublishedAsync(
+        OutboxClaimToken token,
         string id,
-        DateTimeOffset attemptedAt,
-        string failure,
-        bool terminal = false,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Records a failed attempt for a claimed message, if the token is still its current claim.
+    /// </summary>
+    /// <param name="token">The claim token.</param>
+    /// <param name="id">The message row id.</param>
+    /// <param name="failure">The sanitized failure.</param>
+    /// <param name="nextAttemptAt">When the message becomes eligible again. Required unless <paramref name="terminal"/>.</param>
+    /// <param name="terminal">Whether the message will never be retried.</param>
+    /// <param name="cancellationToken">A token that can cancel the operation.</param>
+    /// <returns>The transition outcome.</returns>
+    public ValueTask<OutboxTransition> MarkFailedAsync(
+        OutboxClaimToken token,
+        string id,
+        OutboxFailure failure,
+        DateTimeOffset? nextAttemptAt,
+        bool terminal,
         CancellationToken cancellationToken = default);
 }

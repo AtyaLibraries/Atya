@@ -137,28 +137,28 @@
     <Project Path="packages/Client/samples/Client.Samples.Console/Client.Samples.Console.csproj" />
     <Project Path="packages/Client/benchmarks/Client.Benchmarks/Client.Benchmarks.csproj" />
   </Folder>
-  <Folder Name="/Messaging/Messaging.Abstractions/">
+  <Folder Name="/Messaging/Abstractions/">
     <Project Path="packages/Messaging.Abstractions/src/Abstractions/Abstractions.csproj" />
     <Project Path="packages/Messaging.Abstractions/tests/Abstractions.UnitTests/Abstractions.UnitTests.csproj" />
     <Project Path="packages/Messaging.Abstractions/samples/Abstractions.Samples.Console/Abstractions.Samples.Console.csproj" />
     <Project Path="packages/Messaging.Abstractions/benchmarks/Abstractions.Benchmarks/Abstractions.Benchmarks.csproj" />
   </Folder>
-  <Folder Name="/Messaging/Messaging.InMemory/">
+  <Folder Name="/Messaging/InMemory/">
     <Project Path="packages/Messaging.InMemory/src/InMemory/InMemory.csproj" />
     <Project Path="packages/Messaging.InMemory/tests/InMemory.UnitTests/InMemory.UnitTests.csproj" />
     <Project Path="packages/Messaging.InMemory/samples/InMemory.Samples.Console/InMemory.Samples.Console.csproj" />
     <Project Path="packages/Messaging.InMemory/benchmarks/InMemory.Benchmarks/InMemory.Benchmarks.csproj" />
   </Folder>
-  <Folder Name="/Messaging/Messaging.Outbox/">
+  <Folder Name="/Messaging/Outbox/">
     <Project Path="packages/Messaging.Outbox/src/Outbox/Outbox.csproj" />
     <Project Path="packages/Messaging.Outbox/tests/Outbox.UnitTests/Outbox.UnitTests.csproj" />
     <Project Path="packages/Messaging.Outbox/samples/Outbox.Samples.Console/Outbox.Samples.Console.csproj" />
     <Project Path="packages/Messaging.Outbox/benchmarks/Outbox.Benchmarks/Outbox.Benchmarks.csproj" />
   </Folder>
-  <Folder Name="/Templates/Atya.Templates.NuGetPackage/">
+  <Folder Name="/Templates/NuGetPackage/">
     <Project Path="packages/Atya.Templates.NuGetPackage/Atya.Templates.NuGetPackage.csproj" />
   </Folder>
-  <Folder Name="/Templates/Atya.Templates.UiAutomation/">
+  <Folder Name="/Templates/UiAutomation/">
     <Project Path="packages/Atya.Templates.UiAutomation/Atya.Templates.UiAutomation.csproj" />
   </Folder>
   <Folder Name="/Tooling/Cli/">

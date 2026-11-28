@@ -5,7 +5,7 @@
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Foundation.Abstractions?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Abstractions)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Foundation.Abstractions?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Abstractions)
 ![net10.0](https://img.shields.io/badge/net10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Abstractions/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Abstractions/LICENSE)
 
 ## Overview
 
@@ -150,11 +150,11 @@ dotnet run --project ./benchmarks/Abstractions.Benchmarks/Abstractions.Benchmark
 
 ## Contributing
 
-Contributions are welcome. Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Abstractions).
+Contributions are welcome. Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Atya/tree/main/packages/Abstractions).
 
 ## License
 
-Released under the **MIT** license. See [LICENSE](https://github.com/AtyaLibraries/Abstractions/blob/development/LICENSE) for details.
+Released under the **MIT** license. See [LICENSE](https://github.com/AtyaLibraries/Atya/blob/main/packages/Abstractions/LICENSE) for details.
 
 ---
 

@@ -118,13 +118,13 @@ public sealed class PackedConsumerTests
     {
         for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {
-            if (File.Exists(Path.Combine(directory.FullName, "Mediator.sln")))
+            if (Directory.Exists(Path.Combine(directory.FullName, "src", "Mediator")) && Directory.Exists(Path.Combine(directory.FullName, "tests")))
             {
                 return directory.FullName;
             }
         }
 
-        throw new InvalidOperationException("Mediator.sln was not found above the test output directory.");
+        throw new InvalidOperationException("The Mediator package directory (with src and tests) was not found above the test output directory.");
     }
 
     private static async Task<string> RunDotnetAsync(string workingDirectory, CancellationToken cancellationToken, params string[] arguments)

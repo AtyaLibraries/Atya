@@ -1,6 +1,6 @@
 # OpenTelemetry
 
-[![CI](https://github.com/AtyaLibraries/OpenTelemetry/actions/workflows/ci.yml/badge.svg)](https://github.com/AtyaLibraries/OpenTelemetry/actions/workflows/ci.yml)
+[![CI](https://github.com/AtyaLibraries/Atya/actions/workflows/ci.yml/badge.svg)](https://github.com/AtyaLibraries/Atya/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/Atya.Diagnostics.OpenTelemetry.svg)](https://www.nuget.org/packages/Atya.Diagnostics.OpenTelemetry)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -8,7 +8,7 @@ OpenTelemetry is the repository for the `Atya.Diagnostics.OpenTelemetry` NuGet p
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/OpenTelemetry](https://github.com/AtyaLibraries/OpenTelemetry) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/OpenTelemetry) |
 | NuGet | Atya.Diagnostics.OpenTelemetry |
 | License | MIT |
 | Target framework | net10.0 |

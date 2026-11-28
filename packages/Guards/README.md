@@ -6,9 +6,9 @@
   <a href="https://www.nuget.org/packages/Atya.Foundation.Guards"><img src="https://img.shields.io/nuget/v/Atya.Foundation.Guards?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4" alt="NuGet Version"></a>
   <a href="https://www.nuget.org/packages/Atya.Foundation.Guards"><img src="https://img.shields.io/nuget/dt/Atya.Foundation.Guards?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4" alt="NuGet Downloads"></a>
   <img src="https://img.shields.io/badge/.NET%2010.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Target Framework">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Guards?style=for-the-badge&color=512BD4" alt="License"></a>
-  <a href="https://github.com/AtyaLibraries/Guards/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Guards/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build&color=512BD4" alt="Build"></a>
-  <a href="https://github.com/AtyaLibraries/Guards"><img src="https://img.shields.io/github/stars/AtyaLibraries/Guards?style=for-the-badge&logo=github&logoColor=white&color=512BD4" alt="Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Atya?style=for-the-badge&color=512BD4" alt="License"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build&color=512BD4" alt="Build"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/tree/main/packages/Guards"><img src="https://img.shields.io/github/stars/AtyaLibraries/Atya?style=for-the-badge&logo=github&logoColor=white&color=512BD4" alt="Stars"></a>
 </p>
 
 ---
@@ -161,7 +161,7 @@ dotnet run --project benchmarks/Guards.Benchmarks/Guards.Benchmarks.csproj --con
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Guards).
+Contributions are welcome! Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Atya/tree/main/packages/Guards).
 
 ## 📄 License
 

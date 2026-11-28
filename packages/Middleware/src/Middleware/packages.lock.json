@@ -60,19 +60,6 @@
         "resolved": "7.0.0",
         "contentHash": "2lMTCQl5bGP4iv0JNkockPnyllC6eHLz+CoK2ICvalvHod+exXSxueu9hq+zNkU7bZBJf8wMfeRC/Edn8AGmEg=="
       },
-      "Atya.Errors.Exceptions": {
-        "type": "Transitive",
-        "resolved": "1.0.0",
-        "contentHash": "sO2d1REbj3mLCFHHsltjZHpMQY8G2wJZANjIzS9XUSd8OgpoSe4O4pHINURwTu89151vhFK/A96I2qjgEdxzUQ==",
-        "dependencies": {
-          "Atya.Foundation.Guards": "1.0.0"
-        }
-      },
-      "Atya.Foundation.Results": {
-        "type": "Transitive",
-        "resolved": "1.2.0",
-        "contentHash": "S8JCIj89tHgzbRP76QRQBkLuBROi6CtfGAUzAg6+xuDsKURvzYblR1I40a8wmVWj4byVI8ixmF6PFKlvz6/hrA=="
-      },
       "Microsoft.Build.Tasks.Git": {
         "type": "Transitive",
         "resolved": "10.0.303",
@@ -90,6 +77,21 @@
         "type": "Transitive",
         "resolved": "10.0.11",
         "contentHash": "OzKDcIRkeNJeC8qAsbn8yJXnfTLP1dtkWILe+T56Gf/z+IkAASi7sMqLqJQat08j5z/mRN5xVtoAwbkMNMoBUQ=="
+      },
+      "Atya.Errors.Exceptions": {
+        "type": "CentralTransitive",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "contentHash": "sO2d1REbj3mLCFHHsltjZHpMQY8G2wJZANjIzS9XUSd8OgpoSe4O4pHINURwTu89151vhFK/A96I2qjgEdxzUQ==",
+        "dependencies": {
+          "Atya.Foundation.Guards": "1.0.0"
+        }
+      },
+      "Atya.Foundation.Results": {
+        "type": "CentralTransitive",
+        "requested": "[1.2.0, )",
+        "resolved": "1.2.0",
+        "contentHash": "S8JCIj89tHgzbRP76QRQBkLuBROi6CtfGAUzAg6+xuDsKURvzYblR1I40a8wmVWj4byVI8ixmF6PFKlvz6/hrA=="
       }
     }
   }

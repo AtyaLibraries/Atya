@@ -260,7 +260,7 @@ public sealed class CorrelationAndGraphTests
     public void The_Client_Project_Graph_Has_No_AspNetCore_Framework_Reference_And_No_ProblemDetails_Package()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && directory.GetFiles("*.sln").Length == 0 && directory.GetFiles("*.slnx").Length == 0)
+        while (directory is not null && (!Directory.Exists(Path.Combine(directory.FullName, "src")) || !Directory.Exists(Path.Combine(directory.FullName, "tests"))))
         {
             directory = directory.Parent;
         }
@@ -290,7 +290,7 @@ public sealed class CorrelationAndGraphTests
     public void Source_Should_Not_Contain_The_Correlation_Header_Literal()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
-        while (directory is not null && directory.GetFiles("*.sln").Length == 0 && directory.GetFiles("*.slnx").Length == 0)
+        while (directory is not null && (!Directory.Exists(Path.Combine(directory.FullName, "src")) || !Directory.Exists(Path.Combine(directory.FullName, "tests"))))
         {
             directory = directory.Parent;
         }

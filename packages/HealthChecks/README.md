@@ -5,7 +5,7 @@ Opinionated ASP.NET Core health-check registration and endpoint helpers for Atya
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Web.HealthChecks?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Web.HealthChecks)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Web.HealthChecks?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Web.HealthChecks)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/HealthChecks/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/HealthChecks/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Atya/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](LICENSE)
 
 ## Overview

@@ -258,21 +258,21 @@
       "Atya.Foundation.Primitives": {
         "type": "Project",
         "dependencies": {
-          "Atya.Foundation.Abstractions": "[1.0.3, )",
-          "Atya.Foundation.Guards": "[1.0.0, )"
+          "Atya.Foundation.Abstractions": "[1.0.4, )",
+          "Atya.Foundation.Guards": "[1.1.0, )"
         }
       },
       "Atya.Foundation.Abstractions": {
         "type": "CentralTransitive",
-        "requested": "[1.0.3, )",
-        "resolved": "1.0.3",
-        "contentHash": "sfh4BEtjvlXzB3fDCfdgDdiZUmxhSAp3aVyIJKH01x2ycJnkOAgKKNTEAEeWDRXcLjdUJHPsjVILzuPEQvezYQ=="
+        "requested": "[1.0.4, )",
+        "resolved": "1.0.4",
+        "contentHash": "tGwyFAY17vXv76ioyK9LSH8wd/uuPw6HDjXTGl4vlxN1Yuxd+tZMxxEpqFnhyQcqbiplMQTpEuimu3f5PZq8Sg=="
       },
       "Atya.Foundation.Guards": {
         "type": "CentralTransitive",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "hLGlr7iPEAVMFEzNf2yGxEuJld/UGwBuC16TGyw3EGYrTQYf1ub3y24eoiFB4BGLQQDw1ll9hPoAdgVdJQEifQ=="
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "AKdLrehqfdZjwgSzm3TkeOChzL934l28eraXaYyJEN3VNopVWa7/cVRAwFY7bs4UbwmnReYyczCnzM5mrVZQag=="
       }
     }
   }

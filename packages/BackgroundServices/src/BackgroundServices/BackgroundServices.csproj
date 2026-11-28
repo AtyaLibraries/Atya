@@ -10,12 +10,12 @@
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>Hosted service execution helpers for production .NET workers.</Description>
     <PackageTags>dotnet;atya;hosting;background-services;workers</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/BackgroundServices</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Hosting.BackgroundServices/v</MinVerTagPrefix>
     <MinVerMinimumMajorMinor>2.0</MinVerMinimumMajorMinor>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
     <NoWarn Condition="'$(RepositoryUrl)' != '' And $(RepositoryUrl.Contains('__'))">$(NoWarn);CA1707;SA1300</NoWarn>

@@ -14,7 +14,7 @@
     <NoWarn>$(NoWarn);RS1036;RS2008</NoWarn>
 
     <!-- The packed analyzer must have a portable, SourceLink-bound PDB that ships in the .snupkg. -->
-    <RepositoryUrl>https://github.com/AtyaLibraries/Mediator</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <DebugType>portable</DebugType>
     <Deterministic>true</Deterministic>

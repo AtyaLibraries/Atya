@@ -104,7 +104,7 @@ This package does not define error codes. Programmer errors are reported through
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/BackgroundServices
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/BackgroundServices
 - NuGet: https://www.nuget.org/packages/Atya.Hosting.BackgroundServices
-- Samples: https://github.com/AtyaLibraries/BackgroundServices/tree/development/samples
-- License: https://github.com/AtyaLibraries/BackgroundServices/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/BackgroundServices/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/BackgroundServices/LICENSE

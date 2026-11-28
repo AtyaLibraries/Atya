@@ -4,7 +4,7 @@ Tracing is the repository for the Atya.Diagnostics.Tracing NuGet package.
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/Tracing](https://github.com/AtyaLibraries/Tracing) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/Tracing) |
 | NuGet | Atya.Diagnostics.Tracing |
 | License | MIT |
 

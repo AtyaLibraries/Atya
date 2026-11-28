@@ -5,7 +5,7 @@
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Data.Pagination?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Data.Pagination)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Data.Pagination?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Data.Pagination)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Pagination/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Pagination/LICENSE)
 
 ## Overview
 
@@ -89,6 +89,6 @@ A page whose item count contradicts its position and the total is rejected: a no
 ## Links
 
 - NuGet: https://www.nuget.org/packages/Atya.Data.Pagination
-- Repository: https://github.com/AtyaLibraries/Pagination
-- Samples: https://github.com/AtyaLibraries/Pagination/tree/development/samples
-- License: https://github.com/AtyaLibraries/Pagination/blob/development/LICENSE
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Pagination
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Pagination/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Pagination/LICENSE

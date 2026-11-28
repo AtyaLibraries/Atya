@@ -12,8 +12,8 @@
     <Authors>Arsen Asulyan</Authors>
     <Company>Atya</Company>
     <Description>Production-ready .NET 10 NuGet package starter.</Description>
-    <PackageProjectUrl>https://github.com/AtyaLibraries/Atya.Templates.NuGetPackage</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/AtyaLibraries/Atya.Templates.NuGetPackage</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/AtyaLibraries/Atya</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>PACKAGE_README.md</PackageReadmeFile>
@@ -29,7 +29,7 @@
     <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <NoWarn>$(NoWarn);CS2008;NU5128;NU5110;NU5111</NoWarn>
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Templates.NuGetPackage/v</MinVerTagPrefix>
     <NuGetAudit>true</NuGetAudit>
     <NuGetAuditMode>all</NuGetAuditMode>
     <NuGetAuditLevel>low</NuGetAuditLevel>
@@ -44,7 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="MinVer" VersionOverride="7.0.0" PrivateAssets="all" Condition="Exists('$(MSBuildThisFileDirectory).git')" />
+    <PackageReference Include="MinVer" VersionOverride="7.0.0" PrivateAssets="all" Condition="Exists('$(MSBuildThisFileDirectory)../../.git')" />
   </ItemGroup>
 
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

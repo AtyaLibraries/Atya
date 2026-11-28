@@ -12,11 +12,11 @@
     <Copyright>Copyright (c) 2026 Arsen Asulyan</Copyright>
     <Description>Validation primitives and error helpers for Atya error handling packages.</Description>
     <PackageTags>dotnet;errors;validation;atya</PackageTags>
-    <RepositoryUrl>https://github.com/AtyaLibraries/Validation</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
-    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerTagPrefix>Atya.Errors.Validation/v</MinVerTagPrefix>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>
 

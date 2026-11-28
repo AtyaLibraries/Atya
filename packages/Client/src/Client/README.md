@@ -5,7 +5,7 @@ Typed HttpClient helpers that return Atya Result values, understand ProblemDetai
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Http.Client?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Http.Client)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Http.Client?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Http.Client)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Client/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Client/LICENSE)
 
 ## Overview
 
@@ -86,9 +86,9 @@ When an upstream ProblemDetails payload contains the `errorCode` extension from 
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Client
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Client
 - NuGet: https://www.nuget.org/packages/Atya.Http.Client
-- License: https://github.com/AtyaLibraries/Client/blob/development/LICENSE
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Client/LICENSE
 
 ## Migration from 1.x (2.0.0)
 

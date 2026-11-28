@@ -5,7 +5,7 @@ Result and Error primitives for expected, recoverable outcomes in Atya libraries
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Foundation.Results?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Results)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Foundation.Results?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Foundation.Results)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Results/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Results/LICENSE)
 
 ## Overview
 
@@ -50,7 +50,7 @@ var message = ValidateName("Atya").Match(
     error => $"{error.Code}: {error.Message}");
 ```
 
-The console sample compiles this same pattern: https://github.com/AtyaLibraries/Results/tree/development/samples/Results.Samples.Console
+The console sample compiles this same pattern: https://github.com/AtyaLibraries/Atya/tree/main/packages/Results/samples/Results.Samples.Console
 
 ## Feature Tour
 
@@ -139,7 +139,7 @@ Targets `net10.0`.
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Results
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Results
 - NuGet: https://www.nuget.org/packages/Atya.Foundation.Results
-- Samples: https://github.com/AtyaLibraries/Results/tree/development/samples
-- License: https://github.com/AtyaLibraries/Results/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Results/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Results/LICENSE

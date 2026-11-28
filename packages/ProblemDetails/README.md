@@ -5,7 +5,7 @@ package.
 
 | | |
 | --- | --- |
-| Repository | [https://github.com/AtyaLibraries/ProblemDetails](https://github.com/AtyaLibraries/ProblemDetails) |
+| Repository | [https://github.com/AtyaLibraries/Atya](https://github.com/AtyaLibraries/Atya/tree/main/packages/ProblemDetails) |
 | NuGet | `Atya.Errors.ProblemDetails` |
 | License | MIT |
 

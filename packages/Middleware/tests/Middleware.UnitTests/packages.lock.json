@@ -69,19 +69,6 @@
           "xunit.v3.mtp-v1": "[3.2.2]"
         }
       },
-      "Atya.Errors.Exceptions": {
-        "type": "Transitive",
-        "resolved": "1.0.0",
-        "contentHash": "sO2d1REbj3mLCFHHsltjZHpMQY8G2wJZANjIzS9XUSd8OgpoSe4O4pHINURwTu89151vhFK/A96I2qjgEdxzUQ==",
-        "dependencies": {
-          "Atya.Foundation.Guards": "1.0.0"
-        }
-      },
-      "Atya.Foundation.Results": {
-        "type": "Transitive",
-        "resolved": "1.2.0",
-        "contentHash": "S8JCIj89tHgzbRP76QRQBkLuBROi6CtfGAUzAg6+xuDsKURvzYblR1I40a8wmVWj4byVI8ixmF6PFKlvz6/hrA=="
-      },
       "Castle.Core": {
         "type": "Transitive",
         "resolved": "5.1.1",
@@ -293,6 +280,15 @@
           "Atya.Foundation.Guards": "1.1.0"
         }
       },
+      "Atya.Errors.Exceptions": {
+        "type": "CentralTransitive",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "contentHash": "sO2d1REbj3mLCFHHsltjZHpMQY8G2wJZANjIzS9XUSd8OgpoSe4O4pHINURwTu89151vhFK/A96I2qjgEdxzUQ==",
+        "dependencies": {
+          "Atya.Foundation.Guards": "1.0.0"
+        }
+      },
       "Atya.Errors.ProblemDetails": {
         "type": "CentralTransitive",
         "requested": "[2.0.0, )",
@@ -309,6 +305,12 @@
         "requested": "[1.1.0, )",
         "resolved": "1.1.0",
         "contentHash": "AKdLrehqfdZjwgSzm3TkeOChzL934l28eraXaYyJEN3VNopVWa7/cVRAwFY7bs4UbwmnReYyczCnzM5mrVZQag=="
+      },
+      "Atya.Foundation.Results": {
+        "type": "CentralTransitive",
+        "requested": "[1.2.0, )",
+        "resolved": "1.2.0",
+        "contentHash": "S8JCIj89tHgzbRP76QRQBkLuBROi6CtfGAUzAg6+xuDsKURvzYblR1I40a8wmVWj4byVI8ixmF6PFKlvz6/hrA=="
       }
     }
   }

@@ -5,7 +5,7 @@
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Web.Middleware?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Web.Middleware)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Web.Middleware?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Web.Middleware)
 ![.NET 10.0](https://img.shields.io/badge/.NET%2010.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Middleware/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Middleware/LICENSE)
 
 ## Overview
 
@@ -166,9 +166,9 @@ Targets `net10.0`.
 ## Links
 
 - NuGet: https://www.nuget.org/packages/Atya.Web.Middleware
-- Repository: https://github.com/AtyaLibraries/Middleware
-- Samples: https://github.com/AtyaLibraries/Middleware/tree/development/samples
-- License: https://github.com/AtyaLibraries/Middleware/blob/development/LICENSE
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Middleware
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Middleware/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Middleware/LICENSE
 - Atya Libraries: https://github.com/AtyaLibraries
 
 ## Migration from 1.x (2.0.0)

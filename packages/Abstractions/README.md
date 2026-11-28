@@ -6,9 +6,9 @@
   <a href="https://www.nuget.org/packages/Atya.Foundation.Abstractions"><img src="https://img.shields.io/nuget/v/Atya.Foundation.Abstractions?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4" alt="NuGet Version"></a>
   <a href="https://www.nuget.org/packages/Atya.Foundation.Abstractions"><img src="https://img.shields.io/nuget/dt/Atya.Foundation.Abstractions?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4" alt="NuGet Downloads"></a>
   <img src="https://img.shields.io/badge/net10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Target Framework">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Abstractions?style=for-the-badge&color=512BD4" alt="License"></a>
-  <a href="https://github.com/AtyaLibraries/Abstractions/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Abstractions/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
-  <a href="https://github.com/AtyaLibraries/Abstractions"><img src="https://img.shields.io/github/stars/AtyaLibraries/Abstractions?style=for-the-badge&logo=github&logoColor=white&color=512BD4" alt="Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Atya?style=for-the-badge&color=512BD4" alt="License"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/tree/main/packages/Abstractions"><img src="https://img.shields.io/github/stars/AtyaLibraries/Atya?style=for-the-badge&logo=github&logoColor=white&color=512BD4" alt="Stars"></a>
 </p>
 
 ---
@@ -156,7 +156,7 @@ dotnet run --project ./benchmarks/Abstractions.Benchmarks/Abstractions.Benchmark
 
 ## Contributing
 
-Contributions are welcome. Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Abstractions).
+Contributions are welcome. Please open an issue or pull request on [GitHub](https://github.com/AtyaLibraries/Atya/tree/main/packages/Abstractions).
 
 ## License
 

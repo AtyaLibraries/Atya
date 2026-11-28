@@ -6,8 +6,8 @@
   <a href="https://www.nuget.org/packages/Atya.Http.Client"><img src="https://img.shields.io/nuget/v/Atya.Http.Client?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4" alt="NuGet Version"></a>
   <a href="https://www.nuget.org/packages/Atya.Http.Client"><img src="https://img.shields.io/nuget/dt/Atya.Http.Client?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4" alt="NuGet Downloads"></a>
   <img src="https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Target Framework">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Client?style=for-the-badge&color=512BD4" alt="License"></a>
-  <a href="https://github.com/AtyaLibraries/Client/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Client/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AtyaLibraries/Atya?style=for-the-badge&color=512BD4" alt="License"></a>
+  <a href="https://github.com/AtyaLibraries/Atya/actions"><img src="https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build" alt="Build"></a>
 </p>
 
 ## Overview
@@ -123,9 +123,9 @@ dotnet run -c Release --project benchmarks/Client.Benchmarks/Client.Benchmarks.c
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Client
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Client
 - NuGet: https://www.nuget.org/packages/Atya.Http.Client
-- License: https://github.com/AtyaLibraries/Client/blob/development/LICENSE
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Client/LICENSE
 
 ## License
 

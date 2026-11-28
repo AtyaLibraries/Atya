@@ -5,7 +5,7 @@ Source-generated, reflection-free mediator contracts and dispatch for .NET appli
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Application.Mediator?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Application.Mediator)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Application.Mediator?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Application.Mediator)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Mediator/blob/development/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Mediator/LICENSE)
 
 ## Overview
 
@@ -235,10 +235,10 @@ dotnet run --project benchmarks/Mediator.Benchmarks/Mediator.Benchmarks.csproj -
 
 ## License
 
-Released under the MIT license. See [LICENSE](https://github.com/AtyaLibraries/Mediator/blob/development/LICENSE).
+Released under the MIT license. See [LICENSE](https://github.com/AtyaLibraries/Atya/blob/main/packages/Mediator/LICENSE).
 
 ## Links
 
 - [NuGet package](https://www.nuget.org/packages/Atya.Application.Mediator)
-- [Source repository](https://github.com/AtyaLibraries/Mediator)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Mediator)
 - [Atya Libraries](https://github.com/AtyaLibraries)

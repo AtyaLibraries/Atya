@@ -5,8 +5,8 @@ In-memory messaging transport for tests, local development, and contract validat
 [![NuGet Version](https://img.shields.io/nuget/v/Atya.Messaging.InMemory?style=for-the-badge&logo=nuget&logoColor=white&label=NuGet&color=512BD4)](https://www.nuget.org/packages/Atya.Messaging.InMemory)
 [![Downloads](https://img.shields.io/nuget/dt/Atya.Messaging.InMemory?style=for-the-badge&logo=nuget&logoColor=white&label=Downloads&color=512BD4)](https://www.nuget.org/packages/Atya.Messaging.InMemory)
 ![.NET 10.0](https://img.shields.io/badge/.NET_10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Messaging.InMemory/ci.yml?branch=development&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Messaging.InMemory/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Messaging.InMemory/blob/development/LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Atya/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.InMemory/LICENSE)
 
 ## Overview
 
@@ -118,10 +118,10 @@ dotnet run --project benchmarks/InMemory.Benchmarks/InMemory.Benchmarks.csproj -
 
 ## Links
 
-- Repository: https://github.com/AtyaLibraries/Messaging.InMemory
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging.InMemory
 - NuGet: https://www.nuget.org/packages/Atya.Messaging.InMemory
-- Samples: https://github.com/AtyaLibraries/Messaging.InMemory/tree/development/samples
-- License: https://github.com/AtyaLibraries/Messaging.InMemory/blob/development/LICENSE
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging.InMemory/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging.InMemory/LICENSE
 
 ## License
 

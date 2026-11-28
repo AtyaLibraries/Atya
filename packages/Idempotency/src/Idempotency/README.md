@@ -107,7 +107,7 @@ Result<OrderReceipt> result = await executor.ExecuteAsync(
 
 ## Links
 
-- Repository: <https://github.com/AtyaLibraries/Idempotency>
+- Repository: <https://github.com/AtyaLibraries/Atya/tree/main/packages/Idempotency>
 - NuGet: <https://www.nuget.org/packages/Atya.Application.Idempotency>
-- Samples: <https://github.com/AtyaLibraries/Idempotency/tree/development/samples>
-- License: <https://github.com/AtyaLibraries/Idempotency/blob/development/LICENSE>
+- Samples: <https://github.com/AtyaLibraries/Atya/tree/main/packages/Idempotency/samples>
+- License: <https://github.com/AtyaLibraries/Atya/blob/main/packages/Idempotency/LICENSE>

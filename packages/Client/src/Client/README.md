@@ -89,3 +89,23 @@ When an upstream ProblemDetails payload contains the `errorCode` extension from 
 - Repository: https://github.com/AtyaLibraries/Client
 - NuGet: https://www.nuget.org/packages/Atya.Http.Client
 - License: https://github.com/AtyaLibraries/Client/blob/development/LICENSE
+
+## Migration from 1.x (2.0.0)
+
+- **No ASP.NET Core and no ProblemDetails package.** The client parses RFC 9457 bodies with its own internal type, so workers,
+  MAUI and Blazor WebAssembly no longer inherit `Microsoft.AspNetCore.App`. `AtyaHttpClientOptions.ProblemDetailsOptions`
+  is removed; use `StatusKindOverrides` (HTTP status to `ErrorKind`) instead.
+- **Operational failures are results, not exceptions.** `HttpRequestException` becomes `transport_failure` (`Unavailable`),
+  a timeout becomes `timeout` (`Timeout`), body read errors become `transport_failure`. Cancellation by the caller's token still
+  throws `OperationCanceledException`; any other exception propagates. You can remove `try/catch` around client calls.
+- **Transport status wins.** The error kind comes from the HTTP status (400 Validation, 401, 403, 404, 408/504 Timeout, 409,
+  429 TooManyRequests, 503 Unavailable, other 5xx Unexpected, other 4xx Failure). A body `status` that disagrees is ignored and logged.
+- **Bounded reads.** `MaxResponseBodyBytes` (1 MiB), `MaxProblemBodyBytes` (64 KiB) and `MaxJsonDepth` (32) are configurable;
+  oversize bodies fail with `body_too_large`, truncated or too-deep JSON with `malformed_payload`, non-JSON success bodies with
+  `unexpected_content_type`. Error responses with non-JSON, oversized or malformed bodies fall back to `http_failure`.
+- **Targets** (`Error.Target`) contain scheme, host, port and path only; never query string, user info or fragment (`ErrorTarget`).
+- **Correlation** is added by `CorrelationPropagationHandler`, registered by `AddAtyaHttpClient`. It reads
+  `CorrelationContext.Current` (fallback `CorrelationIdAccessor`), validates the id and never overwrites an existing header or uses
+  Activity baggage. If you construct `AtyaHttpClient` yourself, compose the handler explicitly.
+- `AtyaHttpClient` takes an `ILogger<AtyaHttpClient>`. `AddAtyaHttpClient` is idempotent.
+- Requires `Atya.Foundation.Results` 1.2.0 (new `ErrorKind` values).

@@ -8,8 +8,8 @@
     <Authors>Arsen Asulyan</Authors>
     <Company>Atya</Company>
     <Copyright>Copyright (c) 2026 Atya</Copyright>
-    <Description>Typed HttpClient helpers that return Atya Result values, map ProblemDetails failures, and propagate correlation.</Description>
-    <PackageTags>dotnet;http;client;results;problemdetails</PackageTags>
+    <Description>Typed HttpClient helpers that return Atya Result values, map RFC 9457 problem responses, and propagate correlation.</Description>
+    <PackageTags>dotnet;http;client;results;problem-details</PackageTags>
     <RepositoryUrl>https://github.com/AtyaLibraries/Client</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
@@ -27,7 +27,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Runtime dependency">
-    <PackageReference Include="Atya.Errors.ProblemDetails" />
+    <PackageReference Include="Atya.Diagnostics.Tracing" />
     <PackageReference Include="Atya.Foundation.Guards" />
     <PackageReference Include="Atya.Foundation.Results" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />

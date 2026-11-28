@@ -109,6 +109,37 @@ jobs:
             artifacts/packages/*.snupkg
           if-no-files-found: error
 
+  solution-filters:
+    name: solution filters
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+
+      - name: Every package has a filter that matches its solution
+        shell: pwsh
+        run: ./eng/Test-SolutionFilters.ps1
+
+      # A filter that points at a moved or removed project fails here.
+      - name: Build every solution filter
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($filter in Get-ChildItem -Path packages -Filter '*.slnf' -File -Recurse -Depth 1 | Sort-Object FullName) {
+            Write-Host "::group::build $($filter.Name)"
+            dotnet build $filter.FullName --configuration Release --nologo --verbosity minimal -p:RestoreLockedMode=true
+            if ($LASTEXITCODE -ne 0) { $failed += $filter.Name }
+            Write-Host '::endgroup::'
+          }
+          if ($failed.Count -gt 0) { throw "Solution filters that do not build: $($failed -join ', ')" }
+
   build-sdk:
     name: Atya.Build.Sdk (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

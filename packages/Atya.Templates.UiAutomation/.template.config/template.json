@@ -25,6 +25,7 @@
       "exclude": [
         ".template.config/**",
         "Atya.Templates.UiAutomation.csproj",
+        "*.slnf",
         "packages.lock.json",
         "PACKAGE_README.md",
         "README.md",

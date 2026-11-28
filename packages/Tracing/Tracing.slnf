@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Tracing\\src\\Tracing\\Tracing.csproj",
+      "packages\\Tracing\\tests\\Tracing.UnitTests\\Tracing.UnitTests.csproj",
+      "packages\\Tracing\\samples\\Tracing.Samples.Console\\Tracing.Samples.Console.csproj",
+      "packages\\Tracing\\benchmarks\\Tracing.Benchmarks\\Tracing.Benchmarks.csproj"
+    ]
+  }
+}

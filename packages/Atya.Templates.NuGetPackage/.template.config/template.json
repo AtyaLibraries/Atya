@@ -55,6 +55,7 @@
         "src/NuGetPackage/Properties/AssemblyInfo.cs",
         ".github/workflows/test-template.yml",
         "NuGetPackage.sln",
+        "*.slnf",
         "**/[Bb]in/**",
         "**/[Oo]bj/**",
         "**/artifacts/**",

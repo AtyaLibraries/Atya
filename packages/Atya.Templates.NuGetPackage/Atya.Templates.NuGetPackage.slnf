@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "NuGetPackage.sln",
+    "projects": [
+      "src\\NuGetPackage\\NuGetPackage.csproj",
+      "tests\\NuGetPackage.UnitTests\\NuGetPackage.UnitTests.csproj",
+      "samples\\NuGetPackage.Samples.Console\\NuGetPackage.Samples.Console.csproj",
+      "benchmarks\\NuGetPackage.Benchmarks\\NuGetPackage.Benchmarks.csproj"
+    ]
+  }
+}

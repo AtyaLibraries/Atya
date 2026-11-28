@@ -5,171 +5,80 @@
 using Atya.Errors.ProblemDetails.Abstractions;
 using Atya.Foundation.Guards;
 using Atya.Foundation.Results;
+using Atya.Web.Middleware.Http;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
-using AspNetProblemDetails = Microsoft.AspNetCore.Mvc.ProblemDetails;
 
 namespace Atya.Web.Middleware.Extensions;
 
 /// <summary>
-/// Converts Atya Result and Error values into ASP.NET Core HTTP results at the endpoint boundary.
+/// Converts Results values to HTTP results.
 /// </summary>
 public static class ResultHttpExtensions
 {
     /// <summary>
-    /// Converts an untyped Result into an HTTP result.
+    /// Converts a <see cref="Result"/> to an HTTP result: 204 on success unless <paramref name="success"/> says otherwise,
+    /// otherwise the mapped problem details.
     /// </summary>
-    /// <param name="result">The Result to convert.</param>
+    /// <param name="result">The result.</param>
     /// <param name="httpContext">The current HTTP context.</param>
-    /// <returns>
-    /// A 204 No Content response for success, or a mapped ProblemDetails response for failure.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">
-    /// <paramref name="result"/> or <paramref name="httpContext"/> is <see langword="null"/>.
-    /// </exception>
-    /// <exception cref="InvalidOperationException">
-    /// No <see cref="IResultToProblemDetailsMapper"/> is registered in request services.
-    /// </exception>
-    public static IResult ToHttpResult(this Result result, HttpContext httpContext)
-    {
-        Guard.AgainstNull(result);
-        Guard.AgainstNull(httpContext);
-
-        return result.ToHttpResult(httpContext, ResolveMapper(httpContext));
-    }
-
-    /// <summary>
-    /// Converts an untyped Result into an HTTP result.
-    /// </summary>
-    /// <param name="result">The Result to convert.</param>
-    /// <param name="httpContext">The current HTTP context.</param>
-    /// <param name="mapper">The mapper that owns RFC 9457 ProblemDetails translation.</param>
-    /// <returns>
-    /// A 204 No Content response for success, or a mapped ProblemDetails response for failure.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">
-    /// <paramref name="result"/>, <paramref name="httpContext"/>, or <paramref name="mapper"/> is
-    /// <see langword="null"/>.
-    /// </exception>
+    /// <param name="mapper">An explicit mapper, or <see langword="null"/> to resolve the registered one.</param>
+    /// <param name="success">The success shape, or <see langword="null"/> for 204 No Content.</param>
+    /// <returns>The HTTP result.</returns>
     public static IResult ToHttpResult(
         this Result result,
         HttpContext httpContext,
-        IResultToProblemDetailsMapper mapper)
+        IResultToProblemDetailsMapper? mapper = null,
+        HttpSuccess? success = null)
     {
         Guard.AgainstNull(result);
         Guard.AgainstNull(httpContext);
-        Guard.AgainstNull(mapper);
 
         return result.IsSuccess
-            ? Results.NoContent()
-            : ToProblemHttpResult(mapper.Map(result, httpContext));
+            ? (success ?? HttpSuccess.NoContent()).ToResult()
+            : new ProblemHttpResult((mapper ?? ResolveMapper(httpContext)).Map(result, httpContext));
     }
 
     /// <summary>
-    /// Converts a typed Result into an HTTP result.
+    /// Converts a <see cref="Result{TValue}"/> to an HTTP result: 200 with the value on success unless
+    /// <paramref name="success"/> says otherwise, otherwise the mapped problem details.
     /// </summary>
-    /// <typeparam name="TValue">The success value type.</typeparam>
-    /// <param name="result">The Result to convert.</param>
+    /// <typeparam name="TValue">The value type.</typeparam>
+    /// <param name="result">The result.</param>
     /// <param name="httpContext">The current HTTP context.</param>
-    /// <returns>
-    /// A 200 OK JSON response with the success value, or a mapped ProblemDetails response for failure.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">
-    /// <paramref name="result"/> or <paramref name="httpContext"/> is <see langword="null"/>.
-    /// </exception>
-    /// <exception cref="InvalidOperationException">
-    /// No <see cref="IResultToProblemDetailsMapper"/> is registered in request services.
-    /// </exception>
-    public static IResult ToHttpResult<TValue>(this Result<TValue> result, HttpContext httpContext)
-    {
-        Guard.AgainstNull(result);
-        Guard.AgainstNull(httpContext);
-
-        return result.ToHttpResult(httpContext, ResolveMapper(httpContext));
-    }
-
-    /// <summary>
-    /// Converts a typed Result into an HTTP result.
-    /// </summary>
-    /// <typeparam name="TValue">The success value type.</typeparam>
-    /// <param name="result">The Result to convert.</param>
-    /// <param name="httpContext">The current HTTP context.</param>
-    /// <param name="mapper">The mapper that owns RFC 9457 ProblemDetails translation.</param>
-    /// <returns>
-    /// A 200 OK JSON response with the success value, or a mapped ProblemDetails response for failure.
-    /// </returns>
-    /// <exception cref="ArgumentNullException">
-    /// <paramref name="result"/>, <paramref name="httpContext"/>, or <paramref name="mapper"/> is
-    /// <see langword="null"/>.
-    /// </exception>
+    /// <param name="mapper">An explicit mapper, or <see langword="null"/> to resolve the registered one.</param>
+    /// <param name="success">The success shape, or <see langword="null"/> for 200 OK.</param>
+    /// <returns>The HTTP result.</returns>
     public static IResult ToHttpResult<TValue>(
         this Result<TValue> result,
         HttpContext httpContext,
-        IResultToProblemDetailsMapper mapper)
+        IResultToProblemDetailsMapper? mapper = null,
+        HttpSuccess<TValue>? success = null)
     {
         Guard.AgainstNull(result);
         Guard.AgainstNull(httpContext);
-        Guard.AgainstNull(mapper);
 
         return result.IsSuccess
-            ? Results.Ok(result.Value)
-            : ToProblemHttpResult(mapper.Map(result, httpContext));
+            ? (success ?? HttpSuccess.Ok<TValue>()).ToResult(result.Value)
+            : new ProblemHttpResult((mapper ?? ResolveMapper(httpContext)).Map(result, httpContext));
     }
 
     /// <summary>
-    /// Converts an Error into an HTTP ProblemDetails result.
+    /// Converts an <see cref="Error"/> to its mapped problem details HTTP result.
     /// </summary>
-    /// <param name="error">The error to convert.</param>
+    /// <param name="error">The error.</param>
     /// <param name="httpContext">The current HTTP context.</param>
-    /// <returns>A mapped ProblemDetails response.</returns>
-    /// <exception cref="ArgumentNullException">
-    /// <paramref name="error"/> or <paramref name="httpContext"/> is <see langword="null"/>.
-    /// </exception>
-    /// <exception cref="InvalidOperationException">
-    /// No <see cref="IResultToProblemDetailsMapper"/> is registered in request services.
-    /// </exception>
-    public static IResult ToHttpResult(this Error error, HttpContext httpContext)
-    {
-        Guard.AgainstNull(error);
-        Guard.AgainstNull(httpContext);
-
-        return error.ToHttpResult(httpContext, ResolveMapper(httpContext));
-    }
-
-    /// <summary>
-    /// Converts an Error into an HTTP ProblemDetails result.
-    /// </summary>
-    /// <param name="error">The error to convert.</param>
-    /// <param name="httpContext">The current HTTP context.</param>
-    /// <param name="mapper">The mapper that owns RFC 9457 ProblemDetails translation.</param>
-    /// <returns>A mapped ProblemDetails response.</returns>
-    /// <exception cref="ArgumentNullException">
-    /// <paramref name="error"/>, <paramref name="httpContext"/>, or <paramref name="mapper"/> is
-    /// <see langword="null"/>.
-    /// </exception>
+    /// <param name="mapper">An explicit mapper, or <see langword="null"/> to resolve the registered one.</param>
+    /// <returns>The HTTP result.</returns>
     public static IResult ToHttpResult(
         this Error error,
         HttpContext httpContext,
-        IResultToProblemDetailsMapper mapper)
+        IResultToProblemDetailsMapper? mapper = null)
     {
         Guard.AgainstNull(error);
         Guard.AgainstNull(httpContext);
-        Guard.AgainstNull(mapper);
 
-        return ToProblemHttpResult(mapper.Map(error, httpContext));
-    }
-
-    private static IResult ToProblemHttpResult(AspNetProblemDetails problemDetails)
-    {
-        Guard.AgainstNull(problemDetails);
-
-        return Results.Problem(
-            detail: problemDetails.Detail,
-            instance: problemDetails.Instance,
-            statusCode: problemDetails.Status,
-            title: problemDetails.Title,
-            type: problemDetails.Type,
-            extensions: problemDetails.Extensions);
+        return new ProblemHttpResult((mapper ?? ResolveMapper(httpContext)).Map(error, httpContext));
     }
 
     private static IResultToProblemDetailsMapper ResolveMapper(HttpContext httpContext)

@@ -197,6 +197,37 @@ jobs:
       - name: Test injected test consumer
         run: dotnet test ./tests/InjectedTestConsumer/InjectedTestConsumer.csproj -c Release --no-restore
 
+  build-sdk-package:
+    name: Atya.Build.Sdk package layout (publisher SDK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      # The publisher builds with the root global.json, so the package layout is checked with it.
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+
+      - name: Pack SDK
+        run: dotnet pack packages/Atya.Build.Sdk/src/Atya.Build.Sdk.csproj -c Release -o ./_localfeed -p:PackageVersion=0.0.0-ci.1
+
+      # The publisher rejects ambiguous archive entries such as "Sdk//Sdk.props".
+      - name: Verify the SDK package has canonical archive entries
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $package = Get-ChildItem ./_localfeed -Filter 'Atya.Build.Sdk.*.nupkg' | Select-Object -First 1
+          $zip = [IO.Compression.ZipFile]::OpenRead($package.FullName)
+          try { $names = @($zip.Entries | ForEach-Object FullName) } finally { $zip.Dispose() }
+          $names | ForEach-Object { Write-Host $_ }
+          $bad = @($names | Where-Object { $_ -match '//' -or $_ -match '\\' -or $_.StartsWith('/') })
+          if ($bad.Count -gt 0) { throw "Ambiguous archive entries: $($bad -join ', ')" }
+          if ($names -cnotcontains 'Sdk/Sdk.props' -or $names -cnotcontains 'Sdk/Sdk.targets') { throw 'Sdk/Sdk.props or Sdk/Sdk.targets is missing.' }
+
   template-nuget-package:
     name: Atya.Templates.NuGetPackage (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

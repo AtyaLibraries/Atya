@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Governance\\CodeQuality\\src\\CodeQuality\\CodeQuality.csproj",
+      "packages\\Governance\\CodeQuality\\tests\\CodeQuality.UnitTests\\CodeQuality.UnitTests.csproj",
+      "packages\\Governance\\CodeQuality\\samples\\CodeQuality.Samples.Console\\CodeQuality.Samples.Console.csproj",
+      "packages\\Governance\\CodeQuality\\benchmarks\\CodeQuality.Benchmarks\\CodeQuality.Benchmarks.csproj"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Foundation\\Serialization\\src\\Serialization\\Serialization.csproj",
+      "packages\\Foundation\\Serialization\\tests\\Serialization.UnitTests\\Serialization.UnitTests.csproj",
+      "packages\\Foundation\\Serialization\\samples\\Serialization.Samples.Console\\Serialization.Samples.Console.csproj",
+      "packages\\Foundation\\Serialization\\benchmarks\\Serialization.Benchmarks\\Serialization.Benchmarks.csproj"
+    ]
+  }
+}

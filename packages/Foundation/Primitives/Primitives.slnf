@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Foundation\\Primitives\\src\\Primitives\\Primitives.csproj",
+      "packages\\Foundation\\Primitives\\tests\\Primitives.UnitTests\\Primitives.UnitTests.csproj",
+      "packages\\Foundation\\Primitives\\samples\\Primitives.Samples.Console\\Primitives.Samples.Console.csproj",
+      "packages\\Foundation\\Primitives\\benchmarks\\Primitives.Benchmarks\\Primitives.Benchmarks.csproj"
+    ]
+  }
+}

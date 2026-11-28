@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Errors\\Validation\\src\\Validation\\Validation.csproj",
+      "packages\\Errors\\Validation\\tests\\Validation.UnitTests\\Validation.UnitTests.csproj",
+      "packages\\Errors\\Validation\\samples\\Validation.Samples.Console\\Validation.Samples.Console.csproj",
+      "packages\\Errors\\Validation\\benchmarks\\Validation.Benchmarks\\Validation.Benchmarks.csproj"
+    ]
+  }
+}

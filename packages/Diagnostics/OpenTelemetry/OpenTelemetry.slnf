@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Diagnostics\\OpenTelemetry\\src\\OpenTelemetry\\OpenTelemetry.csproj",
+      "packages\\Diagnostics\\OpenTelemetry\\tests\\OpenTelemetry.UnitTests\\OpenTelemetry.UnitTests.csproj",
+      "packages\\Diagnostics\\OpenTelemetry\\samples\\OpenTelemetry.Samples.Console\\OpenTelemetry.Samples.Console.csproj",
+      "packages\\Diagnostics\\OpenTelemetry\\benchmarks\\OpenTelemetry.Benchmarks\\OpenTelemetry.Benchmarks.csproj"
+    ]
+  }
+}

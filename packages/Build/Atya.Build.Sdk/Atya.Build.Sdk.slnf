@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Build\\Atya.Build.Sdk\\tests\\InjectedTestConsumer\\InjectedTestConsumer.csproj",
+      "packages\\Build\\Atya.Build.Sdk\\tests\\IntegrationConsumer\\Consumer.csproj"
+    ]
+  }
+}

@@ -47,9 +47,16 @@ New-Item -ItemType Directory -Path $ResultsDirectory -Force | Out-Null
 </RunSettings>
 '@ | Set-Content -Path $runSettings -Encoding UTF8
 
+function Get-PackageKey([string] $RelativeProjectPath) {
+    # packages/<Family>/<Name>/tests/... -> '<Family>/<Name>'; a flat package (a template) -> '<Name>'.
+    $segments = $RelativeProjectPath -split '/'
+    $tests = [Array]::IndexOf($segments, 'tests')
+    return ($segments[1..($tests - 1)] -join '/')
+}
+
 $projects = @(Get-ChildItem -Path $Root -Recurse -Filter '*.UnitTests.csproj' -File |
     Where-Object { $_.FullName -notmatch '[\\/](bin|obj|\.template\.variants)[\\/]' } |
-    Where-Object { $ExcludePackage -notcontains (([IO.Path]::GetRelativePath($repoRoot, $_.FullName).Replace('\', '/') -split '/')[1]) } |
+    Where-Object { $ExcludePackage -notcontains (Get-PackageKey ([IO.Path]::GetRelativePath($repoRoot, $_.FullName).Replace('\', '/'))) } |
     Sort-Object FullName)
 if ($projects.Count -eq 0) { throw "No unit-test projects found under '$Root'." }
 
@@ -57,7 +64,7 @@ $invariant = [Globalization.CultureInfo]::InvariantCulture
 $failures = @()
 foreach ($project in $projects) {
     $relative = [IO.Path]::GetRelativePath($repoRoot, $project.FullName).Replace('\', '/')
-    $package = ($relative -split '/')[1]
+    $package = Get-PackageKey $relative
     $name = [IO.Path]::GetFileNameWithoutExtension($project.Name)
     $out = Join-Path $ResultsDirectory "$package/$name"
     Write-Host "::group::test $relative"

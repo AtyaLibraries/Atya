@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Diagnostics\\Observation\\src\\Observation\\Observation.csproj",
+      "packages\\Diagnostics\\Observation\\tests\\Observation.UnitTests\\Observation.UnitTests.csproj",
+      "packages\\Diagnostics\\Observation\\samples\\Observation.Samples.Console\\Observation.Samples.Console.csproj",
+      "packages\\Diagnostics\\Observation\\benchmarks\\Observation.Benchmarks\\Observation.Benchmarks.csproj"
+    ]
+  }
+}

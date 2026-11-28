@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Messaging\\Abstractions\\src\\Abstractions\\Abstractions.csproj",
+      "packages\\Messaging\\Abstractions\\tests\\Abstractions.UnitTests\\Abstractions.UnitTests.csproj",
+      "packages\\Messaging\\Abstractions\\samples\\Abstractions.Samples.Console\\Abstractions.Samples.Console.csproj",
+      "packages\\Messaging\\Abstractions\\benchmarks\\Abstractions.Benchmarks\\Abstractions.Benchmarks.csproj"
+    ]
+  }
+}

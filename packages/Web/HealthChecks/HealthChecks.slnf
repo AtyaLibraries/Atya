@@ -1,0 +1,11 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Web\\HealthChecks\\src\\HealthChecks\\HealthChecks.csproj",
+      "packages\\Web\\HealthChecks\\tests\\HealthChecks.UnitTests\\HealthChecks.UnitTests.csproj",
+      "packages\\Web\\HealthChecks\\samples\\HealthChecks.Samples.Console\\HealthChecks.Samples.Console.csproj",
+      "packages\\Web\\HealthChecks\\benchmarks\\HealthChecks.Benchmarks\\HealthChecks.Benchmarks.csproj"
+    ]
+  }
+}

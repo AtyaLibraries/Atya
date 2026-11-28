@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://learn.microsoft.com/dotnet/fundamentals/package-validation/diagnostic-ids -->
+<Suppressions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Atya.Web.Middleware.Extensions.ResultHttpExtensions.ToHttpResult(Atya.Foundation.Results.Error,Microsoft.AspNetCore.Http.HttpContext)</Target>
+    <Left>lib/net10.0/Atya.Web.Middleware.dll</Left>
+    <Right>lib/net10.0/Atya.Web.Middleware.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Atya.Web.Middleware.Extensions.ResultHttpExtensions.ToHttpResult(Atya.Foundation.Results.Result,Microsoft.AspNetCore.Http.HttpContext,Atya.Errors.ProblemDetails.Abstractions.IResultToProblemDetailsMapper)</Target>
+    <Left>lib/net10.0/Atya.Web.Middleware.dll</Left>
+    <Right>lib/net10.0/Atya.Web.Middleware.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Atya.Web.Middleware.Extensions.ResultHttpExtensions.ToHttpResult(Atya.Foundation.Results.Result,Microsoft.AspNetCore.Http.HttpContext)</Target>
+    <Left>lib/net10.0/Atya.Web.Middleware.dll</Left>
+    <Right>lib/net10.0/Atya.Web.Middleware.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Atya.Web.Middleware.Extensions.ResultHttpExtensions.ToHttpResult``1(Atya.Foundation.Results.Result{``0},Microsoft.AspNetCore.Http.HttpContext,Atya.Errors.ProblemDetails.Abstractions.IResultToProblemDetailsMapper)</Target>
+    <Left>lib/net10.0/Atya.Web.Middleware.dll</Left>
+    <Right>lib/net10.0/Atya.Web.Middleware.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+  <Suppression>
+    <DiagnosticId>CP0002</DiagnosticId>
+    <Target>M:Atya.Web.Middleware.Extensions.ResultHttpExtensions.ToHttpResult``1(Atya.Foundation.Results.Result{``0},Microsoft.AspNetCore.Http.HttpContext)</Target>
+    <Left>lib/net10.0/Atya.Web.Middleware.dll</Left>
+    <Right>lib/net10.0/Atya.Web.Middleware.dll</Right>
+    <IsBaselineSuppression>true</IsBaselineSuppression>
+  </Suppression>
+</Suppressions>

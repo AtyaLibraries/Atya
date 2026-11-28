@@ -14,6 +14,8 @@ namespace Atya.Web.Middleware.Extensions;
 /// </summary>
 public static class ApplicationBuilderExtensions
 {
+    private const string RegistrationMarker = "Atya.Web.Middleware.Registered";
+
     /// <summary>
     /// Adds the HTTP-edge middleware that writes Atya ProblemDetails responses for mapped exceptions.
     /// </summary>
@@ -24,6 +26,12 @@ public static class ApplicationBuilderExtensions
     {
         Guard.AgainstNull(app);
 
+        if (app.Properties.ContainsKey(RegistrationMarker))
+        {
+            return app;
+        }
+
+        app.Properties[RegistrationMarker] = true;
         app.UseMiddleware<AtyaCorrelationIdMiddleware>();
         app.UseAtyaProblemDetails();
 

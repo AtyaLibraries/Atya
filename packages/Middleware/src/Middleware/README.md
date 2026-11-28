@@ -170,3 +170,20 @@ Targets `net10.0`.
 - Samples: https://github.com/AtyaLibraries/Middleware/tree/development/samples
 - License: https://github.com/AtyaLibraries/Middleware/blob/development/LICENSE
 - Atya Libraries: https://github.com/AtyaLibraries
+
+## Migration from 1.x (2.0.0)
+
+- **Correlation ids** follow the shared policy owned by `Atya.Diagnostics.Tracing`: at most 128 characters of
+  letters, digits and `- _ . :`; several distinct header values are invalid; invalid or missing ids are replaced by a
+  generated one. Set `AtyaWebMiddlewareOptions.AcceptInboundCorrelationId` to ignore inbound ids from untrusted callers
+  and `CorrelationPolicy` to tune the limits. The accepted id reaches the response header (also on error responses),
+  a logger scope (`CorrelationId`), `CorrelationContext.Current` and the `correlation.id` tag of `Activity.Current`
+  when an Activity exists. It is not put in Activity baggage.
+- **`ToHttpResult`** has three overloads with optional `mapper` and `success` parameters. Mapped problem details are written
+  with their runtime type, so derived problem shapes keep their extra properties. Use `HttpSuccess.Created(...)`,
+  `HttpSuccess.Accepted()`, `HttpSuccess.Created<T>(c => ...)` and `WithHeader(...)` for non-default success shapes.
+  Passing `null` as the mapper now means "resolve the registered mapper".
+- `UseAtyaWebMiddleware` and `AddAtyaWebMiddleware` are idempotent; the correlation wiring is a `PostConfigure`, so a
+  consumer `CorrelationIdAccessor` becomes the fallback.
+- The package no longer depends on `Atya.Errors.Exceptions` and now depends on `Atya.Diagnostics.Logging` and
+  `Atya.Diagnostics.Tracing`. Requires `Atya.Errors.ProblemDetails` 2.0.0.

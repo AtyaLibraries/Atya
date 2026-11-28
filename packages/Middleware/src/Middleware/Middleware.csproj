@@ -30,7 +30,8 @@
   </ItemGroup>
 
   <ItemGroup Label="Runtime dependencies">
-    <PackageReference Include="Atya.Errors.Exceptions" />
+    <PackageReference Include="Atya.Diagnostics.Logging" />
+    <PackageReference Include="Atya.Diagnostics.Tracing" />
     <PackageReference Include="Atya.Errors.ProblemDetails" />
     <PackageReference Include="Atya.Foundation.Guards" />
   </ItemGroup>

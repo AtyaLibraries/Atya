@@ -185,21 +185,11 @@ public sealed class ResultHttpExtensionsTests
     }
 
     [Fact]
-    public void ToHttpResult_Should_Throw_When_Mapper_Is_Null()
-    {
-        var httpContext = CreateHttpContext();
-
-        var act = () => Result.Success().ToHttpResult(httpContext, null!);
-
-        act.Should().Throw<ArgumentNullException>();
-    }
-
-    [Fact]
     public void ToHttpResult_Should_Throw_Helpful_Error_When_Mapper_Is_Missing_From_RequestServices()
     {
         var httpContext = CreateHttpContext();
 
-        var act = () => Result.Success().ToHttpResult(httpContext);
+        var act = () => Result.Failure(new Error("code", "message")).ToHttpResult(httpContext);
 
         act.Should()
             .Throw<InvalidOperationException>()

@@ -37,8 +37,22 @@ public static class ServiceCollectionExtensions
             services.Configure(configureMiddleware);
         }
 
-        services.AddAtyaProblemDetails(configureProblemDetails);
-        services.Configure<AtyaProblemDetailsOptions>(options =>
+        if (configureProblemDetails is not null)
+        {
+            services.Configure(configureProblemDetails);
+        }
+
+        if (services.Any(static descriptor => descriptor.ServiceType == typeof(AtyaWebMiddlewareMarker)))
+        {
+            return services;
+        }
+
+        services.AddSingleton<AtyaWebMiddlewareMarker>();
+        services.AddAtyaProblemDetails();
+
+        // PostConfigure runs after every consumer Configure, so a consumer accessor becomes the fallback
+        // instead of overwriting (or being overwritten by) the correlation wiring.
+        services.PostConfigure<AtyaProblemDetailsOptions>(options =>
         {
             var fallbackAccessor = options.CorrelationIdAccessor;
             options.CorrelationIdAccessor = httpContext =>

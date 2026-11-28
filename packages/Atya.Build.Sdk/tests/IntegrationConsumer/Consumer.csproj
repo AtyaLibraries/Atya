@@ -1,0 +1,15 @@
+<Project Sdk="Atya.Build.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>Atya.Foundation.SdkProbe</PackageId>
+    <AssemblyName>Atya.Foundation.SdkProbe</AssemblyName>
+    <RootNamespace>Atya.Foundation.SdkProbe</RootNamespace>
+    <Description>Integration probe for the Atya.Build.Sdk package.</Description>
+    <Authors>AtyaLibraries</Authors>
+    <RepositoryUrl>https://github.com/AtyaLibraries/SdkProbe</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

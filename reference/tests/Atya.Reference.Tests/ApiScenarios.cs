@@ -94,6 +94,7 @@ public sealed class ApiScenarios
         result.Error.Details.Where(d => d.Target is null).Should().ContainSingle().Which.Code.Should().Be("atya.errors.validation.failed");
         result.Error.Details.Should().OnlyContain(d => d.Kind == ErrorKind.Validation);
         using var raw = await api.Client.SendAsync(Post("key-a2-raw", invalid), Ct);
+        raw.StatusCode.Should().Be(HttpStatusCode.BadRequest, "a validation-kind failure maps to 400");
         ValidationWireSchemaShape.AssertObjectKeyedByTarget(await raw.Content.ReadAsStringAsync(Ct), ["", "customer", "sku", "quantity"]);
     }
 

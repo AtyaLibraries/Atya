@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Atya.Reference.Api/Atya.Reference.Api.csproj" />
+    <Project Path="src/Atya.Reference.Worker/Atya.Reference.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Atya.Reference.Tests/Atya.Reference.Tests.csproj" />
+  </Folder>
+</Solution>

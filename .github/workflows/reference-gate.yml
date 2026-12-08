@@ -1,0 +1,83 @@
+name: Reference gate (evidence)
+
+# The readiness evidence for ATYA-075. It runs the published leg, then the checks that must not turn main red when a
+# release lands (currency, package coverage, provenance), and uploads the reference-gate-report artifact. Run it
+# manually, or let the weekly schedule catch a yanked or delisted dependency.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reference-gate-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  NUGET_XMLDOC_MODE: skip
+
+jobs:
+  evidence:
+    name: reference gate evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore (locked, from nuget.org)
+        run: dotnet restore reference/Atya.Reference.slnx --verbosity minimal --locked-mode -p:RestoreLockedMode=true
+
+      - name: Build
+        run: dotnet build reference/Atya.Reference.slnx --configuration Release --no-restore --verbosity minimal
+
+      - name: Scenarios (A1-A9, W1-W5)
+        run: dotnet test reference/Atya.Reference.slnx --configuration Release --no-build --logger 'trx;LogFileName=reference.trx' --results-directory artifacts/gate/trx --verbosity minimal
+
+      - name: Composition, currency and package coverage
+        shell: pwsh
+        run: ./reference/eng/Test-ReferenceComposition.ps1 -ReportDirectory artifacts/gate
+
+      - name: Provenance of every restored Atya.* package
+        shell: pwsh
+        run: ./reference/eng/Test-ReferenceProvenance.ps1 -ReportDirectory artifacts/gate
+
+      # The report is built even when an earlier check failed, so a red run still says which row broke.
+      - name: Build the report
+        if: always()
+        shell: pwsh
+        run: |
+          foreach ($name in 'composition.json', 'provenance.json') {
+            if (-not (Test-Path (Join-Path artifacts/gate $name))) { '[]' | Set-Content (Join-Path artifacts/gate $name) }
+          }
+          ./reference/eng/New-GateReport.ps1 -ReportDirectory artifacts/gate -TrxDirectory artifacts/gate/trx
+
+      - name: Add the report to the job summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f artifacts/gate/reference-gate-report.md ]; then cat artifacts/gate/reference-gate-report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: reference-gate-report
+          path: |
+            artifacts/gate/reference-gate-report.md
+            artifacts/gate/reference-gate-report.json
+            artifacts/gate/composition.json
+            artifacts/gate/provenance.json
+            artifacts/gate/trx
+          if-no-files-found: error

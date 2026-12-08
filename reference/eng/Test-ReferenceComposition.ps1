@@ -17,7 +17,8 @@
 param(
     [switch] $Fast,
     [string] $PackArtifactDirectory,
-    [string] $ReportDirectory
+    [string] $ReportDirectory,
+    [switch] $PackArtifactOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,6 +41,26 @@ function Get-Section([string] $Markdown, [string] $Heading) {
 
 function Get-TableIds([string] $Section) {
     return @([regex]::Matches($Section, '(?m)^\|\s*`(Atya\.[A-Za-z0-9.]+)`\s*\|') | ForEach-Object { $_.Groups[1].Value })
+}
+
+function Complete-Checks {
+    $failed = @($checks | Where-Object Status -eq 'fail')
+    if ($ReportDirectory) {
+        New-Item -ItemType Directory -Force -Path $ReportDirectory | Out-Null
+        $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $ReportDirectory 'composition.json') -Encoding utf8
+    }
+
+    Write-Host "$($checks.Count) checks, $($failed.Count) failed."
+    if ($failed.Count -gt 0) { exit 1 }
+    exit 0
+}
+
+if ($PackArtifactOnly) {
+    # The candidate leg restores unlocked against unreleased versions, so only the pack-artifact guard applies there.
+    if (-not $PackArtifactDirectory) { throw '-PackArtifactOnly needs -PackArtifactDirectory.' }
+    $leaked = @(Get-ChildItem -Path $PackArtifactDirectory -Filter 'Atya.Reference.*' -File -ErrorAction SilentlyContinue)
+    Add-Check 'not-in-pack-artifact' $PackArtifactDirectory ($leaked.Count -eq 0) ($leaked.Name -join ', ')
+    Complete-Checks
 }
 
 $readme = Get-Content -Raw -LiteralPath (Join-Path $referenceRoot 'README.md')
@@ -125,11 +146,4 @@ if (-not $Fast) {
     Add-Check 'exclusions-are-real-packages' 'README.md' ($unknown.Count -eq 0) ($unknown -join ', ')
 }
 
-$failed = @($checks | Where-Object Status -eq 'fail')
-if ($ReportDirectory) {
-    New-Item -ItemType Directory -Force -Path $ReportDirectory | Out-Null
-    $checks | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $ReportDirectory 'composition.json') -Encoding utf8
-}
-
-Write-Host "$($checks.Count) checks, $($failed.Count) failed."
-if ($failed.Count -gt 0) { exit 1 }
+Complete-Checks

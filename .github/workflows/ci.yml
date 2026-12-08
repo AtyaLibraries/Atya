@@ -388,4 +388,4 @@ jobs:
 
       - name: The pack artifact holds no reference application
         shell: pwsh
-        run: ./reference/eng/Test-ReferenceComposition.ps1 -Fast -PackArtifactDirectory artifacts/packages
+        run: ./reference/eng/Test-ReferenceComposition.ps1 -PackArtifactOnly -PackArtifactDirectory artifacts/packages

@@ -19,19 +19,16 @@ public sealed class OrderRow
 
 public sealed class OrdersDb : DbContext
 {
-    private readonly string _schema;
-
-    public OrdersDb(DbContextOptions<OrdersDb> options, string schema)
+    public OrdersDb(DbContextOptions<OrdersDb> options)
         : base(options)
     {
-        _schema = schema;
     }
 
     public DbSet<OrderRow> Orders => Set<OrderRow>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<OrderRow>().ToTable("orders", _schema).HasKey(order => order.Id);
+        modelBuilder.Entity<OrderRow>().ToTable("ef_orders").HasKey(order => order.Id);
     }
 }
 
@@ -240,7 +237,7 @@ public abstract class PostgresOutboxProviderTests : IAsyncDisposable
     {
         OutboxDatabase database = await DatabaseAsync();
         await using (DbCommand create = database.Admin.CreateCommand(
-            "CREATE TABLE \"" + database.Schema + "\".orders (\"Id\" text PRIMARY KEY)"))
+            "DROP TABLE IF EXISTS public.ef_orders; CREATE TABLE public.ef_orders (\"Id\" text PRIMARY KEY)"))
         {
             await create.ExecuteNonQueryAsync(Ct);
         }
@@ -248,7 +245,6 @@ public abstract class PostgresOutboxProviderTests : IAsyncDisposable
         var services = new ServiceCollection();
         services.AddSingleton<DbDataSource>(database.Admin);
         services.AddDbContext<OrdersDb>((provider, builder) => builder.UseNpgsql(database.Admin));
-        services.AddScoped(provider => new OrdersDb(provider.GetRequiredService<DbContextOptions<OrdersDb>>(), database.Schema));
         services.AddSingleton(Time);
         services.AddSingleton<TimeProvider>(Time);
         services.AddAtyaPostgresOutboxStore(
@@ -281,7 +277,7 @@ public abstract class PostgresOutboxProviderTests : IAsyncDisposable
             await transaction.RollbackAsync(Ct);
         }
 
-        (await ScalarAsync(database, "SELECT count(*) FROM \"" + database.Schema + "\".orders")).Should().Be(1L);
+        (await ScalarAsync(database, "SELECT count(*) FROM public.ef_orders")).Should().Be(1L);
         (await ScalarAsync(database, "SELECT count(*) FROM " + Table(database))).Should().Be(1L);
         (await ScalarAsync(database, "SELECT payload FROM " + Table(database))).Should().BeOfType<string>().Which.Should().Contain("o-commit");
 
@@ -399,7 +395,7 @@ public abstract class PostgresOutboxProviderTests : IAsyncDisposable
     {
         string sql =
             "INSERT INTO " + Table(database) + " (id, contract_name, schema_version, payload, message_id, occurred_at, status, next_attempt_at) " +
-            "SELECT 'row-' || g, 'orders.placed', 1, '{}', 'm-' || g, TIMESTAMPTZ '2026-12-09 10:00:00+00', 0, TIMESTAMPTZ '2026-12-09 10:00:00+00' FROM generate_series(1, " + count + ") g";
+            "SELECT 'row-' || g, 'orders.placed', 1, '{}', 'm-' || g, TIMESTAMPTZ '2020-01-01 00:00:00+00', 0, TIMESTAMPTZ '2020-01-01 00:00:00+00' FROM generate_series(1, " + count + ") g";
         await using DbCommand command = database.Admin.CreateCommand(sql);
         await command.ExecuteNonQueryAsync(Ct);
     }

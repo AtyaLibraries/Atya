@@ -2,6 +2,17 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
+      "Atya.Application.Idempotency": {
+        "type": "Direct",
+        "requested": "[2.0.0, )",
+        "resolved": "2.0.0",
+        "contentHash": "ZJN0U4BnHTFti2nqiRXYvXsAzASzGl07rAhDmpV/9mecKksxQHsi6AloPYYGXmApAVPw+A/6alYULYYmX7/w0w==",
+        "dependencies": {
+          "Atya.Foundation.Guards": "1.1.0",
+          "Atya.Foundation.Results": "1.2.0",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15"
+        }
+      },
       "Atya.Governance.Testing": {
         "type": "Direct",
         "requested": "[1.1.0, )",
@@ -281,6 +292,12 @@
         "requested": "[1.1.0, )",
         "resolved": "1.1.0",
         "contentHash": "AKdLrehqfdZjwgSzm3TkeOChzL934l28eraXaYyJEN3VNopVWa7/cVRAwFY7bs4UbwmnReYyczCnzM5mrVZQag=="
+      },
+      "Atya.Foundation.Results": {
+        "type": "CentralTransitive",
+        "requested": "[1.2.0, )",
+        "resolved": "1.2.0",
+        "contentHash": "S8JCIj89tHgzbRP76QRQBkLuBROi6CtfGAUzAg6+xuDsKURvzYblR1I40a8wmVWj4byVI8ixmF6PFKlvz6/hrA=="
       },
       "Atya.Foundation.Serialization": {
         "type": "CentralTransitive",

@@ -83,3 +83,38 @@ public sealed class Postgres18OutboxStoreConformanceTests : PostgresOutboxStoreC
     [Fact]
     public void Store_IsNotEphemeral() => CreateStore(Time).IsEphemeral.Should().BeFalse();
 }
+
+public abstract class PostgresOutboxStoreScenarioTests : OutboxStoreScenarioTests, IAsyncDisposable
+{
+    private OutboxDatabase? _database;
+
+    protected abstract string Image { get; }
+
+    protected override int Rows => 200;
+
+    protected override IOutboxStore CreateStore(TimeProvider timeProvider)
+    {
+        _database ??= OutboxDatabase.CreateAsync(Image).GetAwaiter().GetResult();
+        return _database.CreateStore(timeProvider);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_database is not null)
+        {
+            await _database.DisposeAsync();
+        }
+
+        GC.SuppressFinalize(this);
+    }
+}
+
+public sealed class Postgres15OutboxStoreScenarioTests : PostgresOutboxStoreScenarioTests
+{
+    protected override string Image => PostgresTestContainers.Postgres15;
+}
+
+public sealed class Postgres18OutboxStoreScenarioTests : PostgresOutboxStoreScenarioTests
+{
+    protected override string Image => PostgresTestContainers.Postgres18;
+}

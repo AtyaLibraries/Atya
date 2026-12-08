@@ -20,6 +20,7 @@
   <ItemGroup Label="Shared sources">
     <!-- The existing conformance suite runs unchanged against the database: linked, not copied. -->
     <Compile Include="..\..\..\Idempotency\tests\Idempotency.UnitTests\IdempotencyStoreConformanceTests.cs" Link="Conformance\IdempotencyStoreConformanceTests.cs" />
+    <Compile Include="..\..\..\Idempotency\tests\Idempotency.UnitTests\IdempotencyStoreScenarioTests.cs" Link="Conformance\IdempotencyStoreScenarioTests.cs" />
     <Compile Include="..\..\..\..\..\eng\PostgreSql\PostgresTestContainers.cs" Link="Support\PostgresTestContainers.cs" />
   </ItemGroup>
 

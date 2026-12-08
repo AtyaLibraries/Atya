@@ -81,3 +81,38 @@ public sealed class Postgres18IdempotencyStoreConformanceTests : PostgresIdempot
     [Fact]
     public void Store_IsNotEphemeral() => CreateStore(Time).IsEphemeral.Should().BeFalse();
 }
+
+public abstract class PostgresIdempotencyStoreScenarioTests : IdempotencyStoreScenarioTests, IAsyncDisposable
+{
+    private IdempotencyDatabase? _database;
+
+    protected abstract string Image { get; }
+
+    protected override int OperationsPerWorker => 120;
+
+    protected override IIdempotencyStore CreateStore(TimeProvider timeProvider)
+    {
+        _database ??= IdempotencyDatabase.CreateAsync(Image).GetAwaiter().GetResult();
+        return _database.CreateStore(timeProvider);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_database is not null)
+        {
+            await _database.DisposeAsync();
+        }
+
+        GC.SuppressFinalize(this);
+    }
+}
+
+public sealed class Postgres15IdempotencyStoreScenarioTests : PostgresIdempotencyStoreScenarioTests
+{
+    protected override string Image => PostgresTestContainers.Postgres15;
+}
+
+public sealed class Postgres18IdempotencyStoreScenarioTests : PostgresIdempotencyStoreScenarioTests
+{
+    protected override string Image => PostgresTestContainers.Postgres18;
+}

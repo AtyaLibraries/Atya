@@ -22,6 +22,7 @@
   <ItemGroup Label="Shared sources">
     <!-- The existing conformance suite runs unchanged against the database: linked, not copied. -->
     <Compile Include="..\..\..\Outbox\tests\Outbox.UnitTests\OutboxStoreConformanceTests.cs" Link="Conformance\OutboxStoreConformanceTests.cs" />
+    <Compile Include="..\..\..\Outbox\tests\Outbox.UnitTests\OutboxStoreScenarioTests.cs" Link="Conformance\OutboxStoreScenarioTests.cs" />
     <Compile Include="..\..\..\..\..\eng\PostgreSql\PostgresTestContainers.cs" Link="Support\PostgresTestContainers.cs" />
   </ItemGroup>
 

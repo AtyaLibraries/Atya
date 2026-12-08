@@ -29,6 +29,16 @@
   <Folder Name="/Application/Idempotency/tests/">
     <Project Path="packages/Application/Idempotency/tests/Idempotency.UnitTests/Idempotency.UnitTests.csproj" />
   </Folder>
+  <Folder Name="/Application/Idempotency.PostgreSql/">
+    <File Path="packages/Application/Idempotency.PostgreSql/README.md" />
+    <File Path="packages/Application/Idempotency.PostgreSql/LICENSE" />
+  </Folder>
+  <Folder Name="/Application/Idempotency.PostgreSql/src/">
+    <Project Path="packages/Application/Idempotency.PostgreSql/src/Idempotency.PostgreSql/Idempotency.PostgreSql.csproj" />
+  </Folder>
+  <Folder Name="/Application/Idempotency.PostgreSql/tests/">
+    <Project Path="packages/Application/Idempotency.PostgreSql/tests/Idempotency.PostgreSql.IntegrationTests/Idempotency.PostgreSql.IntegrationTests.csproj" />
+  </Folder>
   <Folder Name="/Application/Mediator/">
     <File Path="packages/Application/Mediator/README.md" />
     <File Path="packages/Application/Mediator/LICENSE" />
@@ -387,6 +397,16 @@
   </Folder>
   <Folder Name="/Messaging/Outbox/tests/">
     <Project Path="packages/Messaging/Outbox/tests/Outbox.UnitTests/Outbox.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/Outbox.PostgreSql/">
+    <File Path="packages/Messaging/Outbox.PostgreSql/README.md" />
+    <File Path="packages/Messaging/Outbox.PostgreSql/LICENSE" />
+  </Folder>
+  <Folder Name="/Messaging/Outbox.PostgreSql/src/">
+    <Project Path="packages/Messaging/Outbox.PostgreSql/src/Outbox.PostgreSql/Outbox.PostgreSql.csproj" />
+  </Folder>
+  <Folder Name="/Messaging/Outbox.PostgreSql/tests/">
+    <Project Path="packages/Messaging/Outbox.PostgreSql/tests/Outbox.PostgreSql.IntegrationTests/Outbox.PostgreSql.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Tooling/Cli/">
     <File Path="packages/Tooling/Cli/README.md" />

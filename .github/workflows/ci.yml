@@ -56,6 +56,23 @@ jobs:
         shell: pwsh
         run: ./eng/Invoke-PackageTests.ps1 -Root packages -NoBuild -EnforceCoverage:$($env:RUNNER_OS -eq 'Linux')
 
+      # PostgreSQL provider tests run on real containers. Linux has Docker, so a missing Docker there fails the run
+      # instead of skipping; the Windows runner only runs Windows containers, so those tests skip with a reason.
+      - name: Integration tests (PostgreSQL, Testcontainers)
+        shell: pwsh
+        env:
+          ATYA_REQUIRE_DOCKER: ${{ runner.os == 'Linux' && '1' || '0' }}
+        run: |
+          $failed = @()
+          foreach ($project in Get-ChildItem -Path packages -Filter '*.IntegrationTests.csproj' -File -Recurse | Sort-Object FullName) {
+            $name = [IO.Path]::GetFileNameWithoutExtension($project.Name)
+            Write-Host "::group::test $name"
+            dotnet test $project.FullName --configuration Release --no-build --logger 'trx;LogFileName=test-results.trx' --results-directory "artifacts/test-results/integration/$name" --verbosity minimal
+            if ($LASTEXITCODE -ne 0) { $failed += $name }
+            Write-Host '::endgroup::'
+          }
+          if ($failed.Count -gt 0) { throw "Integration tests failed: $($failed -join ', ')" }
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

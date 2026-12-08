@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Messaging\\Outbox.PostgreSql\\src\\Outbox.PostgreSql\\Outbox.PostgreSql.csproj",
+      "packages\\Messaging\\Outbox.PostgreSql\\tests\\Outbox.PostgreSql.IntegrationTests\\Outbox.PostgreSql.IntegrationTests.csproj"
+    ]
+  }
+}

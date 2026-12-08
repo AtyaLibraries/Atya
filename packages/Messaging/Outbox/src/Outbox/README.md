@@ -45,7 +45,7 @@ public sealed record OrderSubmitted(string OrderId);
 - `OutboxContractRegistry` maps `("orders.submitted", 1)` to a type by dictionary lookup; there is no `Type.GetType` fallback and the registry is frozen on first use. Upcasters are not provided: an unknown name or version is a terminal failure.
 - `OutboxRelay` claims, renews the lease when under half remains, publishes, and acknowledges. Failures back off as `min(Max, Initial * Factor^(attempt-1))` with `JitterFactor` jitter (set 0 in tests). Unknown contracts and undeserializable payloads are terminal immediately; other failures are terminal after `MaxAttempts`.
 - `OutboxFailure` persists the exception type, a bounded and redacted description (type name only unless `DescribeFailure` supplies more) and a handle under which the full exception is logged. No stack trace is persisted.
-- `InMemoryOutboxStore` is an ephemeral, single-process store for tests and contract exercises. It is not a production outbox and does not enlist in transactions; the contract is the `OutboxStoreConformanceTests` suite.
+- `InMemoryOutboxStore` is an ephemeral, single-process store for tests and contract exercises. It is not a production outbox and does not enlist in transactions; for a durable PostgreSQL store that joins your transaction see [`Atya.Messaging.Outbox.PostgreSql`](https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging/Outbox.PostgreSql); the contract is the `OutboxStoreConformanceTests` suite.
 
 ## Delivery guarantee
 

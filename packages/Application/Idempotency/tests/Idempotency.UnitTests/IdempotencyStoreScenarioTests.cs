@@ -81,9 +81,9 @@ public abstract class IdempotencyStoreScenarioTests
             while (!stop.IsCancellationRequested)
             {
                 Time.Advance(TimeSpan.FromSeconds(7));
-                await Task.Delay(1);
+                await Task.Delay(1, TestContext.Current.CancellationToken);
             }
-        });
+        }, TestContext.Current.CancellationToken);
 
         await RunWorkersAsync(async (worker, random) =>
         {

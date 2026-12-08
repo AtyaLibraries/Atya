@@ -173,9 +173,9 @@ public abstract class OutboxStoreScenarioTests
             while (advanceTime && !deadline.IsCancellationRequested && terminal.Count < rows)
             {
                 Time.Advance(TimeSpan.FromSeconds(3));
-                await Task.Delay(1);
+                await Task.Delay(1, TestContext.Current.CancellationToken);
             }
-        });
+        }, TestContext.Current.CancellationToken);
 
         using var barrier = new Barrier(Workers);
         Task[] consumers = Enumerable.Range(0, Workers).Select(worker => Task.Run(async () =>

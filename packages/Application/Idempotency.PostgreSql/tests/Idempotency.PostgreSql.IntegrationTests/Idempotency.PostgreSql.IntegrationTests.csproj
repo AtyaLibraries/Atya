@@ -1,0 +1,26 @@
+<Project Sdk="Atya.Build.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Framework, analyzers, and default test packages are provided by Atya.Build.Sdk. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <ProjectReference Include="..\..\src\Idempotency.PostgreSql\Idempotency.PostgreSql.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Shared sources">
+    <!-- The existing conformance suite runs unchanged against the database: linked, not copied. -->
+    <Compile Include="..\..\..\Idempotency\tests\Idempotency.UnitTests\IdempotencyStoreConformanceTests.cs" Link="Conformance\IdempotencyStoreConformanceTests.cs" />
+    <Compile Include="..\..\..\..\..\eng\PostgreSql\PostgresTestContainers.cs" Link="Support\PostgresTestContainers.cs" />
+  </ItemGroup>
+
+</Project>

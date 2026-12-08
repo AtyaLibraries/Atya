@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\Atya.slnx",
+    "projects": [
+      "packages\\Application\\Idempotency.PostgreSql\\src\\Idempotency.PostgreSql\\Idempotency.PostgreSql.csproj",
+      "packages\\Application\\Idempotency.PostgreSql\\tests\\Idempotency.PostgreSql.IntegrationTests\\Idempotency.PostgreSql.IntegrationTests.csproj"
+    ]
+  }
+}

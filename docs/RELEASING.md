@@ -30,6 +30,7 @@ Library packages use the package project as both `solution` and `package_project
 | Package id | `solution` and `package_project` |
 |---|---|
 | `Atya.Application.Idempotency` | `packages/Application/Idempotency/src/Idempotency/Idempotency.csproj` |
+| `Atya.Application.Idempotency.PostgreSql` | `packages/Application/Idempotency.PostgreSql/src/Idempotency.PostgreSql/Idempotency.PostgreSql.csproj` |
 | `Atya.Application.Mediator` | `packages/Application/Mediator/src/Mediator/Mediator.csproj` |
 | `Atya.Data.Pagination` | `packages/Data/Pagination/src/Pagination/Pagination.csproj` |
 | `Atya.Diagnostics.Logging` | `packages/Diagnostics/Logging/src/Logging/Logging.csproj` |
@@ -52,6 +53,7 @@ Library packages use the package project as both `solution` and `package_project
 | `Atya.Messaging.Abstractions` | `packages/Messaging/Abstractions/src/Abstractions/Abstractions.csproj` |
 | `Atya.Messaging.InMemory` | `packages/Messaging/InMemory/src/InMemory/InMemory.csproj` |
 | `Atya.Messaging.Outbox` | `packages/Messaging/Outbox/src/Outbox/Outbox.csproj` |
+| `Atya.Messaging.Outbox.PostgreSql` | `packages/Messaging/Outbox.PostgreSql/src/Outbox.PostgreSql/Outbox.PostgreSql.csproj` |
 | `Atya.Tooling.Cli` | `packages/Tooling/Cli/src/Cli/Cli.csproj` |
 | `Atya.Web.HealthChecks` | `packages/Web/HealthChecks/src/HealthChecks/HealthChecks.csproj` |
 | `Atya.Web.Middleware` | `packages/Web/Middleware/src/Middleware/Middleware.csproj` |

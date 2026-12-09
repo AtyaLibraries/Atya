@@ -1,0 +1,58 @@
+{
+  "note": "Archetype of every package in this repository, and what each archetype may reference. Checked by eng/Test-PackedGraph.ps1 against each packed .nupkg. The Constitution ecosystem manifest has no archetype axis yet, so this file is the source of truth until it does.",
+  "archetypes": {
+    "framework-neutral": {
+      "description": "Consumable from any .NET project, including workers, console apps and Blazor WebAssembly. No FrameworkReference at all.",
+      "frameworkReferences": []
+    },
+    "hosting": {
+      "description": "Consumable from a generic host. Microsoft.Extensions.Hosting abstractions are allowed; no ASP.NET Core.",
+      "frameworkReferences": []
+    },
+    "aspnetcore-server": {
+      "description": "Server-side ASP.NET Core packages. May reference the ASP.NET Core shared framework.",
+      "frameworkReferences": [
+        "Microsoft.AspNetCore.App"
+      ]
+    },
+    "tooling": {
+      "description": "A .NET tool or an analyzer: no dependencies reach a consumer.",
+      "frameworkReferences": []
+    },
+    "content": {
+      "description": "MSBuild SDK or content-only package: no dependencies.",
+      "frameworkReferences": []
+    }
+  },
+  "packages": {
+    "Atya.Application.Idempotency": "framework-neutral",
+    "Atya.Application.Idempotency.PostgreSql": "framework-neutral",
+    "Atya.Application.Mediator": "framework-neutral",
+    "Atya.Build.Sdk": "content",
+    "Atya.Data.Pagination": "framework-neutral",
+    "Atya.Diagnostics.Logging": "framework-neutral",
+    "Atya.Diagnostics.Metrics": "framework-neutral",
+    "Atya.Diagnostics.Observation": "framework-neutral",
+    "Atya.Diagnostics.OpenTelemetry": "aspnetcore-server",
+    "Atya.Diagnostics.Tracing": "framework-neutral",
+    "Atya.Errors.Exceptions": "framework-neutral",
+    "Atya.Errors.ProblemDetails": "aspnetcore-server",
+    "Atya.Errors.Validation": "framework-neutral",
+    "Atya.Foundation.Abstractions": "framework-neutral",
+    "Atya.Foundation.Guards": "framework-neutral",
+    "Atya.Foundation.Primitives": "framework-neutral",
+    "Atya.Foundation.Results": "framework-neutral",
+    "Atya.Foundation.Serialization": "framework-neutral",
+    "Atya.Governance.CodeQuality": "tooling",
+    "Atya.Governance.Testing": "framework-neutral",
+    "Atya.Hosting.BackgroundServices": "hosting",
+    "Atya.Http.Client": "framework-neutral",
+    "Atya.Messaging.Abstractions": "framework-neutral",
+    "Atya.Messaging.InMemory": "framework-neutral",
+    "Atya.Messaging.Outbox": "framework-neutral",
+    "Atya.Messaging.Outbox.PostgreSql": "framework-neutral",
+    "Atya.Tooling.Cli": "tooling",
+    "Atya.Web.HealthChecks": "aspnetcore-server",
+    "Atya.Web.Middleware": "aspnetcore-server"
+  }
+}

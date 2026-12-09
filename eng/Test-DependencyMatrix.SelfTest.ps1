@@ -108,3 +108,5 @@ if ($failures.Count -gt 0) {
     throw "$($failures.Count) self-test case(s) failed."
 }
 Write-Host 'All dependency matrix self-tests passed.'
+# The negative cases leave a non-zero $LASTEXITCODE from the child checker; CI's pwsh wrapper would report it.
+exit 0

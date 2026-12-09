@@ -117,6 +117,15 @@ jobs:
           dotnet pack Atya.slnx --configuration Release --no-restore --output artifacts/packages
           --verbosity minimal -p:EnablePackageValidation=true
 
+      # Inspects each packed nuspec and its restore graph. See docs/DEPENDENCY-POLICY.md.
+      - name: Packed graph self-test (seeded violations must fail)
+        shell: pwsh
+        run: ./eng/Test-PackedGraph.SelfTest.ps1
+
+      - name: Packed graph (ranges, intended dependency set, forbidden frameworks)
+        shell: pwsh
+        run: ./eng/Test-PackedGraph.ps1 -PackagesDirectory artifacts/packages -RequireAll
+
       - name: Upload packages
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

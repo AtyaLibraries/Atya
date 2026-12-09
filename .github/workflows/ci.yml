@@ -126,6 +126,25 @@ jobs:
             artifacts/packages/*.snupkg
           if-no-files-found: error
 
+  dependency-matrix:
+    name: dependency matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      # eng/dependency-matrix.json mirrors the Constitution matrix from the private platform repository.
+      # See docs/DEPENDENCY-POLICY.md.
+      - name: Dependency matrix self-test (seeded defects must fail)
+        shell: pwsh
+        run: ./eng/Test-DependencyMatrix.SelfTest.ps1
+
+      - name: Every Atya.* reference is an allowed edge, and the matrix has not drifted
+        shell: pwsh
+        run: ./eng/Test-DependencyMatrix.ps1
+
   solution-filters:
     name: solution filters
     runs-on: ubuntu-latest

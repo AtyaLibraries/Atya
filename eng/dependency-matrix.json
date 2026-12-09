@@ -1,0 +1,198 @@
+{
+  "note": "Mirror of the Atya rows of platform ecosystem/ecosystem.json (the Constitution dependency matrix). Do not edit by hand: run eng/Update-DependencyMatrix.ps1 after a platform change.",
+  "source": {
+    "repository": "AtyaLibraries/platform",
+    "path": "ecosystem/ecosystem.json",
+    "policyVersion": "1.8.0",
+    "commit": "c20480ce3bc6b94a70740a443c5f1862a8379f46"
+  },
+  "alwaysAllowed": [
+    "Atya.Foundation.Abstractions",
+    "Atya.Foundation.Guards",
+    "Atya.Foundation.Results"
+  ],
+  "packages": [
+    {
+      "id": "Atya.Application.Idempotency",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Results"
+      ]
+    },
+    {
+      "id": "Atya.Application.Idempotency.PostgreSql",
+      "allowedDependencies": [
+        "Atya.Application.Idempotency",
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Results",
+        "Atya.Foundation.Serialization"
+      ]
+    },
+    {
+      "id": "Atya.Application.Mediator",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Results"
+      ]
+    },
+    {
+      "id": "Atya.Build.Sdk",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Data.Pagination",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Results"
+      ]
+    },
+    {
+      "id": "Atya.Diagnostics.Logging",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Diagnostics.Metrics",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Diagnostics.Observation",
+      "allowedDependencies": [
+        "Atya.Diagnostics.Logging",
+        "Atya.Diagnostics.Metrics",
+        "Atya.Diagnostics.Tracing",
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Diagnostics.OpenTelemetry",
+      "allowedDependencies": [
+        "Atya.Diagnostics.Observation",
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Diagnostics.Tracing",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Errors.Exceptions",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Errors.ProblemDetails",
+      "allowedDependencies": [
+        "Atya.Errors.Exceptions",
+        "Atya.Foundation.Results"
+      ]
+    },
+    {
+      "id": "Atya.Errors.Validation",
+      "allowedDependencies": [
+        "Atya.Errors.Exceptions",
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Results"
+      ]
+    },
+    {
+      "id": "Atya.Foundation.Abstractions",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Foundation.Guards",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Foundation.Primitives",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Foundation.Results",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Foundation.Serialization",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Governance.CodeQuality",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Governance.Testing",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Hosting.BackgroundServices",
+      "allowedDependencies": [
+        "Atya.Diagnostics.Logging",
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Http.Client",
+      "allowedDependencies": [
+        "Atya.Diagnostics.Tracing",
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Results"
+      ]
+    },
+    {
+      "id": "Atya.Messaging.Abstractions",
+      "allowedDependencies": [
+        "Atya.Foundation.Abstractions",
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Messaging.InMemory",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards",
+        "Atya.Messaging.Abstractions"
+      ]
+    },
+    {
+      "id": "Atya.Messaging.Outbox",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards",
+        "Atya.Foundation.Serialization",
+        "Atya.Messaging.Abstractions"
+      ]
+    },
+    {
+      "id": "Atya.Messaging.Outbox.PostgreSql",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards",
+        "Atya.Messaging.Outbox"
+      ]
+    },
+    {
+      "id": "Atya.Tooling.Cli",
+      "allowedDependencies": []
+    },
+    {
+      "id": "Atya.Web.HealthChecks",
+      "allowedDependencies": [
+        "Atya.Foundation.Guards"
+      ]
+    },
+    {
+      "id": "Atya.Web.Middleware",
+      "allowedDependencies": [
+        "Atya.Diagnostics.Logging",
+        "Atya.Diagnostics.Tracing",
+        "Atya.Errors.ProblemDetails",
+        "Atya.Foundation.Guards"
+      ]
+    }
+  ]
+}

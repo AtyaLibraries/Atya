@@ -10,6 +10,8 @@ namespace Atya.Diagnostics.OpenTelemetry.Internal;
 
 internal static class ResourceBuilderFactory
 {
+    private static readonly HashSet<string> s_identityAttributes = new(StringComparer.Ordinal) { "service.name", "service.version" };
+
     public static ResourceBuilder Create(
         ObservationIdentity identity,
         OpenTelemetryResourceOptions resourceOptions)
@@ -33,9 +35,14 @@ internal static class ResourceBuilderFactory
             });
         }
 
-        if (resourceOptions.Attributes.Count > 0)
+        // Diagnostics.Observation owns the service identity. Custom attributes enrich the resource but cannot replace
+        // service.name or service.version.
+        var customAttributes = resourceOptions.Attributes
+            .Where(attribute => !s_identityAttributes.Contains(attribute.Key))
+            .ToArray();
+        if (customAttributes.Length > 0)
         {
-            _ = resourceBuilder.AddAttributes(resourceOptions.Attributes);
+            _ = resourceBuilder.AddAttributes(customAttributes);
         }
 
         return resourceBuilder;

@@ -126,6 +126,12 @@ services.AddAtyaOpenTelemetry(configuration, "Diagnostics:OpenTelemetry");
 - SQL command text capture is disabled by default because command text can contain sensitive data.
 - The package composes `Atya.Diagnostics.Observation`; it does not define business metrics, activity names, or log catalogs.
 
+## Identity and callback behavior
+
+- The delegate passed to `AddAtyaOpenTelemetry` runs exactly once per registration. Its result is one snapshot that is validated, copied into `IOptions<OpenTelemetryOptions>`, and used for every provider, so a delegate that is not pure (a counter, a generated instance id) cannot make the options, the Observation identity and the OpenTelemetry resource disagree.
+- `Atya.Diagnostics.Observation` owns the service identity: it normalizes and validates the service name and version and the ActivitySource and Meter names. This package only projects the registered `ObservationIdentity` into the OpenTelemetry resource and the provider source and meter names, when the providers are built. A later `services.Configure<ObservationOptions>(...)` therefore reaches the resource too.
+- This package owns the OpenTelemetry-only resource enrichment: `Resource.ServiceNamespace`, `Resource.ServiceInstanceId`, `Resource.DeploymentEnvironment` and `Resource.Attributes`. `Resource.Attributes` entries named `service.name` or `service.version` are ignored: the identity cannot be overridden from the enrichment options. Set the name and version through `Observation.ServiceName` and `Observation.ServiceVersion`.
+
 ## Validation and Errors
 
 Options are validated through `Microsoft.Extensions.Options`. Invalid options fail when options are resolved or when host startup validation runs.
@@ -204,3 +210,5 @@ Use the repository issue templates for bug reports and feature requests. Report 
 ## Migration Notes
 
 This is the initial 1.x package line. Future migrations will be documented in the repository `CHANGELOG.md` with any required code or configuration changes.
+
+**2.1.0 (ATYA-066).** Behavior-correcting, no API change. The configure delegate now runs once instead of twice, and the resource and the source and meter names are taken from the one `ObservationIdentity` that Diagnostics.Observation 1.0.3 registers. Configuration that set `service.name` or `service.version` through `Resource.Attributes` must move to `Observation.ServiceName` and `Observation.ServiceVersion`; those two attribute keys are now ignored. Requires `Atya.Diagnostics.Observation` 1.0.3 or later.

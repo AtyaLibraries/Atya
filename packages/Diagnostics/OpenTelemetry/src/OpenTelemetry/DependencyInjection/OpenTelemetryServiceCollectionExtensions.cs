@@ -11,6 +11,10 @@ using Atya.Foundation.Guards;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
+using OpenTelemetry.Logs;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -33,58 +37,70 @@ public static class OpenTelemetryServiceCollectionExtensions
         Action<OpenTelemetryOptions>? configure = null)
     {
         _ = Guard.AgainstNull(services);
-        var configureOptions = configure ?? (static (OpenTelemetryOptions _) => { });
 
-        // Bootstrap options eagerly because OpenTelemetry providers are configured during registration.
-        var bootstrapOptions = new OpenTelemetryOptions();
-        configureOptions(bootstrapOptions);
-        ValidateBootstrapOptions(bootstrapOptions);
+        // The callback runs exactly once. Its result is the one snapshot that is validated, copied into the options
+        // pipeline, and used for every provider registration below, so a callback that is not pure cannot make the
+        // options, the Observation identity and the OpenTelemetry resource disagree.
+        var snapshot = new OpenTelemetryOptions();
+        configure?.Invoke(snapshot);
+        ValidateBootstrapOptions(snapshot);
 
         // Register and validate options.
         _ = services.AddOptions<OpenTelemetryOptions>()
-            .Configure(configureOptions)
+            .Configure(options => OpenTelemetryOptionsSnapshot.CopyTo(snapshot, options))
             .ValidateOnStart();
 
         services.TryAddEnumerable(
             ServiceDescriptor.Singleton<IValidateOptions<OpenTelemetryOptions>, OpenTelemetryOptionsValidator>());
 
-        var identity = ObservationIdentityResolver.Resolve(bootstrapOptions.Observation);
-
-        // Compose the generic Observation layer (Logging + Tracing + Metrics registration).
+        // Diagnostics.Observation owns the identity: it normalizes and validates the service name and version and
+        // the ActivitySource and Meter names, and registers Logging, Tracing and Metrics from them.
         _ = services.AddAtyaObservation(observationOptions =>
         {
-            observationOptions.ServiceName = bootstrapOptions.Observation.ServiceName;
-            observationOptions.ServiceVersion = bootstrapOptions.Observation.ServiceVersion;
-            observationOptions.ActivitySourceName = bootstrapOptions.Observation.ActivitySourceName;
-            observationOptions.MeterName = bootstrapOptions.Observation.MeterName;
-            observationOptions.ConfigureLogging = bootstrapOptions.EnableObservationLogging;
-            observationOptions.ConfigureTracing = bootstrapOptions.EnableTracing;
-            observationOptions.ConfigureMetrics = bootstrapOptions.EnableMetrics;
+            observationOptions.ServiceName = snapshot.Observation.ServiceName;
+            observationOptions.ServiceVersion = snapshot.Observation.ServiceVersion;
+            observationOptions.ActivitySourceName = snapshot.Observation.ActivitySourceName;
+            observationOptions.MeterName = snapshot.Observation.MeterName;
+            observationOptions.ConfigureLogging = snapshot.EnableObservationLogging;
+            observationOptions.ConfigureTracing = snapshot.EnableTracing;
+            observationOptions.ConfigureMetrics = snapshot.EnableMetrics;
         });
 
-        // Build the OpenTelemetry resource.
-        var resourceBuilder = ResourceBuilderFactory.Create(identity, bootstrapOptions.Resource);
-
-        // Delegate pipeline configuration to folder-based configurators.
+        // OpenTelemetry only projects that identity into the resource and adds its own enrichment. The providers are
+        // configured when they are built, from the one ObservationIdentity in the container, never from a copy made
+        // at registration time.
         var otelBuilder = services.AddOpenTelemetry();
 
-        if (bootstrapOptions.EnableLogging)
+        // Instrumentations and exporters register services, so they are added while the builders are configured. The
+        // resource and the source and meter names come from the identity, so they are added when the providers are
+        // built (that step registers no services).
+        if (snapshot.EnableLogging)
         {
             _ = otelBuilder.WithLogging(
-                logging => logging.ConfigureAtyaLogging(bootstrapOptions, resourceBuilder),
-                loggingOptions => loggingOptions.ConfigureAtyaLogging(bootstrapOptions.Logging));
+                logging => logging.ConfigureAtyaLoggingPipeline(snapshot),
+                loggingOptions => loggingOptions.ConfigureAtyaLogging(snapshot.Logging));
+            _ = services.ConfigureOpenTelemetryLoggerProvider((serviceProvider, builder) =>
+                builder.ConfigureAtyaLoggingIdentity(CreateResource(serviceProvider, snapshot)));
         }
 
-        if (bootstrapOptions.EnableTracing)
+        if (snapshot.EnableTracing)
         {
-            _ = otelBuilder.WithTracing(tracing =>
-                tracing.ConfigureAtyaTracing(bootstrapOptions, resourceBuilder, identity.ActivitySourceName));
+            _ = otelBuilder.WithTracing(tracing => tracing.ConfigureAtyaTracingPipeline(snapshot));
+            _ = services.ConfigureOpenTelemetryTracerProvider((serviceProvider, builder) =>
+                builder.ConfigureAtyaTracingIdentity(
+                    snapshot,
+                    CreateResource(serviceProvider, snapshot),
+                    serviceProvider.GetRequiredService<ObservationIdentity>().ActivitySourceName));
         }
 
-        if (bootstrapOptions.EnableMetrics)
+        if (snapshot.EnableMetrics)
         {
-            _ = otelBuilder.WithMetrics(metrics =>
-                metrics.ConfigureAtyaMetrics(bootstrapOptions, resourceBuilder, identity.MeterName));
+            _ = otelBuilder.WithMetrics(metrics => metrics.ConfigureAtyaMetricsPipeline(snapshot));
+            _ = services.ConfigureOpenTelemetryMeterProvider((serviceProvider, builder) =>
+                builder.ConfigureAtyaMetricsIdentity(
+                    snapshot,
+                    CreateResource(serviceProvider, snapshot),
+                    serviceProvider.GetRequiredService<ObservationIdentity>().MeterName));
         }
 
         return services;
@@ -110,6 +126,9 @@ public static class OpenTelemetryServiceCollectionExtensions
 
         return services.AddAtyaOpenTelemetry(options => section.Bind(options));
     }
+
+    private static ResourceBuilder CreateResource(IServiceProvider serviceProvider, OpenTelemetryOptions snapshot) =>
+        ResourceBuilderFactory.Create(serviceProvider.GetRequiredService<ObservationIdentity>(), snapshot.Resource);
 
     private static void ValidateBootstrapOptions(OpenTelemetryOptions options)
     {

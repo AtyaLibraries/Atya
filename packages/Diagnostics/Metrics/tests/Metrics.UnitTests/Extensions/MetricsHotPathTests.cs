@@ -99,6 +99,83 @@ public sealed class MetricsHotPathTests
     }
 
     [Fact]
+    public void Every_Counter_Width_Records_Value_And_Tags_On_Every_Path()
+    {
+        using var accessor = NewAccessor();
+        using var longCollector = new MetricCollector<long>(accessor.Meter, "wide.total");
+        using var intCollector = new MetricCollector<int>(accessor.Meter, "narrow.total");
+        var wide = accessor.CreateCounter<long>("wide.total");
+        var narrow = accessor.CreateCounter<int>("narrow.total");
+        var operation = MetricTags.Operation("Create");
+        KeyValuePair<string, object?>[] array = [operation];
+        var tagList = new TagList { operation };
+
+        wide.IncrementSuccess(array);
+        wide.IncrementSuccess(operation);
+        wide.IncrementSuccess(in tagList);
+        wide.IncrementFailure(array);
+        wide.IncrementFailure(operation);
+        wide.IncrementFailure(in tagList);
+
+        narrow.Increment(array);
+        narrow.Increment(operation);
+        narrow.Increment(in tagList);
+        narrow.IncrementBy(4, array);
+        narrow.IncrementBy(4, operation);
+        narrow.IncrementBy(4, in tagList);
+
+        _ = longCollector.Measurements.Should().HaveCount(6);
+        foreach (var measurement in longCollector.Measurements.Take(3))
+        {
+            AssertTags(measurement.Tags, operation, MetricTags.OutcomeSuccess());
+        }
+
+        foreach (var measurement in longCollector.Measurements.Skip(3))
+        {
+            AssertTags(measurement.Tags, operation, MetricTags.OutcomeFailure());
+        }
+
+        _ = intCollector.Measurements.Select(m => m.Value).Should().Equal(1, 1, 1, 4, 4, 4);
+        foreach (var measurement in intCollector.Measurements)
+        {
+            AssertTags(measurement.Tags, operation);
+        }
+    }
+
+    [Fact]
+    public void Every_Histogram_Width_And_Elapsed_Kind_Records_On_Every_Path()
+    {
+        using var accessor = NewAccessor();
+        using var doubleCollector = new MetricCollector<double>(accessor.Meter, "d.duration");
+        using var longCollector = new MetricCollector<long>(accessor.Meter, "l.duration");
+        var doubles = accessor.CreateHistogram<double>("d.duration", "ms");
+        var longs = accessor.CreateHistogram<long>("l.duration", "ms");
+        var operation = MetricTags.Operation("Create");
+        KeyValuePair<string, object?>[] array = [operation];
+        var tagList = new TagList { operation };
+        var elapsed = TimeSpan.FromMilliseconds(7);
+        var stopwatch = Stopwatch.StartNew();
+
+        doubles.RecordDuration(stopwatch, array);
+        doubles.RecordDuration(stopwatch, operation);
+        doubles.RecordDuration(stopwatch, in tagList);
+        longs.RecordDuration(elapsed, array);
+        longs.RecordDuration(elapsed, operation);
+        longs.RecordDuration(elapsed, in tagList);
+        longs.RecordDuration(stopwatch, array);
+        longs.RecordDuration(stopwatch, operation);
+        longs.RecordDuration(stopwatch, in tagList);
+
+        _ = doubleCollector.Measurements.Should().HaveCount(3);
+        _ = longCollector.Measurements.Should().HaveCount(6);
+        _ = longCollector.Measurements.Take(3).Select(m => m.Value).Should().Equal(7L, 7L, 7L);
+        foreach (var measurement in doubleCollector.Measurements.Select(m => m.Tags).Concat(longCollector.Measurements.Select(m => m.Tags)))
+        {
+            AssertTags(measurement, operation);
+        }
+    }
+
+    [Fact]
     public void The_Inline_Paths_Do_Not_Allocate_Per_Call()
     {
         using var accessor = NewAccessor();

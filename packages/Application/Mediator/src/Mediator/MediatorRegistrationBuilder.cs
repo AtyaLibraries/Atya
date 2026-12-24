@@ -85,6 +85,30 @@ public sealed class MediatorRegistrationBuilder
         return this;
     }
 
+    /// <summary>
+    /// Adds a pipeline behavior that wraps the handler of <typeparamref name="TRequest"/>.
+    /// </summary>
+    /// <typeparam name="TRequest">The request type.</typeparam>
+    /// <typeparam name="TResponse">The response value type.</typeparam>
+    /// <typeparam name="TBehavior">The behavior implementation type.</typeparam>
+    /// <param name="lifetime">The behavior lifetime. Defaults to <see cref="MediatorHandlerLifetime.Transient"/>.</param>
+    /// <returns>The current builder.</returns>
+    /// <remarks>
+    /// Behaviors run in registration order, the first registered being the outermost. See
+    /// <see cref="IMediatorBehavior{TRequest, TResponse}"/>.
+    /// </remarks>
+    public MediatorRegistrationBuilder AddBehavior<TRequest, TResponse, TBehavior>(
+        MediatorHandlerLifetime lifetime = MediatorHandlerLifetime.Transient)
+        where TRequest : class, IRequest<TResponse>
+        where TBehavior : class, IMediatorBehavior<TRequest, TResponse>
+    {
+        _services.Add(new ServiceDescriptor(
+            typeof(IMediatorBehavior<TRequest, TResponse>),
+            typeof(TBehavior),
+            ToServiceLifetime(lifetime)));
+        return this;
+    }
+
     private static ServiceLifetime ToServiceLifetime(MediatorHandlerLifetime lifetime) => lifetime switch
     {
         MediatorHandlerLifetime.Transient => ServiceLifetime.Transient,

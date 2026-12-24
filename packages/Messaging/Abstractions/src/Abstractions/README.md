@@ -37,6 +37,7 @@ Install-Package Atya.Messaging.Abstractions
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Messaging.Abstractions;
 

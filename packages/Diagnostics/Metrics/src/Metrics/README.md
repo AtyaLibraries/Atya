@@ -81,3 +81,22 @@ The recording helpers (`Increment`, `IncrementBy`, `IncrementSuccess`, `Incremen
 
 `AddAtyaMetrics` validates that `MeterName` is not null or whitespace, and `MeterAccessor`
 validates instrument names and observable callbacks before creating instruments.
+
+## Error Codes
+
+This package does not define Result error codes. Invalid programmer input is rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.
+
+## Why These Dependencies
+
+- `Atya.Foundation.Guards` validates public entry points.
+- `Microsoft.Extensions.Options` binds and validates `MetricsOptions`.
+- `Microsoft.Extensions.DependencyInjection.Abstractions` provides the registration surface without forcing a container.
+
+The instruments themselves are `System.Diagnostics.Metrics` from the base class library; no exporter or SDK is referenced.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Diagnostics.Metrics
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Metrics
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Metrics/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Diagnostics/Metrics/LICENSE

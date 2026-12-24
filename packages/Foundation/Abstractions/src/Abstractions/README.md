@@ -44,6 +44,7 @@ Install-Package Atya.Foundation.Abstractions
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using System;
 using Atya.Foundation.Abstractions;

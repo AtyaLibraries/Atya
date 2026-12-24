@@ -227,3 +227,25 @@ Use the repository issue templates for bug reports and feature requests. Report 
 This is the initial 1.x package line. Future migrations will be documented in the repository `CHANGELOG.md` with any required code or configuration changes.
 
 **2.1.0 (ATYA-066).** Behavior-correcting, no API change. The configure delegate now runs once instead of twice, and the resource and the source and meter names are taken from the one `ObservationIdentity` that Diagnostics.Observation 1.0.3 registers. Configuration that set `service.name` or `service.version` through `Resource.Attributes` must move to `Observation.ServiceName` and `Observation.ServiceVersion`; those two attribute keys are now ignored. Requires `Atya.Diagnostics.Observation` 1.0.3 or later.
+
+## Error Codes
+
+This package does not define Result error codes. Invalid programmer input is rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.
+
+Option validation failures are reported as an `OptionsValidationException` listing every failure at host startup, not as Result error codes; see "Validation and Errors" above.
+
+## Why These Dependencies
+
+- `Atya.Diagnostics.Observation` supplies the shared service identity that becomes the OpenTelemetry resource.
+- `OpenTelemetry`, `OpenTelemetry.Extensions.Hosting` and the OTLP and Console exporters are the SDK this package configures.
+- `OpenTelemetry.Instrumentation.AspNetCore`, `.Http`, `.Runtime` and `.SqlClient` back the instrumentation toggles. Entity Framework Core and gRPC instrumentation are deliberately not referenced (their packages are prerelease); register them in the application.
+- `Microsoft.Extensions.Configuration.Abstractions`/`Binder` and `Microsoft.Extensions.Options` bind and validate the options; `Atya.Foundation.Guards` validates public entry points.
+
+Note that the instrumentation packages bring `Microsoft.AspNetCore.App` into the dependency graph (a framework reference), so this package suits ASP.NET Core and Generic Host applications.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Diagnostics.OpenTelemetry
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/OpenTelemetry
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/OpenTelemetry/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Diagnostics/OpenTelemetry/LICENSE

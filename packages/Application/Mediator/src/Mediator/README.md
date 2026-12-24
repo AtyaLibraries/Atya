@@ -243,6 +243,10 @@ The package deliberately does not include notifications or streaming requests.
 - `IMediator` is still scoped, but resolving it no longer constructs every handler and holds them for the scope.
 - Handlers remain `Transient` unless annotated or registered with a lifetime.
 
+## Error Codes
+
+This package does not define Result error codes: a handler returns its own `Result`/`Result<T>` failures. Dispatching a request that has no registered handler throws `InvalidOperationException` naming the request type, and invalid arguments are rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.
+
 ## Why These Dependencies
 
 - `Atya.Foundation.Guards` validates public entry points and configuration arguments.

@@ -69,3 +69,22 @@ Use `snapshot.TryGetActivityContext(out var context)` to recreate an `ActivityCo
 ## Compatibility
 
 This package targets `net10.0`.
+
+## Error Codes
+
+This package does not define Result error codes. Invalid programmer input is rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.
+
+## Why These Dependencies
+
+- `Atya.Foundation.Guards` validates public entry points.
+- `Microsoft.Extensions.Options` binds and validates `TracingOptions`.
+- `Microsoft.Extensions.DependencyInjection.Abstractions` provides the registration surface without forcing a container.
+
+Activities are `System.Diagnostics.Activity` from the base class library; no tracing SDK is referenced.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Diagnostics.Tracing
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Tracing
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Tracing/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Diagnostics/Tracing/LICENSE

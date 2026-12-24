@@ -12,6 +12,9 @@ namespace Atya.Foundation.Primitives.Paging;
 /// </summary>
 public sealed record PagedRequest : IPagedQuery
 {
+    private int _pageNumber;
+    private int _pageSize;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="PagedRequest"/> record.
     /// </summary>
@@ -19,8 +22,8 @@ public sealed record PagedRequest : IPagedQuery
     /// <param name="pageSize">The positive page size.</param>
     public PagedRequest(int pageNumber = 1, int pageSize = 20)
     {
-        PageNumber = Guard.AgainstZeroOrNegative(pageNumber);
-        PageSize = Guard.AgainstZeroOrNegative(pageSize);
+        _pageNumber = Guard.AgainstZeroOrNegative(pageNumber);
+        _pageSize = Guard.AgainstZeroOrNegative(pageSize);
     }
 
     /// <summary>
@@ -28,8 +31,9 @@ public sealed record PagedRequest : IPagedQuery
     /// </summary>
     public int PageNumber
     {
-        get;
-        init;
+        get => _pageNumber;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _pageNumber = Guard.AgainstZeroOrNegative(value, nameof(PageNumber));
     }
 
     /// <summary>
@@ -37,8 +41,9 @@ public sealed record PagedRequest : IPagedQuery
     /// </summary>
     public int PageSize
     {
-        get;
-        init;
+        get => _pageSize;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _pageSize = Guard.AgainstZeroOrNegative(value, nameof(PageSize));
     }
 
     /// <summary>

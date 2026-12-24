@@ -2,6 +2,7 @@
 // Copyright (c) Atya. All rights reserved.
 // </copyright>
 
+using System.Collections.ObjectModel;
 using Atya.Foundation.Guards;
 
 namespace Atya.Foundation.Primitives.Paging;
@@ -12,6 +13,11 @@ namespace Atya.Foundation.Primitives.Paging;
 /// <typeparam name="T">The item type.</typeparam>
 public sealed record PagedResult<T>
 {
+    private IReadOnlyCollection<T> _items;
+    private int _pageNumber;
+    private int _pageSize;
+    private int _totalCount;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="PagedResult{T}"/> record.
     /// </summary>
@@ -25,10 +31,10 @@ public sealed record PagedResult<T>
         int pageSize,
         int totalCount)
     {
-        Items = Guard.AgainstNull(items);
-        PageNumber = Guard.AgainstZeroOrNegative(pageNumber);
-        PageSize = Guard.AgainstZeroOrNegative(pageSize);
-        TotalCount = Guard.AgainstNegative(totalCount);
+        _items = Snapshot(items);
+        _pageNumber = Guard.AgainstZeroOrNegative(pageNumber);
+        _pageSize = Guard.AgainstZeroOrNegative(pageSize);
+        _totalCount = Guard.AgainstNegative(totalCount);
     }
 
     /// <summary>
@@ -36,8 +42,9 @@ public sealed record PagedResult<T>
     /// </summary>
     public IReadOnlyCollection<T> Items
     {
-        get;
-        init;
+        get => _items;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _items = Snapshot(value);
     }
 
     /// <summary>
@@ -45,8 +52,9 @@ public sealed record PagedResult<T>
     /// </summary>
     public int PageNumber
     {
-        get;
-        init;
+        get => _pageNumber;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _pageNumber = Guard.AgainstZeroOrNegative(value, nameof(PageNumber));
     }
 
     /// <summary>
@@ -54,8 +62,9 @@ public sealed record PagedResult<T>
     /// </summary>
     public int PageSize
     {
-        get;
-        init;
+        get => _pageSize;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _pageSize = Guard.AgainstZeroOrNegative(value, nameof(PageSize));
     }
 
     /// <summary>
@@ -63,8 +72,9 @@ public sealed record PagedResult<T>
     /// </summary>
     public int TotalCount
     {
-        get;
-        init;
+        get => _totalCount;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _totalCount = Guard.AgainstNegative(value, nameof(TotalCount));
     }
 
     /// <summary>
@@ -93,5 +103,41 @@ public sealed record PagedResult<T>
     public static PagedResult<T> Empty(int pageNumber, int pageSize)
     {
         return new PagedResult<T>(Array.Empty<T>(), pageNumber, pageSize, 0);
+    }
+
+    /// <summary>
+    /// Determines whether another page has the same metadata and the same items in the same order. Items are compared by
+    /// sequence, not by collection instance, so equality and the hash code are stable.
+    /// </summary>
+    /// <param name="other">The page to compare with.</param>
+    /// <returns><see langword="true"/> when both pages are equal.</returns>
+    public bool Equals(PagedResult<T>? other)
+    {
+        return other is not null
+            && PageNumber == other.PageNumber
+            && PageSize == other.PageSize
+            && TotalCount == other.TotalCount
+            && Items.SequenceEqual(other.Items);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(PageNumber);
+        hash.Add(PageSize);
+        hash.Add(TotalCount);
+        foreach (var item in Items)
+        {
+            hash.Add(item);
+        }
+
+        return hash.ToHashCode();
+    }
+
+    private static ReadOnlyCollection<T> Snapshot(IReadOnlyCollection<T> items)
+    {
+        // A defensive copy: later changes to the caller's collection must not change this page.
+        return Array.AsReadOnly(Guard.AgainstNull(items).ToArray());
     }
 }

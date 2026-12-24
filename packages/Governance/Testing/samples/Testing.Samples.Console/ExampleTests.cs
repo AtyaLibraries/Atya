@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // These tests cover the obsolete fakes until they are removed in 2.0.
 using Atya.Governance.Testing.Assertions;
 using Atya.Governance.Testing.Builders;
 using Atya.Governance.Testing.Diagnostics;

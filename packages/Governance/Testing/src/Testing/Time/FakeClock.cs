@@ -3,6 +3,13 @@ namespace Atya.Governance.Testing.Time;
 /// <summary>
 /// Test clock with manually controlled time.
 /// </summary>
+/// <remarks>
+/// Obsolete. <c>FakeClock</c> targets the retired <c>IClock</c> contract and implements no production contract. Atya packages take a
+/// <see cref="TimeProvider"/>, so use <c>Microsoft.Extensions.Time.Testing.FakeTimeProvider</c>
+/// (package <c>Microsoft.Extensions.TimeProvider.Testing</c>): <c>new FakeTimeProvider(start)</c>, <c>SetUtcNow(...)</c>,
+/// <c>Advance(...)</c>, <c>GetUtcNow()</c>. It is removed in 2.0.
+/// </remarks>
+[Obsolete("FakeClock is removed in 2.0. Use Microsoft.Extensions.Time.Testing.FakeTimeProvider (package Microsoft.Extensions.TimeProvider.Testing), which implements TimeProvider as Atya packages expect.")]
 public sealed class FakeClock
 {
     private DateTimeOffset _utcNow;

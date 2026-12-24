@@ -5,6 +5,11 @@ namespace Atya.Governance.Testing.Security;
 /// <summary>
 /// Mutable test double for code that depends on the current user.
 /// </summary>
+/// <remarks>
+/// Obsolete. No Atya package defines a current-user contract, so this fake has no production counterpart to stand in for. Build a
+/// <see cref="System.Security.Claims.ClaimsPrincipal"/> directly (or use your application's own abstraction). It is removed in 2.0.
+/// </remarks>
+[Obsolete("FakeCurrentUser is removed in 2.0: no Atya package defines a current-user contract. Create a ClaimsPrincipal directly or fake your application's own abstraction.")]
 public sealed class FakeCurrentUser
 {
     private readonly List<Claim> _claims = [];

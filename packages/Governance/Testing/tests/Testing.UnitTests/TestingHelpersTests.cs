@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // These tests cover the obsolete fakes until they are removed in 2.0.
 using System.Security.Claims;
 using Atya.Governance.Testing.Assertions;
 using Atya.Governance.Testing.Builders;
@@ -388,5 +389,33 @@ public sealed class ValidationFailureBuilderTests
         Assert.Same(attemptedValue, failure.AttemptedValue);
         Assert.Equal("Error", failure.Severity);
         Assert.Same(customState, failure.CustomState);
+    }
+}
+
+public sealed class FakeCorrelationIdAccessorAlignmentTests
+{
+    [Fact]
+    public void AsAccessor_ReflectsLaterChanges_AndMatchesTheFuncShapeAtyaPackagesTake()
+    {
+        FakeCorrelationIdAccessor fake = new("first");
+        Func<string?> accessor = fake.AsAccessor();
+
+        accessor().Should().Be("first");
+        fake.Set("second");
+        accessor().Should().Be("second");
+        fake.Clear();
+        accessor().Should().BeNull();
+    }
+
+    [Fact]
+    public void Obsolete_Fakes_AreMarkedForRemovalIn2Point0()
+    {
+        foreach (var type in new[] { typeof(FakeClock), typeof(FakeCurrentUser) })
+        {
+            var attribute = type.GetCustomAttributes(typeof(ObsoleteAttribute), inherit: false).Cast<ObsoleteAttribute>().Single();
+            attribute.Message.Should().Contain("2.0");
+        }
+
+        typeof(FakeCorrelationIdAccessor).GetCustomAttributes(typeof(ObsoleteAttribute), inherit: false).Should().BeEmpty();
     }
 }

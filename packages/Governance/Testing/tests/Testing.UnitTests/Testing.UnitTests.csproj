@@ -1,4 +1,4 @@
-﻿<Project Sdk="Atya.Build.Sdk">
+<Project Sdk="Atya.Build.Sdk">
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
@@ -17,12 +17,12 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
-  <!-- Test-only edges for the cross-package validation wire contract; Atya.Governance.Testing itself takes none of them. -->
+  <!-- Test-only edges for the cross-package validation wire contract; Atya.Governance.Testing itself takes none of them. The published packages are used so that the coverage gate measures this package only. -->
   <ItemGroup>
     <PackageReference Include="Atya.Errors.ProblemDetails" />
     <PackageReference Include="Atya.Web.Middleware" />
     <PackageReference Include="Microsoft.AspNetCore.TestHost" />
-    <ProjectReference Include="..\..\..\..\Http\Client\src\Client\Client.csproj" />
+    <PackageReference Include="Atya.Http.Client" />
   </ItemGroup>
 
   <ItemGroup>

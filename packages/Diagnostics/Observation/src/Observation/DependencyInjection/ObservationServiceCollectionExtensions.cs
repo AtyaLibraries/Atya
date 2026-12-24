@@ -50,70 +50,68 @@ public static class ObservationServiceCollectionExtensions
     {
         _ = Guard.AgainstNull(services);
 
+        // The callback runs exactly once per registration. Its result is the snapshot that the options pipeline
+        // copies and that decides which child registrations are made, so a callback that is not pure (a counter, a
+        // generated id) cannot make the identity, the options and the children disagree.
+        var snapshot = new ObservationOptions();
+        configure?.Invoke(snapshot);
+
         _ = services.AddOptions<ObservationOptions>()
-            .Configure(options => configure?.Invoke(options))
+            .Configure(options => CopyTo(snapshot, options))
             .ValidateOnStart();
 
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<ObservationOptions>, ObservationOptionsValidator>());
+
+        // The one identity. Every child below is configured from this instance and nothing resolves it again.
         services.TryAddSingleton(static serviceProvider =>
         {
             var options = serviceProvider.GetRequiredService<IOptions<ObservationOptions>>().Value;
             return ObservationIdentityResolver.Resolve(options);
         });
 
-        var bootstrapOptions = new ObservationOptions();
-        configure?.Invoke(bootstrapOptions);
-
-        // Defer validation errors to the options validation layer.
-        // If ServiceName is missing, skip the eager child-package registration;
-        // the OptionsValidationException will fire when IOptions<ObservationOptions>.Value is accessed.
-        if (string.IsNullOrWhiteSpace(bootstrapOptions.ServiceName))
-        {
-            return services;
-        }
-
-        var bootstrapIdentity = ObservationIdentityResolver.Resolve(bootstrapOptions);
-
-        if (bootstrapOptions.ConfigureLogging)
+        // A missing service name is reported by the options validation (ValidateOnStart, or the first access to the
+        // options or the identity), never by a half-finished registration: the same services are always registered.
+        if (snapshot.ConfigureLogging)
         {
             _ = services.AddAtyaLogging();
         }
 
-        if (bootstrapOptions.ConfigureTracing)
+        if (snapshot.ConfigureTracing)
         {
-            _ = services.AddAtyaTracing(options =>
-            {
-                options.ActivitySourceName = bootstrapIdentity.ActivitySourceName;
-                options.ActivitySourceVersion = bootstrapIdentity.ServiceVersion;
-            });
+            _ = services.AddAtyaTracing();
 
             _ = services.AddOptions<TracingOptions>()
-                .Configure<IOptions<ObservationOptions>>((tracingOptions, observationOptionsAccessor) =>
+                .Configure<ObservationIdentity>((tracingOptions, identity) =>
                 {
-                    var identity = ObservationIdentityResolver.Resolve(observationOptionsAccessor.Value);
                     tracingOptions.ActivitySourceName = identity.ActivitySourceName;
                     tracingOptions.ActivitySourceVersion = identity.ServiceVersion;
                 });
         }
 
-        if (bootstrapOptions.ConfigureMetrics)
+        if (snapshot.ConfigureMetrics)
         {
-            _ = services.AddAtyaMetrics(options =>
-            {
-                options.MeterName = bootstrapIdentity.MeterName;
-                options.MeterVersion = bootstrapIdentity.ServiceVersion;
-            });
+            _ = services.AddAtyaMetrics();
 
             _ = services.AddOptions<MetricsOptions>()
-                .Configure<IOptions<ObservationOptions>>((metricsOptions, observationOptionsAccessor) =>
+                .Configure<ObservationIdentity>((metricsOptions, identity) =>
                 {
-                    var identity = ObservationIdentityResolver.Resolve(observationOptionsAccessor.Value);
                     metricsOptions.MeterName = identity.MeterName;
                     metricsOptions.MeterVersion = identity.ServiceVersion;
                 });
         }
 
         return services;
+    }
+
+    private static void CopyTo(ObservationOptions source, ObservationOptions target)
+    {
+        target.ServiceName = source.ServiceName;
+        target.ServiceVersion = source.ServiceVersion;
+        target.ConfigureLogging = source.ConfigureLogging;
+        target.ConfigureTracing = source.ConfigureTracing;
+        target.ConfigureMetrics = source.ConfigureMetrics;
+        target.ActivitySourceName = source.ActivitySourceName;
+        target.MeterName = source.MeterName;
     }
 
     private sealed class ObservationOptionsValidator : IValidateOptions<ObservationOptions>

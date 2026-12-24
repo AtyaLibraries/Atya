@@ -71,6 +71,23 @@ using IDisposable scope = logger.BeginPropertyScope(
 
 Blank property names are ignored when a `LogScopeState` is created from key/value pairs. Named scope helpers throw for null, empty, or whitespace identifiers.
 
+### Using the registered scope-state factory
+
+`AddAtyaLogging()` registers `ILogScopeStateFactory` (default: `DefaultLogScopeStateFactory`). Every scope helper builds its state through a factory, so replacing the registration changes the state of every scope. An `ILogger` carries no service provider, so the helpers that are called without a factory use `DefaultLogScopeStateFactory.Instance`; to use the registered factory, inject it and pass it:
+
+```csharp
+public sealed class OrderHandler(ILogger<OrderHandler> logger, ILogScopeStateFactory scopeStates)
+{
+    public void Handle(string correlationId)
+    {
+        using IDisposable scope = logger.BeginCorrelationScope(scopeStates, correlationId);
+        // every Begin...Scope helper has an overload that takes the factory right after the logger
+    }
+}
+```
+
+Behavior notes: blank property names are still ignored (rejecting them would be a breaking change and is proposed for the next major); event ids are owned by `LoggingEventIds` in ranges of 100 per area (see `docs/TELEMETRY-POLICY.md` in the repository).
+
 ## Exceptions
 
 The `ILogger` extension methods never throw. A null logger or a disabled log level is a no-op, and a missing or blank name, reason or exception is replaced by a placeholder (`UnknownOperation`, `UnknownDependency`, `UnknownResource`, `Unspecified`) so that logging inside a `catch` block can never replace the exception being handled. `LogRetryAttempt` logs the supplied attempt numbers as given.

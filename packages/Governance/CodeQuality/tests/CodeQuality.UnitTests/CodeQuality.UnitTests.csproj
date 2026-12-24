@@ -3,8 +3,8 @@
   </PropertyGroup>
   <!-- Framework, analyzers, and default test packages are provided by Atya.Build.Sdk. -->
   <ItemGroup>
-    <!-- CodeQuality now depends on StyleCop.Analyzers, which a project reference would flow here; these projects are not analyzed by the policy under test. -->
-    <PackageReference Include="StyleCop.Analyzers" ExcludeAssets="all" PrivateAssets="all" />
-    <ProjectReference Include="..\..\src\CodeQuality\CodeQuality.csproj" />
+    <!-- The one source file is linked instead of referencing the project: CodeQuality depends on StyleCop.Analyzers, and a project
+         reference would flow the analyzers into this project, which the policy under test does not analyze. -->
+    <Compile Include="..\..\src\CodeQuality\CodeQualityPackageAssets.cs" Link="CodeQualityPackageAssets.cs" />
   </ItemGroup>
 </Project>

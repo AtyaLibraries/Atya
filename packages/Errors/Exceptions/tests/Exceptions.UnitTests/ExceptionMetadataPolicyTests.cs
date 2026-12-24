@@ -28,9 +28,20 @@ public sealed class ExceptionMetadataPolicyTests
         var when = DateTimeOffset.UtcNow;
         var projected = Apply(new Dictionary<string, object?>
         {
-            ["n"] = 1, ["l"] = 2L, ["d"] = 1.5d, ["m"] = 2.5m, ["b"] = true, ["g"] = id, ["t"] = when, ["s"] = "text",
-            ["e"] = Severity.High, ["c"] = 'x', ["null"] = null, ["span"] = TimeSpan.FromSeconds(1),
-            ["date"] = new DateOnly(2026, 1, 2), ["time"] = new TimeOnly(1, 2),
+            ["n"] = 1,
+            ["l"] = 2L,
+            ["d"] = 1.5d,
+            ["m"] = 2.5m,
+            ["b"] = true,
+            ["g"] = id,
+            ["t"] = when,
+            ["s"] = "text",
+            ["e"] = Severity.High,
+            ["c"] = 'x',
+            ["null"] = null,
+            ["span"] = TimeSpan.FromSeconds(1),
+            ["date"] = new DateOnly(2026, 1, 2),
+            ["time"] = new TimeOnly(1, 2),
         });
 
         projected["n"].Should().Be(1);
@@ -188,7 +199,11 @@ public sealed class ExceptionMetadataPolicyTests
     {
         var policy = new ExceptionMetadataPolicy
         {
-            MaxEntries = entries, MaxKeyLength = keyLength, MaxStringLength = stringLength, MaxDepth = depth, MaxCollectionItems = items,
+            MaxEntries = entries,
+            MaxKeyLength = keyLength,
+            MaxStringLength = stringLength,
+            MaxDepth = depth,
+            MaxCollectionItems = items,
         };
 
         var act = () => policy.Apply(new Dictionary<string, object?>());

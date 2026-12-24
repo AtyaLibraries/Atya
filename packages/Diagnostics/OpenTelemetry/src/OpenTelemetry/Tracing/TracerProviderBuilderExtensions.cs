@@ -72,7 +72,12 @@ internal static class TracerProviderBuilderExtensions
         _ = Guard.AgainstNull(builder);
         _ = Guard.AgainstNull(options);
 
-        _ = builder.AddConfiguredInstrumentations(options.Instrumentations);
+        if (options.TraceSamplingRatio is { } ratio)
+        {
+            _ = builder.SetSampler(new ParentBasedSampler(new TraceIdRatioBasedSampler(ratio)));
+        }
+
+        _ = builder.AddConfiguredInstrumentations(options);
         _ = builder.AddConfiguredExporters(options.Exporters);
 
         return builder;
@@ -80,8 +85,9 @@ internal static class TracerProviderBuilderExtensions
 
     private static TracerProviderBuilder AddConfiguredInstrumentations(
         this TracerProviderBuilder builder,
-        OpenTelemetryInstrumentationOptions instrumentations)
+        OpenTelemetryOptions options)
     {
+        var instrumentations = options.Instrumentations;
         if (instrumentations.AspNetCore.Enabled)
         {
             _ = builder.AddAspNetCoreInstrumentation();
@@ -98,7 +104,10 @@ internal static class TracerProviderBuilderExtensions
             {
                 if (instrumentations.SqlClient.CaptureSqlText)
                 {
-                    sqlClient.EnrichWithSqlCommand = DatabaseInstrumentationEnricher.EnrichWithSqlCommandText;
+                    var sql = instrumentations.SqlClient;
+                    var redactor = options.SqlTextRedactor;
+                    sqlClient.EnrichWithSqlCommand = (activity, command) =>
+                        DatabaseInstrumentationEnricher.EnrichWithSqlCommandText(activity, command, sql, redactor);
                 }
             });
         }

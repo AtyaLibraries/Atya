@@ -28,6 +28,12 @@ public sealed class OtlpOptions
     public OtlpExportProtocol? Protocol { get; set; }
 
     /// <summary>
+    /// Gets or sets the export timeout in milliseconds. When null, the OpenTelemetry SDK default is used.
+    /// Must be greater than zero when set.
+    /// </summary>
+    public int? TimeoutMilliseconds { get; set; }
+
+    /// <summary>
     /// Gets additional headers to include in OTLP export requests.
     /// </summary>
     public IDictionary<string, string> Headers { get; } = new Dictionary<string, string>();

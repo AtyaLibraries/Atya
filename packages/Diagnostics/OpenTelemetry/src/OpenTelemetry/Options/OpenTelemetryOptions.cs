@@ -30,6 +30,26 @@ public sealed class OpenTelemetryOptions
     public bool EnableTracing { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets the fraction of new traces to record, between 0 and 1 inclusive. When null (the default) the
+    /// OpenTelemetry SDK default sampler (always on, parent-based) is used.
+    /// </summary>
+    /// <remarks>
+    /// The ratio applies to root spans only; a span whose parent was sampled (or not) follows its parent, so one trace is
+    /// never partially recorded.
+    /// </remarks>
+    public double? TraceSamplingRatio { get; set; }
+
+    /// <summary>
+    /// Gets or sets a redaction hook applied to every captured SQL statement before it is written to a span.
+    /// Return the text to record, or null or empty to record nothing for that statement.
+    /// </summary>
+    /// <remarks>
+    /// Only used when <see cref="DatabaseInstrumentationOptions.CaptureSqlText"/> is enabled. If the hook throws, no
+    /// statement text is recorded for that span.
+    /// </remarks>
+    public Func<string, string?>? SqlTextRedactor { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the OpenTelemetry metrics pipeline is enabled. Default is <c>true</c>.
     /// </summary>
     public bool EnableMetrics { get; set; } = true;

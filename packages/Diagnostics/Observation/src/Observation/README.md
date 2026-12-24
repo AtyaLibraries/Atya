@@ -156,3 +156,13 @@ Use the lower-level packages directly when you need more control over one specif
 
 `ServiceName` is required and cannot be null, empty, or whitespace.
 Names and versions are trimmed before they are mapped to tracing and metrics options.
+
+A missing `ServiceName` is reported by options validation (at host start with `ValidateOnStart`, or on the first access to the options or the identity). It is never reported by a half-finished registration: `AddAtyaObservation` always registers the same services, so a service name that is supplied later (for example by `services.Configure<ObservationOptions>(...)` from host configuration) still reaches the identity and every child.
+
+## One identity, one callback invocation
+
+- The `configure` callback runs exactly once per `AddAtyaObservation` call. Its result is one snapshot that is copied into `ObservationOptions` and decides the `ConfigureLogging`, `ConfigureTracing` and `ConfigureMetrics` registrations. A callback that is not pure (a counter, a generated id) therefore cannot make the options, the identity and the children disagree.
+- `ObservationIdentity` is a singleton resolved once from the final `ObservationOptions` (callback plus any later `Configure`). Tracing (`ActivitySourceName`, `ActivitySourceVersion`) and metrics (`MeterName`, `MeterVersion`) options are configured from that same instance, and `Atya.Diagnostics.OpenTelemetry` projects it into the OpenTelemetry resource. Diagnostics.Observation is the only place that normalizes and validates the service name and version.
+- The three toggles are decided when `AddAtyaObservation` runs. Changing them with a later `Configure<ObservationOptions>` does not add or remove registrations.
+
+Behavior note (release note for 1.0.3): earlier versions ran the callback twice and returned before registering the tracing and metrics services when the callback left `ServiceName` empty.

@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // These tests keep covering the obsolete no-op options until they are removed in 3.0.
 using System.Data;
 using System.Diagnostics;
 using Atya.Diagnostics.OpenTelemetry.Internal;
@@ -515,7 +516,7 @@ public sealed class OpenTelemetryInternalTests
         DatabaseInstrumentationEnricher.EnrichWithSqlCommandText(activity, command);
 
         _ = activity.Tags.Should().Contain(tag => tag.Key == "db.query.text" && tag.Value == "SELECT 1");
-        _ = activity.Tags.Should().Contain(tag => tag.Key == "db.statement" && tag.Value == "SELECT 1");
+        _ = activity.Tags.Should().NotContain(tag => tag.Key == "db.statement", "the statement is recorded once, as the current attribute");
     }
 
     [Fact]
@@ -526,7 +527,7 @@ public sealed class OpenTelemetryInternalTests
         DatabaseInstrumentationEnricher.EnrichWithSqlText(activity, "SELECT 2");
 
         _ = activity.Tags.Should().Contain(tag => tag.Key == "db.query.text" && tag.Value == "SELECT 2");
-        _ = activity.Tags.Should().Contain(tag => tag.Key == "db.statement" && tag.Value == "SELECT 2");
+        _ = activity.Tags.Should().NotContain(tag => tag.Key == "db.statement");
     }
 
     [Theory]

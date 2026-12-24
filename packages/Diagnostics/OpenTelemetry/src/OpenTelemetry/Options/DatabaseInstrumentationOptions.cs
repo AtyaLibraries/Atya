@@ -20,4 +20,14 @@ public sealed class DatabaseInstrumentationOptions
     /// SQL text can contain sensitive data. Enable only after reviewing query contents and telemetry access controls.
     /// </remarks>
     public bool CaptureSqlText { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the legacy <c>db.statement</c> attribute is emitted in addition to the
+    /// current <c>db.query.text</c> attribute. Default is <c>false</c>.
+    /// </summary>
+    /// <remarks>
+    /// Only meaningful when <see cref="CaptureSqlText"/> is enabled. Each attribute carries the full statement, so
+    /// emitting both doubles the sensitive data on every span. Enable only for backends that still read the legacy name.
+    /// </remarks>
+    public bool EmitLegacyStatementAttribute { get; set; }
 }

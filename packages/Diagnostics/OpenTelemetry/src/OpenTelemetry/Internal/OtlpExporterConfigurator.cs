@@ -36,6 +36,11 @@ internal static class OtlpExporterConfigurator
             otlp.Protocol = protocol;
         }
 
+        if (options.TimeoutMilliseconds is { } timeout)
+        {
+            otlp.TimeoutMilliseconds = timeout;
+        }
+
         if (options.Headers.Count > 0)
         {
             otlp.Headers = string.Join(",", options.Headers.Select(h => $"{h.Key}={h.Value}"));

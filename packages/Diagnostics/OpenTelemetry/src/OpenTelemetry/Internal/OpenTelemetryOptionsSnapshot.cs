@@ -30,11 +30,16 @@ internal static class OpenTelemetryOptionsSnapshot
         target.Resource.DeploymentEnvironment = source.Resource.DeploymentEnvironment;
         Replace(target.Resource.Attributes, source.Resource.Attributes);
 
+        target.TraceSamplingRatio = source.TraceSamplingRatio;
+        target.SqlTextRedactor = source.SqlTextRedactor;
+
         CopyToggle(source.Instrumentations.AspNetCore, target.Instrumentations.AspNetCore);
         CopyToggle(source.Instrumentations.HttpClient, target.Instrumentations.HttpClient);
         CopyDatabase(source.Instrumentations.SqlClient, target.Instrumentations.SqlClient);
+#pragma warning disable CS0618 // The obsolete no-op options are still copied so the snapshot stays complete.
         CopyDatabase(source.Instrumentations.EntityFrameworkCore, target.Instrumentations.EntityFrameworkCore);
         CopyToggle(source.Instrumentations.GrpcClient, target.Instrumentations.GrpcClient);
+#pragma warning restore CS0618
         CopyToggle(source.Instrumentations.Runtime, target.Instrumentations.Runtime);
 
         target.Logging.IncludeFormattedMessage = source.Logging.IncludeFormattedMessage;
@@ -45,6 +50,7 @@ internal static class OpenTelemetryOptionsSnapshot
         target.Exporters.Otlp.Enabled = source.Exporters.Otlp.Enabled;
         target.Exporters.Otlp.Endpoint = source.Exporters.Otlp.Endpoint;
         target.Exporters.Otlp.Protocol = source.Exporters.Otlp.Protocol;
+        target.Exporters.Otlp.TimeoutMilliseconds = source.Exporters.Otlp.TimeoutMilliseconds;
         Replace(target.Exporters.Otlp.Headers, source.Exporters.Otlp.Headers);
     }
 
@@ -66,6 +72,7 @@ internal static class OpenTelemetryOptionsSnapshot
     {
         target.Enabled = source.Enabled;
         target.CaptureSqlText = source.CaptureSqlText;
+        target.EmitLegacyStatementAttribute = source.EmitLegacyStatementAttribute;
     }
 
     private static void Replace<TItem>(ICollection<TItem> target, IEnumerable<TItem> source)

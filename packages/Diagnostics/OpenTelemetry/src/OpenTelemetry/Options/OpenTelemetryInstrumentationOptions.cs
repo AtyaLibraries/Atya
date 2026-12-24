@@ -26,11 +26,21 @@ public sealed class OpenTelemetryInstrumentationOptions
     /// <summary>
     /// Gets Entity Framework Core database command instrumentation.
     /// </summary>
+    /// <remarks>
+    /// This option has no effect: the package does not reference the (prerelease) EF Core instrumentation. Register
+    /// <c>AddEntityFrameworkCoreInstrumentation()</c> in the application instead; see the README.
+    /// </remarks>
+    [Obsolete("Has no effect. The package does not reference EF Core instrumentation; register it in the application (see the README).")]
     public DatabaseInstrumentationOptions EntityFrameworkCore { get; } = new();
 
     /// <summary>
     /// Gets gRPC client instrumentation for Grpc.Net.Client.
     /// </summary>
+    /// <remarks>
+    /// This option has no effect: the package does not reference the (prerelease) gRPC client instrumentation. Register
+    /// <c>AddGrpcClientInstrumentation()</c> in the application instead; see the README.
+    /// </remarks>
+    [Obsolete("Has no effect. The package does not reference gRPC client instrumentation; register it in the application (see the README).")]
     public InstrumentationToggle GrpcClient { get; } = new();
 
     /// <summary>

@@ -1,3 +1,4 @@
+#pragma warning disable CS0618 // These tests keep covering the obsolete no-op options until they are removed in 3.0.
 using Atya.Diagnostics.Observation.Models;
 using Atya.Diagnostics.Observation.Options;
 using Atya.Diagnostics.OpenTelemetry.Options;

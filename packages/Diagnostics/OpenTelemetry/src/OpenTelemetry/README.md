@@ -138,7 +138,9 @@ Options are validated through `Microsoft.Extensions.Options`. Invalid options fa
 
 - `Observation.ServiceName` cannot be null, empty, or whitespace.
 - `ActivitySources` and `Meters` cannot contain null, empty, or whitespace names.
-- OTLP `Endpoint`, when set, must be an absolute URI.
+- `TraceSamplingRatio`, when set, must be between 0 and 1 inclusive.
+- OTLP `Endpoint`, when set, must be an absolute `http` or `https` URI without embedded credentials (use `Headers`). Validation messages never echo the endpoint value.
+- OTLP `TimeoutMilliseconds`, when set, must be greater than zero.
 - OTLP `Protocol`, when set, must be a defined `OtlpExportProtocol` value such as `Grpc` or `HttpProtobuf`.
 - OTLP header names cannot be empty and cannot contain `,` or `=`.
 - OTLP header values cannot be null and cannot contain `,`.
@@ -156,9 +158,22 @@ SQL command text capture is controlled separately:
 
 | Setting | Effect |
 | ------- | ------ |
-| `Instrumentations.SqlClient.CaptureSqlText` | Adds SQL command text to database spans for SqlClient as `db.query.text` and `db.statement`. |
+| `Instrumentations.SqlClient.CaptureSqlText` | Adds SQL command text to database spans for SqlClient as the single current attribute `db.query.text`. |
+| `Instrumentations.SqlClient.EmitLegacyStatementAttribute` | Also emits the legacy `db.statement` copy. Default `false`: since 2.2.0 the statement is recorded once, not twice. |
+| `SqlTextRedactor` | `Func<string, string?>` applied to every statement before it reaches a span. Return `null` or empty to record nothing; if it throws, nothing is recorded. |
 
 Leave SQL text capture disabled unless queries are known not to contain secrets or regulated data and telemetry access is appropriately restricted.
+
+### Production controls
+
+| Setting | Effect |
+| ------- | ------ |
+| `TraceSamplingRatio` | Records that fraction of new traces (`ParentBased(TraceIdRatioBased)`); a span whose parent was sampled follows its parent. Unset keeps the SDK default. |
+| `Exporters.Otlp.TimeoutMilliseconds` | OTLP export timeout. |
+
+### Options that do nothing
+
+`Instrumentations.EntityFrameworkCore` and `Instrumentations.GrpcClient` have never done anything, because this package does not reference those prerelease instrumentations. They are now `[Obsolete]`; set them and nothing happens. They will be removed in the next major. Register the instrumentations in the application instead (below).
 
 ### Optional prerelease instrumentations
 
@@ -183,7 +198,7 @@ services.AddOpenTelemetry()
 | Exporter | Toggle | Configuration |
 | -------- | ------ | ------------- |
 | Console | `Exporters.Console.Enabled` | `Enabled` |
-| OTLP | `Exporters.Otlp.Enabled` | `Endpoint`, `Protocol`, `Headers` for enabled logging, tracing, and metrics pipelines |
+| OTLP | `Exporters.Otlp.Enabled` | `Endpoint`, `Protocol`, `Headers`, `TimeoutMilliseconds` for enabled logging, tracing, and metrics pipelines |
 
 ## Package Boundaries
 

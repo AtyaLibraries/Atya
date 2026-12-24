@@ -11,7 +11,7 @@ Source-generated, reflection-free mediator contracts and dispatch for .NET appli
 
 `Atya.Application.Mediator` provides a small application-layer mediator for codebases that want explicit request and handler contracts without runtime assembly scanning. Handlers return `Result` or `Result<T>` so expected application outcomes stay in the Atya Results model instead of exceptions or framework-specific response objects.
 
-The package is intentionally narrow: it owns request dispatch, compile-time handler registration, and DI wiring. Validation, ProblemDetails mapping, endpoint filters, persistence, notifications, and pipeline behavior frameworks stay outside v1.
+The package is intentionally narrow: it owns request dispatch, compile-time handler registration, DI wiring, and an opt-in pipeline-behavior seam. Validation, ProblemDetails mapping, endpoint filters, persistence and notifications stay outside it.
 
 ## Features
 
@@ -195,9 +195,45 @@ services.AddAtyaMediator(builder =>
 
 Manual registration takes an optional lifetime: `builder.AddRequestHandler<GetOrder, OrderSummary, GetOrderHandler>(MediatorHandlerLifetime.Scoped)`. It uses the same runtime dispatch as generated registration. The runtime does not scan assemblies.
 
+## Pipeline Behaviors
+
+`IMediatorBehavior<TRequest, TResponse>` wraps the handler of a typed request, so validation, idempotency, logging and metrics compose around handlers without the handlers knowing. It is opt-in: a request with no registered behavior is dispatched exactly as before.
+
+```csharp
+public sealed class LoggingBehavior<TRequest, TResponse>(ILogger<LoggingBehavior<TRequest, TResponse>> logger)
+    : IMediatorBehavior<TRequest, TResponse>
+    where TRequest : class, IRequest<TResponse>
+{
+    public async ValueTask<Result<TResponse>> Handle(
+        TRequest request, MediatorNext<TResponse> continuation, CancellationToken cancellationToken)
+    {
+        logger.LogInformation("Handling {Request}", typeof(TRequest).Name);
+        Result<TResponse> result = await continuation();
+        logger.LogInformation("Handled {Request}: {Outcome}", typeof(TRequest).Name, result.IsSuccess ? "ok" : result.Error.Code);
+        return result;
+    }
+}
+
+// Open generic: wraps every typed request.
+services.AddTransient(typeof(IMediatorBehavior<,>), typeof(LoggingBehavior<,>));
+
+// Closed, reflection-free: wraps one request type.
+services.AddAtyaMediator(builder => builder.AddBehavior<CreateOrder, OrderId, ValidationBehavior>());
+```
+
+- Behaviors run in dependency-injection registration order; the first registered is the outermost.
+- A behavior short-circuits by returning a result without calling `continuation`; for validation, return `Result.Failure<TResponse>(...)`. An exception it throws propagates to the caller.
+- Lifetimes follow the registration (`AddBehavior` takes a `MediatorHandlerLifetime`; scoped behaviors share state within the `IMediator` scope).
+- Behaviors apply to typed requests (`IRequest<TResponse>`); untyped `IRequest` requests are not wrapped.
+- The package ships the seam only. `ValidationBehavior` and `LoggingBehavior` are samples, not packages: see `samples/Mediator.Samples.Console`.
+
+The chain is built from statically typed generic dispatchers, with no reflection. Benchmarks (`MediatorBehaviorBenchmarks`) compare 0, 1 and 3 behaviors.
+
 ## Deliberate Omissions
 
-The package deliberately does not include pipeline behaviors, notifications, or streaming requests. Pipeline behaviors are planned as an additive `1.1.0` feature after the v1 dispatch and source-generation surface is stable.
+The package deliberately does not include notifications or streaming requests.
+
+**Notifications are a non-goal** (ATYA-064). Publish/subscribe fan-out is a messaging concern: publish a message through `Atya.Messaging.Abstractions` (`Atya.Messaging.InMemory` for tests and local use) and let each consumer handle it, rather than adding a second, competing publish mechanism to the mediator. Request/response with exactly one handler is the whole mediator contract.
 
 ## Migrating from 1.x to 2.0
 

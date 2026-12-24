@@ -10,6 +10,11 @@ global_level = 50
 # -----------------------------------------------------------------------------
 dotnet_diagnostic.CA1507.severity = warning
 
+# Async (ATYA-025): libraries should not capture the synchronization context. A suggestion, never a warning or error, so adopting the
+# package cannot break a build. Applications (console and web hosts are skipped by the analyzer's default output_kind) and teams that
+# want the rule enforced raise it in their own .editorconfig: dotnet_diagnostic.CA2007.severity = warning
+dotnet_diagnostic.CA2007.severity = suggestion
+
 dotnet_diagnostic.IDE0003.severity = warning
 dotnet_diagnostic.IDE0005.severity = warning
 dotnet_diagnostic.IDE0044.severity = warning

@@ -110,9 +110,13 @@ public sealed class Customer(CustomerId id) : IEntity<CustomerId>, ISoftDeletabl
 | `IPagedQuery` | Exposes a 1-based page number and requested page size. |
 | `IResult` | Exposes `IsSuccess` and the default `IsFailure` inverse. |
 
-## Dependencies
+## Why These Dependencies
 
-The shipped library has no runtime package dependencies. Build, test, benchmark, and packaging tools are repository-local development dependencies and are not part of the consumer dependency graph.
+None: the shipped library has no runtime package dependencies, which keeps these contracts safe to reference from every other package. Build, test, benchmark, and packaging tools are repository-local development dependencies and are not part of the consumer dependency graph.
+
+## Error Codes
+
+This package defines contracts only, so it defines no error codes and throws no exceptions of its own.
 
 ## Package Boundaries
 
@@ -148,6 +152,13 @@ The repository includes a BenchmarkDotNet harness for contract access patterns. 
 ```bash
 dotnet run --project ./benchmarks/Abstractions.Benchmarks/Abstractions.Benchmarks.csproj --configuration Release
 ```
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Foundation.Abstractions
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Abstractions
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Abstractions/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Foundation/Abstractions/LICENSE
 
 ## Contributing
 

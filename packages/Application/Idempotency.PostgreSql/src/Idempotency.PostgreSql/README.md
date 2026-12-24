@@ -2,13 +2,36 @@
 
 A durable PostgreSQL store for the [`Atya.Application.Idempotency`](https://github.com/AtyaLibraries/Atya/tree/main/packages/Application/Idempotency) contracts. It implements `IIdempotencyStore` over plain ADO.NET (`System.Data.Common.DbDataSource`), so it works with EF Core, Dapper and raw Npgsql alike and adds no third-party runtime dependency.
 
-## Install
+## Installation
 
 ```powershell
 dotnet add package Atya.Application.Idempotency.PostgreSql
 ```
 
 Targets `net10.0`. Supports PostgreSQL 15 and later (tested on 15 and 18).
+
+## Quick Start
+
+<!-- compile -->
+```csharp
+using Atya.Application.Idempotency.PostgreSql;
+using Microsoft.Extensions.DependencyInjection;
+
+// 1. The migration script for the "orders" schema, version 1. Apply it with your own migration tool.
+string script = PostgresIdempotencySchema.GetScript("orders", version: 1);
+Console.WriteLine($"Schema script: {script.Length} characters");
+
+// 2. Register the store. It resolves the DbDataSource your PostgreSQL driver registers
+//    (for example services.AddNpgsqlDataSource(connectionString)).
+var services = new ServiceCollection();
+services.AddAtyaPostgresIdempotencyStore(options => options.Schema = "orders");
+
+Console.WriteLine(services.Any(d => d.ServiceType == typeof(PostgresIdempotencyStore))
+    ? "Store registered."
+    : "Store missing.");
+```
+
+Use the store through `IdempotentExecutor` from `Atya.Application.Idempotency` (see "Register" below). The rest of this page explains the schema, the semantics and the cleanup.
 
 ## Create the schema
 
@@ -54,9 +77,21 @@ The value type is stored as a namespace-qualified name with generic arguments an
 
 Completion does not join your database transaction: the 2.0 store contract has no transaction parameter. A crash between your side effect and completion re-runs the operation on retry, which is the documented at-least-once behavior of the executor.
 
+## Error Codes
+
+The store defines no Result error codes. The codes callers see (`atya.application.idempotency.in_progress`, `payload_mismatch`, `key_required`, `expired`, `capacity_exceeded`) belong to `Atya.Application.Idempotency` and are listed in its README; `capacity_exceeded` is never produced by this store (the table has no entry limit).
+
+Invalid arguments are rejected with standard .NET argument exceptions: an invalid `Schema` (not a lower-case PostgreSQL identifier) throws `ArgumentException` at registration or script generation, a negative `PurgeGrace` throws `ArgumentOutOfRangeException`, an unknown script `version` throws `ArgumentOutOfRangeException`, and a key-hash collision throws `InvalidOperationException`.
+
 ## Why these dependencies
 
 `Atya.Application.Idempotency` (the contract), `Atya.Foundation.Results`, `Atya.Foundation.Guards`, `Atya.Foundation.Serialization` (default JSON conventions), and `Microsoft.Extensions.DependencyInjection.Abstractions` for the registration extension. There is no Npgsql or EF Core dependency: you bring your own `DbDataSource`.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Application.Idempotency.PostgreSql
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Application/Idempotency.PostgreSql
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Application/Idempotency.PostgreSql/LICENSE
 
 ## License
 

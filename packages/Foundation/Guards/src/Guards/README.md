@@ -38,6 +38,7 @@ Install-Package Atya.Foundation.Guards
 
 ## 🚀 Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Foundation.Guards;
 using System;
@@ -105,6 +106,20 @@ IEnumerable<int> pageNumbers = Guard.AgainstNullOrEmpty(candidatePageNumbers);
 | `Guard.AgainstNegative` | Rejects negative `int`, `long`, and `decimal` values. |
 | `Guard.AgainstZeroOrNegative` | Rejects zero or negative `int`, `long`, and `decimal` values. |
 
+## ❌ Error Codes
+
+Guards defines no Result error codes: they are for programmer errors (violated preconditions), which throw standard .NET exceptions. Recoverable input problems belong in `Result` values, not guards.
+
+| Exception | Thrown by |
+|---|---|
+| `ArgumentNullException` | `AgainstNull` for a null value. |
+| `ArgumentException` | `AgainstNullOrEmpty`, `AgainstNullOrWhiteSpace`, `AgainstDefault`, `AgainstEmpty` for an empty or default value, and a range guard whose `minimum` is greater than `maximum`. |
+| `ArgumentOutOfRangeException` | `AgainstOutOfRange`, `AgainstNegative`, `AgainstZeroOrNegative` for a value outside the allowed range. |
+
+## 🧱 Why These Dependencies
+
+None. `Atya.Foundation.Guards` has no package dependencies, which is why every other Atya package can reference it without widening its own dependency graph.
+
 ## 🗂️ Project Structure
 
 ```text
@@ -152,6 +167,13 @@ Benchmarks are available under `benchmarks/Guards.Benchmarks` and can be run in 
 ```bash
 dotnet run --project benchmarks/Guards.Benchmarks/Guards.Benchmarks.csproj --configuration Release
 ```
+
+## 🔗 Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Foundation.Guards
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Guards
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Guards/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Foundation/Guards/LICENSE
 
 ## 🤝 Contributing
 

@@ -2,6 +2,34 @@
 
 Reusable NuGet package for centralized code-quality policy across Atya repositories.
 
+## Installation
+
+```bash
+dotnet add package Atya.Governance.CodeQuality
+```
+
+Projects built with `Atya.Build.Sdk` receive the package automatically, so they need no reference of their own.
+
+## Quick Start
+
+Reference the package from a consuming project. This is the complete setup; the packed-consumer tests build exactly this project file from the packed `.nupkg` (`README_QuickStart_BuildsFromThePackedPackage`):
+
+<!-- consumer-setup -->
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Atya.Governance.CodeQuality" Version="<latest-stable>" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
+```
+
+The package uses `buildTransitive`, so the analyzer policy flows automatically into projects that reference it: StyleCop violations now appear as build warnings and `CA2007` as a suggestion. There is no C# to write, so this README has no compiled C# snippet; the check above is its equivalent.
+
+Use the shared repository `.editorconfig` alongside this package for formatting/editor behavior. If the same analyzer key is defined in both `.editorconfig` and this package's global analyzer config, the repository `.editorconfig` wins.
+
 ## Purpose
 
 This package provides one shared place for analyzer and coding-style configuration. Projects that reference it receive the same .NET analyzer settings, StyleCop settings, and selected StyleCop analyzer assemblies.
@@ -19,18 +47,6 @@ The package is intentionally explicit: it enables the analyzer rules documented 
 - A dependency on `StyleCop.Analyzers` (no assembly is bundled: the package is content only, as the central publisher requires). Its analyzer and build assets flow to the consumer.
 - `docs/CODING_STYLE.md`
   - Shared coding-style documentation.
-
-## Usage
-
-Reference the package from a consuming project:
-
-```xml
-<PackageReference Include="Atya.Governance.CodeQuality" Version="1.0.0" PrivateAssets="all" />
-```
-
-The package uses `buildTransitive`, so the analyzer policy flows automatically into projects that reference it.
-
-Use the shared repository `.editorconfig` alongside this package for formatting/editor behavior. If the same analyzer key is defined in both `.editorconfig` and this package's global analyzer config, the repository `.editorconfig` wins.
 
 ## Charter
 
@@ -59,7 +75,7 @@ The package does not enforce StyleCop XML documentation/file-header rules by def
 
 ## Local development
 
-When testing the package from this repository with a `ProjectReference` or a direct `.props` import, remember that this is not the same as consuming the packed NuGet package. A project reference does not carry the package's `StyleCop.Analyzers` dependency to the consumer.
+When testing the package from this repository with a `ProjectReference` or a direct `.props` import, remember that this is not the same as consuming the packed NuGet package. A project reference does not import the package's `buildTransitive` content, but it does flow the `StyleCop.Analyzers` dependency's analyzers to the referencing project (this repository's own tests drop them with a target for that reason).
 
 For local analyzer demos, either:
 
@@ -79,3 +95,19 @@ dotnet build samples/CodeQuality.Sample.Console/CodeQuality.Sample.Console.cspro
 ```bash
 dotnet pack -c Release
 ```
+
+## Error Codes
+
+This package defines no `Result` error codes. What it sets are diagnostic severities, and they are the contract: StyleCop rules configured as `warning` stay warnings, `CA2007` is a `suggestion` (`note`), and no rule is ever shipped as `error`. A consumer that wants a rule stricter sets it in its own `.editorconfig`, which wins over the package (`global_level = 50`).
+
+## Why These Dependencies
+
+- `StyleCop.Analyzers` supplies the analyzer assemblies the shared config tunes. It is a real package dependency, not bundled DLLs, because the central publisher only accepts content-only packages here. A consumer that already references `StyleCop.Analyzers` gets one copy, at the higher version.
+
+The package has no dependency on a .NET analyzer package: the `CA` and `IDE` rules come from the SDK's own analyzers, which the shipped props enable.
+
+## Links
+
+- [NuGet package](https://www.nuget.org/packages/Atya.Governance.CodeQuality)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Governance/CodeQuality)
+- [Atya Libraries](https://github.com/AtyaLibraries)

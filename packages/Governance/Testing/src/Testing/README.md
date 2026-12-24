@@ -1,6 +1,43 @@
 # Testing
 
 Small test-only helpers for Atya packages and applications.
+## Installation
+
+Projects that use `Atya.Build.Sdk` and set `IsTestProject` receive this package automatically. Elsewhere, reference it from test projects only:
+
+```bash
+dotnet add package Atya.Governance.Testing
+```
+
+```xml
+<PackageReference Include="Atya.Governance.Testing" Version="<latest-stable>" />
+```
+
+## Quick Start
+
+<!-- compile -->
+```csharp
+using Atya.Governance.Testing.Contracts;
+using Atya.Governance.Testing.Diagnostics;
+using Atya.Governance.Testing.Json;
+
+// Structural JSON comparison: formatting and property order do not matter.
+JsonAssert.Equal("""{ "a": 1, "b": [1, 2] }""", """{"b":[1,2],"a":1}""");
+
+// A mutable correlation id in the Func<string?> shape the Atya accessors take.
+FakeCorrelationIdAccessor correlation = new("test-correlation-id");
+Func<string?> accessor = correlation.AsAccessor();
+correlation.Set("another-id");
+
+// A problem-details body whose `errors` member must match the golden validation wire shape.
+string problem = $$"""{ "status": 400, "errors": {{ValidationWireSchema.GoldenJson}} }""";
+ValidationWireSchema.AssertConforms(problem);
+
+Console.WriteLine(accessor());
+```
+
+A failed assertion throws `InvalidOperationException` describing the difference; invalid JSON arguments throw `ArgumentException`.
+
 
 ## Scope
 
@@ -46,3 +83,17 @@ Production projects must not reference this package. It is for test projects onl
 
 Adopters assert conformance of their own responses with `ValidationWireSchema.AssertConforms(responseBody)`. The values in the fixture are synthetic. The cross-package contract test (`Testing.UnitTests`, `ValidationWireContract*`) runs a real TestServer host against a real `AtyaHttpClient`.
 
+
+## Error Codes
+
+This package defines no error codes. It asserts on them: `ResultAssertions` and `ValidationWireSchema` check the codes your code produces, and the codes in the golden fixture are synthetic.
+
+## Why These Dependencies
+
+The package deliberately has no package dependencies, so adding it to a test project cannot change what the code under test resolves. Test frameworks, mocking and assertion libraries are supplied by the SDK-injected test setup, not by this package.
+
+## Links
+
+- [NuGet package](https://www.nuget.org/packages/Atya.Governance.Testing)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Governance/Testing)
+- [Atya Libraries](https://github.com/AtyaLibraries)

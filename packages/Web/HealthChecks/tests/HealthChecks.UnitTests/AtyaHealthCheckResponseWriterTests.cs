@@ -192,4 +192,27 @@ public sealed class AtyaHealthCheckResponseWriterTests
     {
         return JsonDocument.Parse(body.ToArray());
     }
+
+    /// <summary>
+    /// ATYA-137: the writer keeps its own Web JSON options instead of Atya.Foundation.Serialization defaults. The shared defaults omit
+    /// nulls, which would change the documented detailed payload, where a missing description or exception is an explicit null.
+    /// </summary>
+    [Fact]
+    public async Task WriteDetailedJsonAsync_Should_Keep_Explicit_Nulls_For_Missing_Description_And_Exception()
+    {
+        var context = new DefaultHttpContext();
+        await using var body = new MemoryStream();
+        context.Response.Body = body;
+        var report = new HealthReport(
+            new Dictionary<string, HealthReportEntry>
+            {
+                ["db"] = new(HealthStatus.Healthy, null, TimeSpan.FromMilliseconds(7), null, new Dictionary<string, object>()),
+            },
+            TimeSpan.FromMilliseconds(11));
+
+        await AtyaHealthCheckResponseWriter.WriteDetailedJsonAsync(context, report);
+
+        var json = System.Text.Encoding.UTF8.GetString(body.ToArray());
+        json.Should().Contain("\"description\":null").And.Contain("\"exception\":null");
+    }
 }

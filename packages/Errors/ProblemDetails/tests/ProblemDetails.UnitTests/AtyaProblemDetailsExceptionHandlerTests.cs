@@ -237,4 +237,26 @@ public sealed class AtyaProblemDetailsExceptionHandlerTests
             return ValueTask.CompletedTask;
         }
     }
+
+    /// <summary>
+    /// ATYA-137: the handler keeps its own Web JSON options instead of Atya.Foundation.Serialization defaults. The shared defaults omit
+    /// nulls and write enums as strings, which would change this wire output: a null <c>errorCode</c> stays an explicit null and an enum
+    /// extension value stays a number.
+    /// </summary>
+    [Fact]
+    public async Task TryHandleAsync_Fallback_Keeps_Explicit_Nulls_And_Numeric_Enums_On_The_Wire()
+    {
+        var details = new AspNetProblemDetails { Status = StatusCodes.Status400BadRequest, Title = "Bad Request", Type = "urn:test:validation" };
+        details.Extensions["errors"] = new[] { new ValidationProblemError("Email", "Email is required.", null, null) };
+        details.Extensions["severity"] = DayOfWeek.Monday;
+        var handler = new AtyaProblemDetailsExceptionHandler(new FakeExceptionToProblemDetailsMapper(details), new FakeProblemDetailsService(shouldWrite: false));
+        var httpContext = CreateHttpContext();
+
+        _ = await handler.TryHandleAsync(httpContext, new InvalidOperationException("boom"), TestContext.Current.CancellationToken);
+
+        httpContext.Response.Body.Position = 0;
+        using var reader = new StreamReader(httpContext.Response.Body, Encoding.UTF8);
+        var body = await reader.ReadToEndAsync(TestContext.Current.CancellationToken);
+        body.Should().Contain("\"errorCode\":null").And.Contain("\"severity\":1");
+    }
 }

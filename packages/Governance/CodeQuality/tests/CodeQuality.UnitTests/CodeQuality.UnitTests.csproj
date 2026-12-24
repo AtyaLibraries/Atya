@@ -3,8 +3,16 @@
   </PropertyGroup>
   <!-- Framework, analyzers, and default test packages are provided by Atya.Build.Sdk. -->
   <ItemGroup>
-    <!-- The one source file is linked instead of referencing the project: CodeQuality depends on StyleCop.Analyzers, and a project
-         reference would flow the analyzers into this project, which the policy under test does not analyze. -->
-    <Compile Include="..\..\src\CodeQuality\CodeQualityPackageAssets.cs" Link="CodeQualityPackageAssets.cs" />
+    <ProjectReference Include="..\..\src\CodeQuality\CodeQuality.csproj" />
   </ItemGroup>
+
+  <!--
+    CodeQuality depends on StyleCop.Analyzers, and a project reference flows that dependency (and its analyzers) into this project.
+    The policy under test does not analyze its own tests, so the flowed analyzer assemblies are dropped here.
+  -->
+  <Target Name="DropFlowedStyleCopAnalyzers" AfterTargets="ResolveLockFileAnalyzers">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="$([System.String]::Copy('%(Analyzer.Identity)').ToLowerInvariant().Contains('stylecop.analyzers'))" />
+    </ItemGroup>
+  </Target>
 </Project>

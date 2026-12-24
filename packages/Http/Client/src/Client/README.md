@@ -19,6 +19,7 @@ dotnet add package Atya.Http.Client
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Http.Client;
 using Microsoft.Extensions.DependencyInjection;
@@ -90,12 +91,22 @@ A relative URI resolves against the `HttpClient` base address, bodies are serial
 |---|---|
 | `atya.http.client.http_failure` | The upstream response was not successful and did not provide a specific Atya error code in ProblemDetails. |
 | `atya.http.client.empty_json_response` | The upstream response succeeded but the JSON body deserialized to `null`. |
+| `atya.http.client.transport_failure` | The request failed in transport (`HttpRequestException`) or the body could not be read; kind `Unavailable`. |
+| `atya.http.client.timeout` | The request timed out; kind `Timeout`. Cancellation by the caller's own token still throws `OperationCanceledException`. |
+| `atya.http.client.body_too_large` | The response body exceeded `MaxResponseBodyBytes` (or `MaxProblemBodyBytes` for an error body). |
+| `atya.http.client.malformed_payload` | The JSON was truncated, invalid or deeper than `MaxJsonDepth`. |
+| `atya.http.client.unexpected_content_type` | A success response did not carry JSON. |
 
 When an upstream ProblemDetails payload contains the `errorCode` extension from `Atya.Errors.ProblemDetails`, that code is returned instead of `atya.http.client.http_failure`.
 
-## Why This Dependency
+## Why These Dependencies
 
-`Atya.Foundation.Results` provides the `Result` and `Error` model. `Atya.Errors.ProblemDetails` owns the ProblemDetails extension names and error-kind mapping options consumed when interpreting upstream HTTP failures. `Microsoft.Extensions.Http` provides the standard typed-client registration surface.
+- `Atya.Foundation.Results` provides the `Result` and `Error` model every call returns.
+- `Atya.Diagnostics.Tracing` provides `CorrelationContext`, which the correlation handler reads to forward `X-Correlation-ID`.
+- `Atya.Foundation.Guards` validates public entry points and options.
+- `Microsoft.Extensions.Http` provides the typed-client registration surface (`AddAtyaHttpClient`); `Microsoft.Extensions.DependencyInjection.Abstractions` the DI contracts.
+
+There is deliberately no ASP.NET Core and no `Atya.Errors.ProblemDetails` dependency: the client parses RFC 9457 bodies with its own internal type, so workers, MAUI and Blazor WebAssembly can use it. A ProblemDetails `errorCode` extension from an upstream built with `Atya.Errors.ProblemDetails` is read from the JSON, not from that package.
 
 ## Links
 

@@ -1,44 +1,4 @@
 {
   "description": "Accepted README contract gaps per package. The list only shrinks: fix a README, delete its entry.",
-  "knownGaps": {
-    "Errors/Exceptions": [
-      "Installation",
-      "Quick Start",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Errors/ProblemDetails": [
-      "Installation",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Foundation/Results": [
-      "Why These Dependencies"
-    ],
-    "Governance/CodeQuality": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Governance/Testing": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Http/Client": [
-      "Why These Dependencies"
-    ],
-    "Web/HealthChecks": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ]
-  }
+  "knownGaps": {}
 }

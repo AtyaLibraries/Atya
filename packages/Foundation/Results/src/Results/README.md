@@ -29,6 +29,7 @@ Install-Package Atya.Foundation.Results
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Foundation.Results;
 
@@ -48,6 +49,8 @@ static Result<string> ValidateName(string? name)
 var message = ValidateName("Atya").Match(
     value => $"Hello, {value}.",
     error => $"{error.Code}: {error.Message}");
+
+Console.WriteLine(message);
 ```
 
 The console sample compiles this same pattern: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Results/samples/Results.Samples.Console
@@ -161,9 +164,9 @@ This package documents these sample codes in tests and samples:
 
 Consumers should define their own domain-specific codes rather than reusing sample codes.
 
-## Dependencies
+## Why These Dependencies
 
-This package has no runtime dependencies.
+This package has no runtime dependencies. It deliberately references nothing (not even `Atya.Foundation.Guards`) so that every other Atya package, and any application, can depend on it for its expected-failure model without pulling in a graph.
 
 ## Compatibility
 

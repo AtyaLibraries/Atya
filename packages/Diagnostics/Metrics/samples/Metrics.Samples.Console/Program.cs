@@ -18,7 +18,7 @@ services.AddTransient<OrderProcessor>();
 using var provider = services.BuildServiceProvider();
 
 var processor = provider.GetRequiredService<OrderProcessor>();
-await processor.ProcessAsync("tenant-001", "ORD-2026-001");
+await processor.ProcessAsync();
 
 Console.WriteLine("Metrics were recorded by Atya.Diagnostics.Metrics.");
 Console.WriteLine("Attach a MeterListener or OpenTelemetry later to export them.");
@@ -33,14 +33,12 @@ internal sealed class OrderProcessor(IMeterAccessor meterAccessor)
             unit: "ms",
             description: "Duration of operation execution.");
 
-    public async Task ProcessAsync(string tenantId, string orderId)
+    public async Task ProcessAsync()
     {
         _requests.Increment(
             MetricTags.Operation("ProcessOrder"),
             MetricTags.OutcomeStarted(),
-            MetricTags.TenantId(tenantId),
-            MetricTags.EntityType("Order"),
-            MetricTags.EntityId(orderId));
+            MetricTags.EntityType("Order"));
 
         var stopwatch = Stopwatch.StartNew();
         var outcome = MetricTags.OutcomeSuccess();
@@ -51,9 +49,7 @@ internal sealed class OrderProcessor(IMeterAccessor meterAccessor)
 
             _requests.IncrementSuccess(
                 MetricTags.Operation("ProcessOrder"),
-                MetricTags.TenantId(tenantId),
-                MetricTags.EntityType("Order"),
-                MetricTags.EntityId(orderId));
+                MetricTags.EntityType("Order"));
         }
         catch
         {
@@ -61,9 +57,7 @@ internal sealed class OrderProcessor(IMeterAccessor meterAccessor)
 
             _requests.IncrementFailure(
                 MetricTags.Operation("ProcessOrder"),
-                MetricTags.TenantId(tenantId),
-                MetricTags.EntityType("Order"),
-                MetricTags.EntityId(orderId));
+                MetricTags.EntityType("Order"));
 
             throw;
         }
@@ -75,7 +69,6 @@ internal sealed class OrderProcessor(IMeterAccessor meterAccessor)
                 stopwatch.Elapsed,
                 MetricTags.Operation("ProcessOrder"),
                 outcome,
-                MetricTags.TenantId(tenantId),
                 MetricTags.EntityType("Order"));
         }
     }

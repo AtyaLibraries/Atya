@@ -62,6 +62,10 @@ public static class MetricTags
     /// </summary>
     /// <param name="tenantId">The tenant id.</param>
     /// <returns>The created tag.</returns>
+    /// <remarks>
+    /// This is an unbounded dimension and must not be used on metrics (see <c>docs/TELEMETRY-POLICY.md</c>, class F).
+    /// Put the value on spans or logs instead. The helper is kept for compatibility and will be deprecated.
+    /// </remarks>
     public static KeyValuePair<string, object?> TenantId(string tenantId)
     {
         return CreateRequiredStringTag(MetricTagNames.TenantId, tenantId, nameof(tenantId));
@@ -72,6 +76,10 @@ public static class MetricTags
     /// </summary>
     /// <param name="userId">The user id.</param>
     /// <returns>The created tag.</returns>
+    /// <remarks>
+    /// This is an unbounded dimension and must not be used on metrics (see <c>docs/TELEMETRY-POLICY.md</c>, class F).
+    /// Put the value on spans or logs instead. The helper is kept for compatibility and will be deprecated.
+    /// </remarks>
     public static KeyValuePair<string, object?> UserId(string userId)
     {
         return CreateRequiredStringTag(MetricTagNames.UserId, userId, nameof(userId));
@@ -92,6 +100,10 @@ public static class MetricTags
     /// </summary>
     /// <param name="entityId">The entity id.</param>
     /// <returns>The created tag.</returns>
+    /// <remarks>
+    /// This is an unbounded dimension and must not be used on metrics (see <c>docs/TELEMETRY-POLICY.md</c>, class F).
+    /// Put the value on spans or logs instead. The helper is kept for compatibility and will be deprecated.
+    /// </remarks>
     public static KeyValuePair<string, object?> EntityId(object entityId)
     {
         _ = Guard.AgainstNull(entityId);

@@ -2,15 +2,17 @@
 
 Opinionated ASP.NET Core health-check registration and endpoint helpers for Atya services.
 
-## Install
+## Installation
 
 ```bash
 dotnet add package Atya.Web.HealthChecks
 ```
 
-## Usage
+## Quick Start
 
+<!-- compile -->
 ```csharp
+using Microsoft.AspNetCore.Builder;
 using Atya.Web.HealthChecks;
 using Atya.Web.HealthChecks.Extensions;
 using Microsoft.Extensions.DependencyInjection;
@@ -90,3 +92,20 @@ The two writers are also usable directly as `HealthCheckOptions.ResponseWriter` 
 
 Endpoint paths, predicates, response caching, response detail, and JSON response writing can be
 customized with `AtyaHealthChecksEndpointOptions`.
+
+## Error Codes
+
+This package defines no `Result` error codes. The signal is the HTTP status code of the endpoint: `200` when the aggregate status is `Healthy` (or `Degraded`), `503` when it is `Unhealthy`. The body carries only `{"status":"..."}` unless `IncludeDetailedDiagnostics` is set.
+
+## Why These Dependencies
+
+- `Microsoft.AspNetCore.App` (framework reference) provides the endpoint routing and `Microsoft.Extensions.Diagnostics.HealthChecks` types the helpers extend.
+- `Atya.Foundation.Guards` validates public entry points and options.
+
+There is no health-check implementation for a database, a broker or an HTTP dependency here: you register your own `IHealthCheck`, and the package decides only the endpoints, the tags and the response shape.
+
+## Links
+
+- [NuGet package](https://www.nuget.org/packages/Atya.Web.HealthChecks)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Web/HealthChecks)
+- [Atya Libraries](https://github.com/AtyaLibraries)

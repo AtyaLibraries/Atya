@@ -7,18 +7,6 @@
       "Error Codes",
       "Links"
     ],
-    "Errors/Exceptions": [
-      "Installation",
-      "Quick Start",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Errors/ProblemDetails": [
-      "Installation",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
     "Errors/Validation": [
       "Installation",
       "Error Codes",
@@ -41,30 +29,10 @@
       "Why These Dependencies",
       "Links"
     ],
-    "Foundation/Results": [
-      "Why These Dependencies"
-    ],
     "Foundation/Serialization": [
       "Error Codes",
       "Why These Dependencies",
       "Links"
-    ],
-    "Governance/CodeQuality": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Governance/Testing": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Http/Client": [
-      "Why These Dependencies"
     ],
     "Messaging/Outbox.PostgreSql": [
       "Installation",
@@ -80,13 +48,6 @@
     "Tooling/Cli": [
       "Installation",
       "Why These Dependencies"
-    ],
-    "Web/HealthChecks": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
     ]
   }
 }

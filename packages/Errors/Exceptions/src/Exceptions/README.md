@@ -1,6 +1,40 @@
 # Atya.Errors.Exceptions
 
 Reusable exception taxonomy for modern .NET applications.
+## Installation
+
+```bash
+dotnet add package Atya.Errors.Exceptions
+```
+
+```xml
+<PackageReference Include="Atya.Errors.Exceptions" Version="<latest-stable>" />
+```
+
+## Quick Start
+
+Throw the taxonomy exception that names the failure, give it a stable error code, and project its metadata before it reaches a log or a response:
+
+<!-- compile -->
+```csharp
+using Atya.Errors.Exceptions;
+
+try
+{
+    throw new NotFoundException(
+        "Order 42 was not found.",
+        "atya.orders.order.not_found",
+        new Dictionary<string, object?> { ["orderId"] = 42, ["connection"] = "Server=prod-db;Password=secret" });
+}
+catch (AtyaException exception)
+{
+    IReadOnlyDictionary<string, object?> safe = exception.GetBoundedMetadata(
+        new ExceptionMetadataPolicy { AllowedKeys = new HashSet<string> { "orderId" } });
+
+    Console.WriteLine($"{exception.ErrorCode}: {safe.Count} entry ({string.Join(", ", safe.Keys)})");
+}
+```
+
 
 ## Included APIs
 
@@ -17,7 +51,7 @@ Reusable exception taxonomy for modern .NET applications.
 - `ExceptionErrorCodes`
 - `ExceptionMetadataPolicy`
 
-## Default error codes
+## Error Codes
 
 Every taxonomy exception has a stable default `ErrorCode`, exposed as a constant so the table is part of the public API. An explicit `errorCode` argument always overrides the default, and a blank one reads as `null`. A default value never changes within a major version: consumers match on it (it is the `errorCode` member of the ProblemDetails response).
 
@@ -59,8 +93,15 @@ IReadOnlyDictionary<string, object?> safe = exception.GetBoundedMetadata(new Exc
 
 The default policy keeps at most 16 entries (in ordinal key order) with keys up to 64 characters, truncates strings at 256 characters, keeps scalars, projects dictionaries and sequences up to depth 3 and 16 items each, and replaces every other object with its type name. It never calls `ToString()` or reads members of an arbitrary object, so a secret held in a rich object does not leak. `AllowedKeys` (ordinal) restricts which top-level keys pass.
 
-## Install
 
-```bash
-dotnet add package Atya.Errors.Exceptions
-```
+## Why These Dependencies
+
+- `Atya.Foundation.Guards` validates constructor and factory arguments (for example the blank-message checks).
+
+The package has no other dependency: it does not reference ASP.NET Core, a serializer or a logging abstraction, so it can sit in a domain or application layer. Mapping these exceptions to HTTP is the job of `Atya.Errors.ProblemDetails`.
+
+## Links
+
+- [NuGet package](https://www.nuget.org/packages/Atya.Errors.Exceptions)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Errors/Exceptions)
+- [Atya Libraries](https://github.com/AtyaLibraries)

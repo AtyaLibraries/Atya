@@ -186,6 +186,65 @@ public sealed class PackedConsumerTests(PackedPackageFixture fixture) : IClassFi
         result.Results.Where(item => item.Level == "error").Should().BeEmpty("the package must not break a consumer's build");
     }
 
+    [Fact]
+    public async Task README_QuickStart_BuildsFromThePackedPackage()
+    {
+        // The README of CodeQuality has no C# to compile, so its consumer setup is checked here instead: the project file shown after
+        // the "consumer-setup" marker is taken from the packed README, pointed at the fixture version and built.
+        string readme;
+        using (var archive = ZipFile.OpenRead(fixture.PackagePath))
+        using (var reader = new StreamReader(archive.Entries.Single(entry => entry.FullName == "README.md").Open()))
+        {
+            readme = reader.ReadToEnd();
+        }
+
+        var lines = readme.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
+        var marker = Array.IndexOf(lines, "<!-- consumer-setup -->");
+        marker.Should().BeGreaterThanOrEqualTo(0, "the README marks its consumer setup");
+        lines[marker + 1].Should().Be("```xml");
+        var project = string.Join('\n', lines.Skip(marker + 2).TakeWhile(line => line != "```"));
+        project.Should().Contain("Atya.Governance.CodeQuality").And.Contain("<latest-stable>");
+        project = project.Replace("<latest-stable>", PackedPackageFixture.Version, StringComparison.Ordinal);
+
+        var directory = Path.Combine(Path.GetTempPath(), "atya-codequality-readme-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(directory, "Fixture.csproj"), project, Ct);
+            await File.WriteAllTextAsync(Path.Combine(directory, "Code.cs"), "using System;\n\nnamespace Fixture;\n\npublic static class Bad\n{\n    public static Int32 Value() => 1;\n}\n", Ct);
+            await File.WriteAllTextAsync(
+                Path.Combine(directory, "nuget.config"),
+                $"""
+                <?xml version="1.0" encoding="utf-8"?>
+                <configuration>
+                  <packageSources>
+                    <clear />
+                    <add key="fixture" value="{fixture.FeedDirectory}" />
+                    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+                  </packageSources>
+                </configuration>
+                """,
+                Ct);
+
+            var build = await Dotnet.RunAsync(directory, fixture.PackagesDirectory, "build", "--configuration", "Release", "--nologo");
+
+            build.ExitCode.Should().Be(0, build.Output);
+            build.Output.Should().Contain("warning SA1121", "the setup shown in the README must switch the shared StyleCop policy on");
+            build.Output.Should().NotContain("AD0001");
+        }
+        finally
+        {
+            try
+            {
+                Directory.Delete(directory, recursive: true);
+            }
+            catch (IOException)
+            {
+                // A locked temp file must not fail the run.
+            }
+        }
+    }
+
     private async Task<(int ExitCode, string Output, string ProjectText, List<(string RuleId, string Level)> Results)> BuildConsumerAsync(Consumer kind)
     {
         var directory = Path.Combine(Path.GetTempPath(), "atya-codequality-consumer-" + Guid.NewGuid().ToString("N"));

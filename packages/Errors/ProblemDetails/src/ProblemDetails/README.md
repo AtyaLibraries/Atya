@@ -8,7 +8,7 @@ It is intended for API boundaries where production services need consistent
 HTTP status codes, stable problem type identifiers, trace/correlation metadata,
 and safe handling of unexpected exceptions.
 
-## Install
+## Installation
 
 ```bash
 dotnet add package Atya.Errors.ProblemDetails
@@ -27,8 +27,10 @@ dotnet add package Atya.Errors.ProblemDetails
 Register the services and add the exception handler middleware early in the
 pipeline.
 
+<!-- compile -->
 ```csharp
 using Atya.Errors.ProblemDetails.Extensions;
+using Microsoft.AspNetCore.Builder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -301,8 +303,7 @@ names are treated as compatibility contracts.
 
 ## Support
 
-Report issues through the repository at
-https://github.com/AtyaLibraries/ProblemDetails. Include the package version,
+Report issues in the [Atya repository](https://github.com/AtyaLibraries/Atya/issues). Include the package version,
 target framework, ASP.NET Core version, and a minimal reproduction whenever
 possible.
 
@@ -320,3 +321,20 @@ possible.
   consumer code need new arms.
 - Mapped status codes outside 400-599 fail startup unless `AllowNonErrorStatusCodes` is set; mapping outcomes can change
   for apps that depended on registration order.
+
+## Error Codes
+
+The `errorCode` member of a response is not defined by this package. It is copied from the thrown `AtyaException.ErrorCode` (the defaults live in `Atya.Errors.Exceptions`, for example `resource.not_found`) or from the `Code` of a failed `Result`'s error, and only when `IncludeErrorCode` is `true`. Codes you define yourself should follow `atya.{area}.{name}.{error}`. For responses with a status from 500 through 599 the code is omitted by default (see "Result details and 5xx security"), so a client must not depend on an error code being present on a 5xx.
+
+## Why These Dependencies
+
+- `Microsoft.AspNetCore.App` (framework reference) provides `ProblemDetails`, the exception handler middleware and the endpoint types the package plugs into.
+- `Atya.Errors.Exceptions` is the exception taxonomy whose types the default mappings translate into statuses.
+- `Atya.Foundation.Results` supplies the `Result` and `Error` values mapped by `IResultToProblemDetailsMapper`.
+- `Atya.Foundation.Guards` validates public entry points and configuration.
+
+## Links
+
+- [NuGet package](https://www.nuget.org/packages/Atya.Errors.ProblemDetails)
+- [Source repository](https://github.com/AtyaLibraries/Atya/tree/main/packages/Errors/ProblemDetails)
+- [Atya Libraries](https://github.com/AtyaLibraries)

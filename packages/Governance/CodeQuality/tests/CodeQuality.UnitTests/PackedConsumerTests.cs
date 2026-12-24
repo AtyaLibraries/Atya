@@ -1,3 +1,7 @@
+// <copyright file="PackedConsumerTests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
+
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Text.Json;
@@ -12,42 +16,45 @@ public sealed class PackedPackageFixture : IAsyncLifetime
 {
     public const string Version = "0.0.1-fixture";
 
-    private string _root = string.Empty;
+    private string root = string.Empty;
 
-    public string FeedDirectory => Path.Combine(_root, "feed");
+    public string FeedDirectory => Path.Combine(this.root, "feed");
 
-    public string PackagesDirectory => Path.Combine(_root, "packages");
+    public string PackagesDirectory => Path.Combine(this.root, "packages");
 
-    public string PackagePath => Path.Combine(FeedDirectory, $"Atya.Governance.CodeQuality.{Version}.nupkg");
+    public string PackagePath => Path.Combine(this.FeedDirectory, $"Atya.Governance.CodeQuality.{Version}.nupkg");
+
+    /// <summary>Gets the root of the repository this test run belongs to.</summary>
+    public string RepositoryRoot => FindRepositoryRoot();
 
     public async ValueTask InitializeAsync()
     {
-        _root = Path.Combine(Path.GetTempPath(), "atya-codequality-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(FeedDirectory);
-        Directory.CreateDirectory(PackagesDirectory);
+        this.root = Path.Combine(Path.GetTempPath(), "atya-codequality-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(this.FeedDirectory);
+        Directory.CreateDirectory(this.PackagesDirectory);
 
         var project = Path.Combine(FindRepositoryRoot(), "packages", "Governance", "CodeQuality", "src", "CodeQuality", "CodeQuality.csproj");
         var result = await Dotnet.RunAsync(
-            _root,
-            PackagesDirectory,
+            this.root,
+            this.PackagesDirectory,
             "pack",
             project,
             "--configuration",
             "Release",
             "--output",
-            FeedDirectory,
+            this.FeedDirectory,
             $"-p:PackageVersion={Version}",
             "--nologo");
 
         result.ExitCode.Should().Be(0, result.Output);
-        File.Exists(PackagePath).Should().BeTrue(result.Output);
+        File.Exists(this.PackagePath).Should().BeTrue(result.Output);
     }
 
     public ValueTask DisposeAsync()
     {
         try
         {
-            Directory.Delete(_root, recursive: true);
+            Directory.Delete(this.root, recursive: true);
         }
         catch (IOException)
         {
@@ -71,53 +78,8 @@ public sealed class PackedPackageFixture : IAsyncLifetime
     }
 }
 
-internal static class Dotnet
-{
-    public static async Task<(int ExitCode, string Output)> RunAsync(string workingDirectory, string packagesDirectory, params string[] arguments)
-    {
-        var info = new ProcessStartInfo("dotnet")
-        {
-            WorkingDirectory = workingDirectory,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        };
-        foreach (var argument in arguments)
-        {
-            info.ArgumentList.Add(argument);
-        }
-
-        // A private package cache keeps the fixture package out of the machine cache; a private home keeps first-run noise out.
-        info.Environment["NUGET_PACKAGES"] = packagesDirectory;
-        info.Environment["DOTNET_NOLOGO"] = "1";
-        info.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
-        info.Environment["MSBUILDDISABLENODEREUSE"] = "1";
-
-        using var process = Process.Start(info)!;
-        var output = process.StandardOutput.ReadToEndAsync();
-        var error = process.StandardError.ReadToEndAsync();
-        await process.WaitForExitAsync();
-        return (process.ExitCode, await output + await error);
-    }
-}
-
 public sealed class PackedConsumerTests(PackedPackageFixture fixture) : IClassFixture<PackedPackageFixture>
 {
-    private const string ConsumerProject = """
-        <Project Sdk="Microsoft.NET.Sdk">
-          <PropertyGroup>
-            <TargetFramework>net10.0</TargetFramework>
-            <LangVersion>14</LangVersion>
-            <Nullable>enable</Nullable>
-            <ImplicitUsings>disable</ImplicitUsings>
-            <RestoreSources>{FEED}</RestoreSources>
-            <NuGetAudit>false</NuGetAudit>
-          </PropertyGroup>
-          <ItemGroup>
-            <PackageReference Include="Atya.Governance.CodeQuality" Version="{VERSION}" PrivateAssets="all" />
-          </ItemGroup>
-        </Project>
-        """;
-
     // C# 14 syntax that analyzers built for older language versions can crash on (AD0001): extension members, the field keyword and
     // null-conditional assignment. It also carries one StyleCop violation (SA1121) and one un-configured await (CA2007).
     private const string ConsumerCode = """
@@ -158,64 +120,143 @@ public sealed class PackedConsumerTests(PackedPackageFixture fixture) : IClassFi
         }
         """;
 
+    public enum Consumer
+    {
+        /// <summary>A direct PackageReference with PrivateAssets=all.</summary>
+        Direct,
+
+        /// <summary>The package injected by Atya.Build.Sdk (the SDK's pin is overridden to the packed fixture version).</summary>
+        ThroughBuildSdk,
+
+        /// <summary>A consumer that already references StyleCop.Analyzers itself.</summary>
+        WithOwnStyleCop,
+    }
+
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     [Fact]
-    public async Task ThePackedAnalyzer_ShipsEveryAssetTheConsumerNeeds()
+    public void ThePackedNupkg_IsContentOnly_AndDeclaresStyleCopAsARealDependency()
     {
         using var archive = ZipFile.OpenRead(fixture.PackagePath);
-        var entries = archive.Entries.Select(entry => entry.FullName).ToList();
+        var names = archive.Entries.Where(entry => entry.Name.Length > 0).Select(entry => entry.FullName).ToList();
 
-        entries.Should().Contain(
+        names.Should().Contain(
         [
-            "analyzers/dotnet/cs/StyleCop.Analyzers.dll",
             "buildTransitive/Atya.Governance.CodeQuality.props",
             "buildTransitive/Atya.Governance.CodeQuality.globalconfig",
             "buildTransitive/stylecop.json",
             "README.md",
         ]);
-        await Task.CompletedTask;
+        names.Where(name => name.EndsWith(".dll", StringComparison.OrdinalIgnoreCase) || name.StartsWith("analyzers/", StringComparison.Ordinal))
+            .Should().BeEmpty("the central publisher's content-only policy forbids binaries; StyleCop arrives through the dependency");
+        names.Where(name => Path.GetExtension(name) is ".zip" or ".nupkg" or ".snupkg" or ".gz" or ".tgz" or ".tar" or ".7z").Should().BeEmpty("no nested archive");
+
+        var nuspec = archive.Entries.Single(entry => entry.FullName == "Atya.Governance.CodeQuality.nuspec");
+        using var reader = new StreamReader(nuspec.Open());
+        var text = reader.ReadToEnd();
+        text.Should().Contain("<dependency id=\"StyleCop.Analyzers\"");
+        text.Should().NotContain("exclude=", "no asset of the dependency may be excluded from the consumer, analyzers least of all");
     }
 
-    [Fact]
-    public async Task ACSharp14Consumer_BuildsWithoutAD0001_AndWithoutAnyNoWarn()
+    [Theory]
+    [InlineData(Consumer.Direct)]
+    [InlineData(Consumer.ThroughBuildSdk)]
+    [InlineData(Consumer.WithOwnStyleCop)]
+    public async Task EveryConsumerKind_BuildsAC14Project_WithoutAD0001OrNoWarn_AndLoadsTheAnalyzersOnce(Consumer kind)
     {
-        var diagnostics = await BuildConsumerAsync();
+        var result = await this.BuildConsumerAsync(kind);
 
-        diagnostics.BuildExitCode.Should().Be(0, diagnostics.Output);
-        diagnostics.Results.Select(result => result.RuleId).Should().NotContain("AD0001", "an analyzer crash is a defect, never something to suppress");
-        diagnostics.ProjectText.Should().NotContain("NoWarn");
+        result.ExitCode.Should().Be(0, result.Output);
+        result.Results.Select(item => item.RuleId).Should().NotContain("AD0001", "an analyzer crash is a defect, never something to suppress");
+        result.ProjectText.Should().NotContain("NoWarn");
+        result.Results.Count(item => item.RuleId == "SA1121").Should().Be(1, "the analyzer assembly must load once: a duplicate load reports every diagnostic twice");
     }
 
-    [Fact]
-    public async Task TheBuildTransitiveConfig_IsImported_AndSetsTheDocumentedSeverities()
+    [Theory]
+    [InlineData(Consumer.Direct)]
+    [InlineData(Consumer.ThroughBuildSdk)]
+    [InlineData(Consumer.WithOwnStyleCop)]
+    public async Task EveryConsumerKind_GetsTheConfiguredSeverities(Consumer kind)
     {
-        var diagnostics = await BuildConsumerAsync();
-        var levels = diagnostics.Results.GroupBy(result => result.RuleId).ToDictionary(group => group.Key, group => group.First().Level);
+        var result = await this.BuildConsumerAsync(kind);
+        var levels = result.Results.GroupBy(item => item.RuleId).ToDictionary(group => group.Key, group => group.First().Level);
 
         levels.Should().ContainKey("SA1121").WhoseValue.Should().Be("warning", "a violated StyleCop rule configured as warning");
-        levels.Should().ContainKey("CA2007").WhoseValue.Should().Be("note", "ATYA-025: CA2007 is a suggestion, never a warning or an error");
+        levels.Should().ContainKey("CA2007").WhoseValue.Should().Be("note", "CA2007 is a suggestion, never a warning or an error");
+        result.Results.Where(item => item.Level == "error").Should().BeEmpty("the package must not break a consumer's build");
     }
 
-    [Fact]
-    public async Task NoPackageRule_IsAnError()
-    {
-        var diagnostics = await BuildConsumerAsync();
-
-        diagnostics.Results.Where(result => result.Level == "error").Should().BeEmpty("the package must not break a consumer's build");
-    }
-
-    private async Task<(int BuildExitCode, string Output, string ProjectText, List<(string RuleId, string Level)> Results)> BuildConsumerAsync()
+    private async Task<(int ExitCode, string Output, string ProjectText, List<(string RuleId, string Level)> Results)> BuildConsumerAsync(Consumer kind)
     {
         var directory = Path.Combine(Path.GetTempPath(), "atya-codequality-consumer-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         try
         {
-            var projectText = ConsumerProject.Replace("{FEED}", fixture.FeedDirectory, StringComparison.Ordinal).Replace("{VERSION}", PackedPackageFixture.Version, StringComparison.Ordinal);
+            var styleCopVersion = this.ReadStyleCopVersion();
+            var repositoryRoot = fixture.RepositoryRoot;
+            var projectText = kind switch
+            {
+                Consumer.ThroughBuildSdk => $$"""
+                    <Project Sdk="Atya.Build.Sdk">
+                      <PropertyGroup>
+                        <TargetFramework>net10.0</TargetFramework>
+                        <LangVersion>14</LangVersion>
+                        <Nullable>enable</Nullable>
+                        <ImplicitUsings>disable</ImplicitUsings>
+                        <IsPackable>true</IsPackable>
+                        <PackageId>Atya.Fixture.Consumer</PackageId>
+                        <AssemblyName>Atya.Fixture.Consumer</AssemblyName>
+                        <RootNamespace>Atya.Fixture.Consumer</RootNamespace>
+                        <NuGetAudit>false</NuGetAudit>
+                      </PropertyGroup>
+                      <ItemGroup>
+                        <PackageVersion Update="Atya.Governance.CodeQuality" Version="{{PackedPackageFixture.Version}}" />
+                      </ItemGroup>
+                    </Project>
+                    """,
+                _ => $$"""
+                    <Project Sdk="Microsoft.NET.Sdk">
+                      <PropertyGroup>
+                        <TargetFramework>net10.0</TargetFramework>
+                        <LangVersion>14</LangVersion>
+                        <Nullable>enable</Nullable>
+                        <ImplicitUsings>disable</ImplicitUsings>
+                        <NuGetAudit>false</NuGetAudit>
+                      </PropertyGroup>
+                      <ItemGroup>
+                        <PackageReference Include="Atya.Governance.CodeQuality" Version="{{PackedPackageFixture.Version}}" PrivateAssets="all" />
+                    {{(kind == Consumer.WithOwnStyleCop ? $"    <PackageReference Include=\"StyleCop.Analyzers\" Version=\"{styleCopVersion}\" PrivateAssets=\"all\" />" : string.Empty)}}
+                      </ItemGroup>
+                    </Project>
+                    """,
+            };
+
             await File.WriteAllTextAsync(Path.Combine(directory, "Fixture.csproj"), projectText, Ct);
             await File.WriteAllTextAsync(Path.Combine(directory, "Code.cs"), ConsumerCode, Ct);
+            await File.WriteAllTextAsync(
+                Path.Combine(directory, "nuget.config"),
+                $"""
+                <?xml version="1.0" encoding="utf-8"?>
+                <configuration>
+                  <packageSources>
+                    <clear />
+                    <add key="fixture" value="{fixture.FeedDirectory}" />
+                    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+                  </packageSources>
+                </configuration>
+                """,
+                Ct);
 
-            var build = await Dotnet.RunAsync(directory, fixture.PackagesDirectory, "build", "--configuration", "Release", "-p:ErrorLog=out.sarif", "--nologo");
+            if (kind == Consumer.ThroughBuildSdk)
+            {
+                // The SDK version is the one the repository itself builds with.
+                var sdkVersion = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(repositoryRoot, "global.json"), Ct))
+                    .RootElement.GetProperty("msbuild-sdks").GetProperty("Atya.Build.Sdk").GetString();
+                await File.WriteAllTextAsync(Path.Combine(directory, "global.json"), $$"""{ "msbuild-sdks": { "Atya.Build.Sdk": "{{sdkVersion}}" } }""", Ct);
+                await File.WriteAllTextAsync(Path.Combine(directory, "Directory.Packages.props"), "<Project><PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally></PropertyGroup></Project>", Ct);
+            }
+
+            var build = await Dotnet.RunAsync(directory, fixture.PackagesDirectory, "build", "--configuration", "Release", "-p:ErrorLog=out.sarif", "-p:TreatWarningsAsErrors=false", "--nologo");
             var sarif = Path.Combine(directory, "out.sarif");
             var results = new List<(string RuleId, string Level)>();
             if (File.Exists(sarif))
@@ -243,5 +284,43 @@ public sealed class PackedConsumerTests(PackedPackageFixture fixture) : IClassFi
                 // A locked temp file must not fail the run.
             }
         }
+    }
+
+    private string ReadStyleCopVersion()
+    {
+        using var archive = ZipFile.OpenRead(fixture.PackagePath);
+        var nuspec = archive.Entries.Single(entry => entry.FullName == "Atya.Governance.CodeQuality.nuspec");
+        using var reader = new StreamReader(nuspec.Open());
+        var match = System.Text.RegularExpressions.Regex.Match(reader.ReadToEnd(), "<dependency id=\"StyleCop.Analyzers\" version=\"([^\"]+)\"");
+        return match.Success ? match.Groups[1].Value : throw new InvalidOperationException("The nuspec declares no StyleCop.Analyzers dependency.");
+    }
+}
+
+internal static class Dotnet
+{
+    public static async Task<(int ExitCode, string Output)> RunAsync(string workingDirectory, string packagesDirectory, params string[] arguments)
+    {
+        var info = new ProcessStartInfo("dotnet")
+        {
+            WorkingDirectory = workingDirectory,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+        foreach (var argument in arguments)
+        {
+            info.ArgumentList.Add(argument);
+        }
+
+        // A private package cache keeps the fixture package out of the machine cache; a private home keeps first-run noise out.
+        info.Environment["NUGET_PACKAGES"] = packagesDirectory;
+        info.Environment["DOTNET_NOLOGO"] = "1";
+        info.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
+        info.Environment["MSBUILDDISABLENODEREUSE"] = "1";
+
+        using var process = Process.Start(info)!;
+        var output = process.StandardOutput.ReadToEndAsync();
+        var error = process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync();
+        return (process.ExitCode, await output + await error);
     }
 }

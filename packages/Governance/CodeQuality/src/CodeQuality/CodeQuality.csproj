@@ -1,4 +1,4 @@
-﻿<Project Sdk="Atya.Build.Sdk">
+<Project Sdk="Atya.Build.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
@@ -19,7 +19,6 @@
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <IncludeSymbols>false</IncludeSymbols>
-    <NoWarn>$(NoWarn);NU5128</NoWarn>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
     <MinVerTagPrefix>Atya.Governance.CodeQuality/v</MinVerTagPrefix>
@@ -34,11 +33,17 @@
     <None Include="buildTransitive/stylecop.json" Pack="true" PackagePath="buildTransitive/" />
     <AdditionalFiles Include="buildTransitive/stylecop.json" Visible="false" />
     <None Include="CODING_STYLE.md" Pack="true" PackagePath="docs/" />
-    <None Include="$(PkgStyleCop_Analyzers)\analyzers\dotnet\cs\*.dll" Pack="true" PackagePath="analyzers/dotnet/cs/" />
+    <!-- NuGet's empty-folder placeholder: the dependency group targets netstandard2.0, and this tells pack that no assembly is intended (no NoWarn). -->
+    <None Include="empty/_._" Pack="true" PackagePath="lib/netstandard2.0/" />
   </ItemGroup>
 
-  <ItemGroup Label="Build assets">
-    <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" GeneratePathProperty="true" />
+  <!--
+    StyleCop.Analyzers is a real package dependency, not a bundled copy: the packed nupkg contains no binary (the central publisher's
+    content-only policy), and the analyzers reach the consumer through this dependency. PrivateAssets="none" is what lets the analyzer and
+    build assets of the dependency flow to the consumer; the default would keep them private to this project.
+  -->
+  <ItemGroup Label="Analyzer dependency">
+    <PackageReference Include="StyleCop.Analyzers" PrivateAssets="none" IncludeAssets="runtime;build;native;contentfiles;analyzers;buildtransitive" />
   </ItemGroup>
 
 </Project>

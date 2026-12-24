@@ -1,3 +1,7 @@
+// <copyright file="PackageContentTests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
+
 using Atya.Governance.CodeQuality;
 
 namespace Atya.Governance.CodeQuality.UnitTests;

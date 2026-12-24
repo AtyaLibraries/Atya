@@ -31,6 +31,7 @@ public class MetricsRecordingBenchmarks : IDisposable
     private static readonly TimeSpan Elapsed = TimeSpan.FromMilliseconds(12.75);
 
     private Meter? _meter;
+    private MeterListener? _listener;
     private Counter<long> _counter = null!;
     private Histogram<double> _histogram = null!;
     private string _operationName = null!;
@@ -49,10 +50,34 @@ public class MetricsRecordingBenchmarks : IDisposable
         this._tags =
         [
             MetricTags.Operation(this._operationName),
-            MetricTags.TenantId("tenant-001"),
+            MetricTags.Status("ok"),
             MetricTags.EntityType("Order"),
         ];
+
+        // A listener makes the instruments record, as they do in a host that exports metrics.
+        if (this.Listening)
+        {
+            this._listener = new MeterListener
+            {
+                InstrumentPublished = (instrument, listener) =>
+                {
+                    if (ReferenceEquals(instrument.Meter, this._meter))
+                    {
+                        listener.EnableMeasurementEvents(instrument);
+                    }
+                },
+            };
+            this._listener.SetMeasurementEventCallback<long>(static (_, _, _, _) => { });
+            this._listener.SetMeasurementEventCallback<double>(static (_, _, _, _) => { });
+            this._listener.Start();
+        }
     }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a measurement listener is attached.
+    /// </summary>
+    [Params(false, true)]
+    public bool Listening { get; set; }
 
     /// <summary>
     /// Disposes benchmark instruments.
@@ -68,6 +93,8 @@ public class MetricsRecordingBenchmarks : IDisposable
     /// </summary>
     public void Dispose()
     {
+        this._listener?.Dispose();
+        this._listener = null;
         this._meter?.Dispose();
         this._meter = null;
         GC.SuppressFinalize(this);
@@ -98,6 +125,33 @@ public class MetricsRecordingBenchmarks : IDisposable
     public void CounterIncrementSuccess()
     {
         this._counter.IncrementSuccess(this._tags);
+    }
+
+    /// <summary>
+    /// Records a successful outcome with two tags written at the call site, the common shape of a real call.
+    /// </summary>
+    [Benchmark]
+    public void CounterIncrementSuccessInlineTags()
+    {
+        this._counter.IncrementSuccess(MetricTags.Operation(this._operationName), MetricTags.Status("ok"));
+    }
+
+    /// <summary>
+    /// Records a failure with two tags written at the call site.
+    /// </summary>
+    [Benchmark]
+    public void CounterIncrementFailureInlineTags()
+    {
+        this._counter.IncrementFailure(MetricTags.Operation(this._operationName), MetricTags.ErrorType("timeout"));
+    }
+
+    /// <summary>
+    /// Records a duration with two tags written at the call site.
+    /// </summary>
+    [Benchmark]
+    public void HistogramRecordDurationInlineTags()
+    {
+        this._histogram.RecordDuration(Elapsed, MetricTags.Operation(this._operationName), MetricTags.Status("ok"));
     }
 
     /// <summary>

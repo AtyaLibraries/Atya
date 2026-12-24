@@ -66,8 +66,16 @@ Use `MetricTags` and `MetricTagValues` to keep tag names and outcome values stab
 ```csharp
 counter.IncrementFailure(
     MetricTags.Operation("ProcessOrder"),
-    MetricTags.TenantId("tenant-001"));
+    MetricTags.ErrorType("timeout"));
 ```
+
+## Dimensions must be bounded
+
+A metric dimension multiplies the number of time series. Use only dimensions with a small, closed set of values (`operation`, `outcome`, `status`, `error.type`, `dependency.system`, `message.type`, `entity.type`). **Do not put `tenant.id`, `user.id` or `entity.id` on a metric**: they are unbounded, and they belong on spans and logs. `MetricTags.TenantId`, `UserId` and `EntityId` still exist for compatibility and are documented as unsafe for metrics; the full classification and the CI lint are in `docs/TELEMETRY-POLICY.md` in the repository. A later release will deprecate them.
+
+## Allocation-free recording
+
+The recording helpers (`Increment`, `IncrementBy`, `IncrementSuccess`, `IncrementFailure`, `RecordDuration`) bind to `params ReadOnlySpan` overloads when you list the tags at the call site, so the call allocates nothing, including the outcome tag of `IncrementSuccess` and `IncrementFailure`. When you already hold a `System.Diagnostics.TagList`, pass it with `in`; it is copied, never modified. The `params` array overloads remain for compatibility. Unit tests assert zero allocation per call, and the benchmark project measures it.
 
 ## Validation
 

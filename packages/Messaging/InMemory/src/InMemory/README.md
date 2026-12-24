@@ -17,9 +17,25 @@ The bus stores accepted envelopes in memory and delivers them to subscribed cons
 
 - `InMemoryMessageBus<TMessage>` implements publishing and consumer registration.
 - `DelegateMessageConsumer<TMessage>` adapts a delegate to the consumer contract.
-- Published envelopes are retained for assertions.
+- The newest accepted envelopes are retained for assertions, bounded by `HistoryLimit` (default 10,000).
 - Subscriptions can be removed through `IMessageSubscription`.
 - No broker, hosting, serializer, or dependency injection dependency.
+
+## Semantics
+
+This transport is for tests, local development, and contract validation. It is not durable and not a broker: nothing survives the process, and there is no retry, redelivery, or back-pressure.
+
+- **Acceptance.** `PublishAsync` throws `OperationCanceledException` before accepting if the token is already cancelled. An accepted message is appended to the history and a snapshot of the current consumers is taken; both happen before any consumer runs.
+- **Delivery.** The consumers in the snapshot are invoked one at a time, in registration order, on the publisher's own call: `PublishAsync` completes after the last consumer returns. Cancellation is checked before each consumer.
+- **Failures.** If a consumer throws, the exception propagates to the publisher and the consumers after it are not invoked for that message. The message stays in the history, because it was already accepted.
+- **Subscriptions** added or removed while a message is being delivered affect the next publish only.
+- **Concurrency.** Publishes from different threads are safe but are not serialised: their deliveries may interleave, and no cross-publisher order is promised. Within one publish the order is as above.
+- **Re-entrancy.** A consumer may publish to the same bus; the nested publish is delivered depth-first inside the outer call, so awaiting it does not deadlock.
+- **History.** `PublishedMessages` is a bounded window of the newest `HistoryLimit` accepted messages, oldest first, so a long-lived host never grows it without limit. Pass a different limit to the constructor, and call `Clear()` to drop the retained history (subscriptions are kept).
+
+```csharp
+var bus = new InMemoryMessageBus<string>(historyLimit: 500);
+```
 
 ## Installation
 

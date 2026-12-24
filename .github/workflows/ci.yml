@@ -154,6 +154,24 @@ jobs:
         shell: pwsh
         run: ./eng/Test-DependencyMatrix.ps1
 
+  telemetry-policy:
+    name: telemetry policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      # docs/TELEMETRY-POLICY.md: identity at the resource layer, no unbounded metric dimensions.
+      - name: Telemetry policy self-test (seeded violations must fail)
+        shell: pwsh
+        run: ./eng/Test-TelemetryPolicy.SelfTest.ps1
+
+      - name: Telemetry policy
+        shell: pwsh
+        run: ./eng/Test-TelemetryPolicy.ps1
+
   solution-filters:
     name: solution filters
     runs-on: ubuntu-latest

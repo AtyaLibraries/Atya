@@ -1,0 +1,64 @@
+{
+  "note": "Rule inputs and the accepted baseline for eng/Test-TelemetryPolicy.ps1. Policy text: docs/TELEMETRY-POLICY.md.",
+  "forbiddenMetricDimensions": [
+    "user.id",
+    "enduser.id",
+    "user.email",
+    "tenant.id",
+    "entity.id",
+    "session.id",
+    "request.id",
+    "correlation.id",
+    "trace.id",
+    "span.id",
+    "client.address",
+    "url.full",
+    "db.query.text",
+    "db.statement",
+    "exception.message"
+  ],
+  "resourceAttributePrefixes": [
+    "service.",
+    "deployment.",
+    "host.",
+    "telemetry.sdk.",
+    "cloud.",
+    "k8s.",
+    "process.runtime"
+  ],
+  "resourceLayerFiles": [
+    "Diagnostics/OpenTelemetry/src/OpenTelemetry/Internal/ResourceBuilderFactory.cs"
+  ],
+  "knownViolations": [
+    {
+      "rule": "M1",
+      "file": "Diagnostics/Metrics/src/Metrics/Tags/MetricTagNames.cs",
+      "literal": "tenant.id",
+      "reason": "Public MetricTags helper for an unbounded dimension. Tracked by ATYA-070 (Metrics cardinality defaults); until then the helper stays for compatibility and the policy forbids using it on metrics."
+    },
+    {
+      "rule": "M1",
+      "file": "Diagnostics/Metrics/src/Metrics/Tags/MetricTagNames.cs",
+      "literal": "user.id",
+      "reason": "Public MetricTags helper for an unbounded dimension. Tracked by ATYA-070 (Metrics cardinality defaults); until then the helper stays for compatibility and the policy forbids using it on metrics."
+    },
+    {
+      "rule": "M1",
+      "file": "Diagnostics/Metrics/src/Metrics/Tags/MetricTagNames.cs",
+      "literal": "entity.id",
+      "reason": "Public MetricTags helper for an unbounded dimension. Tracked by ATYA-070 (Metrics cardinality defaults); until then the helper stays for compatibility and the policy forbids using it on metrics."
+    },
+    {
+      "rule": "R1",
+      "file": "Diagnostics/Tracing/src/Tracing/Tags/TracingTagNames.cs",
+      "literal": "service.name",
+      "reason": "Opt-in compatibility surface (TracingOptions.ServiceName/ServiceVersion). Diagnostics.Observation and Diagnostics.OpenTelemetry never set it (rule I1); remove it in the next Diagnostics.Tracing major."
+    },
+    {
+      "rule": "R1",
+      "file": "Diagnostics/Tracing/src/Tracing/Tags/TracingTagNames.cs",
+      "literal": "service.version",
+      "reason": "Opt-in compatibility surface (TracingOptions.ServiceName/ServiceVersion). Diagnostics.Observation and Diagnostics.OpenTelemetry never set it (rule I1); remove it in the next Diagnostics.Tracing major."
+    }
+  ]
+}

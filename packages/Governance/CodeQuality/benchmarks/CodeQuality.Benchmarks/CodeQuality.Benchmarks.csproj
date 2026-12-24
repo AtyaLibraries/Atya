@@ -1,4 +1,4 @@
-﻿<Project Sdk="Atya.Build.Sdk">
+<Project Sdk="Atya.Build.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -12,12 +12,6 @@
 
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\src\CodeQuality\CodeQuality.csproj">
-      <AdditionalProperties>Configuration=Release</AdditionalProperties>
-    </ProjectReference>
   </ItemGroup>
 
 </Project>

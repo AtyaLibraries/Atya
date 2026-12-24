@@ -16,7 +16,7 @@
       ]
     },
     "tooling": {
-      "description": "A .NET tool or an analyzer: no dependencies reach a consumer.",
+      "description": "A .NET tool or an analyzer: no framework reference reaches a consumer. An analyzer package may depend on the analyzer package it forwards (Atya.Governance.CodeQuality depends on StyleCop.Analyzers), floor-only and pinned centrally like every dependency.",
       "frameworkReferences": []
     },
     "content": {
@@ -55,4 +55,4 @@
     "Atya.Web.HealthChecks": "aspnetcore-server",
     "Atya.Web.Middleware": "aspnetcore-server"
   }
-}
+}

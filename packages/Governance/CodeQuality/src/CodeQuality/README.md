@@ -16,8 +16,7 @@ The package is intentionally explicit: it enables the analyzer rules documented 
   - Shared analyzer severities, naming rules, and code-style policy.
 - `buildTransitive/stylecop.json`
   - StyleCop-specific behavior, such as using placement and ordering behavior.
-- `analyzers/dotnet/cs/*.dll`
-  - Repacked StyleCop analyzer assemblies.
+- A dependency on `StyleCop.Analyzers` (no assembly is bundled: the package is content only, as the central publisher requires). Its analyzer and build assets flow to the consumer.
 - `docs/CODING_STYLE.md`
   - Shared coding-style documentation.
 
@@ -37,11 +36,16 @@ Use the shared repository `.editorconfig` alongside this package for formatting/
 
 `Atya.Governance.CodeQuality` is **the Atya style and analyzer severity baseline**, delivered as a packed analyzer product. It is not a general policy engine.
 
-- **In scope:** the StyleCop analyzers (bundled in the package, so consumers need no `StyleCop.Analyzers` reference), a small set of selected `.NET` analyzer severities (CA and IDE rules), `stylecop.json`, and the global analyzer config that applies them.
+- **In scope:** the StyleCop analyzers (a package dependency whose analyzer assets flow to the consumer, so consumers need no `StyleCop.Analyzers` reference; one that already has one gets a single copy at the higher version), a small set of selected `.NET` analyzer severities (CA and IDE rules), `stylecop.json`, and the global analyzer config that applies them.
 - **Out of scope:** formatting (`dotnet format` and `.editorconfig` own it), security and dependency policy (the dependency matrix, NuGet audit and CodeQL own them), and anything that needs a custom analyzer. A rule that cannot be expressed as a severity belongs in a different package.
 - **Severity ladder:** a rule is added as `suggestion`, promoted to `warning` once the fleet is clean, and an `error` only through a consumer's own `.editorconfig` or `TreatWarningsAsErrors`. The package never sets a rule to `error`, and a new rule never ships as `warning` before its suggestion phase, so adopting a release can never break a consumer's build. Repository `.editorconfig` files win over the package (`global_level = 50`).
 - **Async (ATYA-025):** `CA2007` (`ConfigureAwait`) ships as a `suggestion`. It targets library code; the analyzer skips console and web hosts by default, and a team that wants it enforced sets `dotnet_diagnostic.CA2007.severity = warning` in its own `.editorconfig`.
 - **Verified as packed:** the tests pack the nupkg and build a C# 14 consumer from it (extension members, `field`, null-conditional assignment) and assert that no `AD0001` analyzer crash appears, that the consumer's project has no `NoWarn`, that the shipped severities are the documented ones (a StyleCop rule as `warning`, `CA2007` as `note`), and that nothing is an error.
+
+## Versions
+
+- **1.2.1** is the first release with the `CA2007` suggestion, the packed-consumer fixtures and the charter, and the first in which `StyleCop.Analyzers` is a package dependency instead of bundled assemblies.
+- **1.2.0 was never published.** Its release was rejected by the central publisher (the package bundled the StyleCop assemblies, which a content-only package may not). The tag `Atya.Governance.CodeQuality/v1.2.0` exists in the repository and is never moved or reused; `1.1.0` is the previous published version and the API baseline.
 
 ## Policy scope
 
@@ -55,7 +59,7 @@ The package does not enforce StyleCop XML documentation/file-header rules by def
 
 ## Local development
 
-When testing the package from this repository with a `ProjectReference` or a direct `.props` import, remember that this is not the same as consuming the packed NuGet package. A project reference does not automatically expose the package's `analyzers/dotnet/cs` assets.
+When testing the package from this repository with a `ProjectReference` or a direct `.props` import, remember that this is not the same as consuming the packed NuGet package. A project reference does not carry the package's `StyleCop.Analyzers` dependency to the consumer.
 
 For local analyzer demos, either:
 

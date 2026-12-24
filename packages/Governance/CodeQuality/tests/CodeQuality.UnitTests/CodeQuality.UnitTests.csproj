@@ -1,8 +1,10 @@
-﻿<Project Sdk="Atya.Build.Sdk">
+<Project Sdk="Atya.Build.Sdk">
   <PropertyGroup>
   </PropertyGroup>
   <!-- Framework, analyzers, and default test packages are provided by Atya.Build.Sdk. -->
   <ItemGroup>
+    <!-- CodeQuality now depends on StyleCop.Analyzers, which a project reference would flow here; these projects are not analyzed by the policy under test. -->
+    <PackageReference Include="StyleCop.Analyzers" ExcludeAssets="all" PrivateAssets="all" />
     <ProjectReference Include="..\..\src\CodeQuality\CodeQuality.csproj" />
   </ItemGroup>
 </Project>

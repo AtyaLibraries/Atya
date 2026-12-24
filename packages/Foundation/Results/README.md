@@ -12,7 +12,7 @@ Result and Error primitives for expected, recoverable outcomes in Atya libraries
 
 `Atya.Foundation.Results` models expected failures as values. Use it for validation errors, not-found outcomes, conflicts, and upstream refusals where throwing exceptions would turn normal control flow into error handling.
 
-The package is intentionally small and dependency-free: `Error`, `ErrorKind`, `Result`, and `Result<T>`.
+The package is intentionally small and dependency-free: `Error`, `ErrorKind`, `Result`, and `Result<T>`, plus async combinators and the `Error` JSON converter.
 
 ## Installation
 
@@ -116,6 +116,38 @@ Result<string> formatted = loaded
         ? Result.Success(value.ToString(CultureInfo.InvariantCulture))
         : Result.Failure<string>("atya.foundation.results.invalid", "Value must be positive.", ErrorKind.Validation));
 ```
+
+### Async chains
+
+`Task<Result<T>>`, `ValueTask<Result<T>>`, `Task<Result>` and `ValueTask<Result>` have the same `Map`, `Bind` and `Match`, so an async chain reads like the synchronous one. The delegate flavour is in the name and nothing is overloaded, so a lambda never has two candidate overloads: `Map`, `Bind` and `Match` take synchronous delegates; `MapAsync`, `BindAsync` and `MatchAsync` take asynchronous ones. `Result` and `Result<T>` have `MapAsync`, `BindAsync` and `MatchAsync` as instance methods (`Task` delegates).
+
+```csharp
+Result<string> text = await ParseAsync("21")      // Task<Result<int>>
+    .BindAsync(n => DoubleAsync(n))               // no lambda type annotations needed
+    .BindAsync(n => DoubleAsync(n))
+    .MapAsync(async n => await FormatAsync(n))
+    .Map(s => s.ToUpperInvariant());              // a synchronous step in the same chain
+```
+
+Every await uses `ConfigureAwait(false)`. The combinators take no `CancellationToken`: capture the token in the delegate. A failure short-circuits: the delegate is not invoked and the error flows through unchanged. A null delegate throws `ArgumentNullException` immediately; a binder that returns `null` instead of a result throws `InvalidOperationException` through the returned task.
+
+### Serialization stance
+
+`Error` is a wire value. `Result` and `Result<T>` are not.
+
+- Serialize the success value, or an `Error`, and rebuild the result on the other side. `JsonSerializer` on a `Result` or `Result<T>` (and a read into one) now fails with a `NotSupportedException` that says so, instead of failing inside a throwing getter. A converter you register on `JsonSerializerOptions` still takes precedence.
+- `ErrorJsonConverter` (`Atya.Foundation.Results.Serialization`) is the normative converter for `Error`. It is opt-in: `options.Converters.Add(new ErrorJsonConverter())`. Without it, `Error` serializes exactly as before.
+
+The wire contract of `ErrorJsonConverter`:
+
+| Aspect | Contract |
+|---|---|
+| Shape | `{ "code", "message", "kind", "target", "details" }`; names are fixed lower camel case and ignore `PropertyNamingPolicy` |
+| `kind` | the `ErrorKind` member name as declared (for example `"NotFound"`) |
+| `target` | written verbatim (never renamed), omitted when null |
+| `details` | recursive, same shape, omitted when empty; depth is bounded by `JsonSerializerOptions.MaxDepth` on read and write |
+| Reading | tolerant: names match case-insensitively, unknown properties are skipped, a missing or null `target` is null, a missing or null `details` is empty, `kind` accepts a name (any case) or a defined number, and an unknown or undefined `kind` reads as `Failure` |
+| Strict | a missing, blank or non-string `code` or `message`, or a payload that is not an object, is a `JsonException` |
 
 ## Error Codes
 

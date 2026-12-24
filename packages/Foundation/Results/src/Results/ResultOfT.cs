@@ -1,9 +1,13 @@
+using System.Text.Json.Serialization;
+using Atya.Foundation.Results.Serialization;
+
 namespace Atya.Foundation.Results;
 
 /// <summary>
 /// Represents the outcome of an operation that either succeeds with a value or fails with an <see cref="Error"/>.
 /// </summary>
 /// <typeparam name="TValue">The success value type.</typeparam>
+[JsonConverter(typeof(NonWireResultConverterFactory))]
 public sealed record class Result<TValue>
 {
     private readonly Error? _error;
@@ -112,4 +116,52 @@ public sealed record class Result<TValue>
     /// </summary>
     /// <returns>An untyped result with the same state.</returns>
     public Result ToResult() => IsSuccess ? Result.Success() : Result.Failure(Error);
+
+    /// <summary>
+    /// Maps the success value with an asynchronous mapper. A failure short-circuits without invoking the mapper.
+    /// </summary>
+    /// <typeparam name="TNext">The mapped value type.</typeparam>
+    /// <param name="mapper">The asynchronous mapper.</param>
+    /// <returns>A task of the mapped result, or of the original failure.</returns>
+    public Task<Result<TNext>> MapAsync<TNext>(Func<TValue, Task<TNext>> mapper)
+    {
+        ArgumentNullException.ThrowIfNull(mapper);
+
+        return IsFailure ? Task.FromResult(Result.Failure<TNext>(Error)) : Core(mapper, Value);
+
+        static async Task<Result<TNext>> Core(Func<TValue, Task<TNext>> mapper, TValue value) =>
+            Result.Success(await mapper(value).ConfigureAwait(false));
+    }
+
+    /// <summary>
+    /// Binds the success value to an asynchronous binder. A failure short-circuits without invoking the binder.
+    /// </summary>
+    /// <typeparam name="TNext">The bound value type.</typeparam>
+    /// <param name="binder">The asynchronous binder.</param>
+    /// <returns>A task of the binder's result, or of the original failure.</returns>
+    /// <exception cref="InvalidOperationException">The binder returned a null result (through the returned task).</exception>
+    public Task<Result<TNext>> BindAsync<TNext>(Func<TValue, Task<Result<TNext>>> binder)
+    {
+        ArgumentNullException.ThrowIfNull(binder);
+
+        return IsFailure ? Task.FromResult(Result.Failure<TNext>(Error)) : Core(binder, Value);
+
+        static async Task<Result<TNext>> Core(Func<TValue, Task<Result<TNext>>> binder, TValue value) =>
+            await binder(value).ConfigureAwait(false) ?? throw new InvalidOperationException("A result binder must return a result.");
+    }
+
+    /// <summary>
+    /// Folds the result with asynchronous handlers.
+    /// </summary>
+    /// <typeparam name="TResult">The folded type.</typeparam>
+    /// <param name="onSuccess">Invoked with the value on success.</param>
+    /// <param name="onFailure">Invoked with the error on failure.</param>
+    /// <returns>A task of the handler's value.</returns>
+    public Task<TResult> MatchAsync<TResult>(Func<TValue, Task<TResult>> onSuccess, Func<Error, Task<TResult>> onFailure)
+    {
+        ArgumentNullException.ThrowIfNull(onSuccess);
+        ArgumentNullException.ThrowIfNull(onFailure);
+
+        return IsSuccess ? onSuccess(Value) : onFailure(Error);
+    }
 }

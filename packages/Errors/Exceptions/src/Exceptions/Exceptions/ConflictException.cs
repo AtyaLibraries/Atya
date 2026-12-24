@@ -14,7 +14,7 @@ public sealed class ConflictException : AtyaException
     /// </summary>
     public ConflictException(
         string message,
-        string? errorCode = "resource.conflict",
+        string? errorCode = ExceptionErrorCodes.Conflict,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -26,7 +26,7 @@ public sealed class ConflictException : AtyaException
     public ConflictException(
         string message,
         Exception innerException,
-        string? errorCode = "resource.conflict",
+        string? errorCode = ExceptionErrorCodes.Conflict,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

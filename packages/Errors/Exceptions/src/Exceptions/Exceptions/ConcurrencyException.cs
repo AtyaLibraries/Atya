@@ -14,7 +14,7 @@ public sealed class ConcurrencyException : AtyaException
     /// </summary>
     public ConcurrencyException(
         string message,
-        string? errorCode = "resource.concurrency_conflict",
+        string? errorCode = ExceptionErrorCodes.ConcurrencyConflict,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -26,7 +26,7 @@ public sealed class ConcurrencyException : AtyaException
     public ConcurrencyException(
         string message,
         Exception innerException,
-        string? errorCode = "resource.concurrency_conflict",
+        string? errorCode = ExceptionErrorCodes.ConcurrencyConflict,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

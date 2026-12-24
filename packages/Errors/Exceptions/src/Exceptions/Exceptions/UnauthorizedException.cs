@@ -14,7 +14,7 @@ public sealed class UnauthorizedException : AtyaException
     /// </summary>
     public UnauthorizedException(
         string message,
-        string? errorCode = "auth.unauthorized",
+        string? errorCode = ExceptionErrorCodes.Unauthorized,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -26,7 +26,7 @@ public sealed class UnauthorizedException : AtyaException
     public UnauthorizedException(
         string message,
         Exception innerException,
-        string? errorCode = "auth.unauthorized",
+        string? errorCode = ExceptionErrorCodes.Unauthorized,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

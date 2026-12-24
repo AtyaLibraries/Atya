@@ -9,6 +9,11 @@ namespace Atya.Diagnostics.Logging.Context;
 /// </summary>
 public sealed class DefaultLogScopeStateFactory : ILogScopeStateFactory
 {
+    /// <summary>
+    /// Gets the shared default factory, used by the scope helpers that are called without a factory.
+    /// </summary>
+    public static DefaultLogScopeStateFactory Instance { get; } = new();
+
     /// <inheritdoc />
     public LogScopeState Create(IEnumerable<KeyValuePair<string, object?>> properties)
     {

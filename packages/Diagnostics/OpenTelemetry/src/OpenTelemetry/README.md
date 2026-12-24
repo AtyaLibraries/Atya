@@ -228,6 +228,15 @@ This is the initial 1.x package line. Future migrations will be documented in th
 
 **2.1.0 (ATYA-066).** Behavior-correcting, no API change. The configure delegate now runs once instead of twice, and the resource and the source and meter names are taken from the one `ObservationIdentity` that Diagnostics.Observation 1.0.3 registers. Configuration that set `service.name` or `service.version` through `Resource.Attributes` must move to `Observation.ServiceName` and `Observation.ServiceVersion`; those two attribute keys are now ignored. Requires `Atya.Diagnostics.Observation` 1.0.3 or later.
 
+**2.2.0 (ATYA-067). Upgrade note: `db.statement` is now opt-in.** With `Instrumentations.SqlClient.CaptureSqlText = true`, the SQL text used to be written twice, as `db.query.text` and as the legacy `db.statement`. It is now written once, as `db.query.text`. If a dashboard or alert still reads `db.statement`, turn the copy back on:
+
+```csharp
+options.Instrumentations.SqlClient.CaptureSqlText = true;
+options.Instrumentations.SqlClient.EmitLegacyStatementAttribute = true; // or "EmitLegacyStatementAttribute": true in configuration
+```
+
+Both attributes carry the same (redacted, if `SqlTextRedactor` is set) text, so enabling the legacy copy doubles the sensitive data on each span; prefer moving readers to `db.query.text`. Also in 2.2.0: `Instrumentations.EntityFrameworkCore` and `Instrumentations.GrpcClient` are `[Obsolete]` (they never had an effect), OTLP endpoints must use http or https and must not embed credentials, and `TraceSamplingRatio`, `SqlTextRedactor` and `Exporters.Otlp.TimeoutMilliseconds` are new.
+
 ## Error Codes
 
 This package does not define Result error codes. Invalid programmer input is rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.

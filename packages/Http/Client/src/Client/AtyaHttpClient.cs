@@ -15,7 +15,7 @@ namespace Atya.Http.Client;
 /// Operational failures (transport errors, timeouts, oversized or malformed bodies) are returned as failed results and
 /// never thrown. Cancellation by the caller's token still throws <see cref="OperationCanceledException"/>.
 /// </summary>
-public sealed class AtyaHttpClient
+public sealed partial class AtyaHttpClient
 {
     private readonly HttpClient _httpClient;
     private readonly AtyaHttpClientOptions _options;

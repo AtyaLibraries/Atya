@@ -81,6 +81,19 @@ using var request = new HttpRequestMessage(HttpMethod.Get, "https://api.example.
 var result = await client.SendJsonAsync<CustomerDto>(request);
 ```
 
+### Verb conveniences
+
+`GetJsonAsync<T>`, `PostAsync` / `PostJsonAsync<TRequest, TResponse>`, `PutAsync` / `PutJsonAsync`, `PatchAsync` / `PatchJsonAsync` and `DeleteAsync` build one request, send it through the same pipeline and return a `Result`, so the common calls need no `HttpRequestMessage`:
+
+```csharp
+Result<Order> order = await client.GetJsonAsync<Order>("orders/42", ct);
+Result<Order> created = await client.PostJsonAsync<NewOrder, Order>("orders", new NewOrder("Ada", "SKU-1"), ct);
+Result updated = await client.PutAsync("orders/42", new NewOrder("Ada", "SKU-2"), ct);
+Result removed = await client.DeleteAsync("orders/42", ct);
+```
+
+A relative URI resolves against the `HttpClient` base address, bodies are serialized with `AtyaHttpClientOptions.JsonSerializerOptions` as `application/json`, and transport failures, timeouts and non-success statuses are failure results as for the raw path. A null argument is a programmer error and throws. The conveniences do not cover per-request headers, content negotiation or non-JSON bodies: for full control keep using `SendAsync` and `SendJsonAsync` with your own `HttpRequestMessage`, which stay the supported raw path.
+
 ### Correlation
 
 `AtyaHttpClientOptions.CorrelationIdAccessor` provides the current correlation id. The client forwards it through `X-Correlation-ID` unless the request already has that header.

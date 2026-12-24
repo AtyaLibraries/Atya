@@ -15,7 +15,7 @@ public sealed class InfrastructureException : AtyaException
     /// </summary>
     public InfrastructureException(
         string message,
-        string? errorCode = "infrastructure.failure",
+        string? errorCode = ExceptionErrorCodes.InfrastructureFailure,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -27,7 +27,7 @@ public sealed class InfrastructureException : AtyaException
     public InfrastructureException(
         string message,
         Exception innerException,
-        string? errorCode = "infrastructure.failure",
+        string? errorCode = ExceptionErrorCodes.InfrastructureFailure,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

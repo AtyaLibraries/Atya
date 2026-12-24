@@ -56,6 +56,17 @@ public abstract class AtyaException : Exception
     /// </summary>
     public IReadOnlyDictionary<string, object?> Metadata { get; }
 
+    /// <summary>
+    /// Projects <see cref="Metadata"/> into bounded, serializer-safe data (see <see cref="ExceptionMetadataPolicy"/>). Use it at every
+    /// serialization boundary instead of serializing <see cref="Metadata"/> directly.
+    /// </summary>
+    /// <param name="policy">The policy to apply, or <see langword="null"/> for <see cref="ExceptionMetadataPolicy.Default"/>.</param>
+    /// <returns>A new read-only dictionary.</returns>
+    public IReadOnlyDictionary<string, object?> GetBoundedMetadata(ExceptionMetadataPolicy? policy = null)
+    {
+        return (policy ?? ExceptionMetadataPolicy.Default).Apply(Metadata);
+    }
+
     private static string EnsureMessage(string message)
     {
         return Guard.AgainstNullOrWhiteSpace(message);

@@ -14,7 +14,7 @@ public sealed class ForbiddenException : AtyaException
     /// </summary>
     public ForbiddenException(
         string message,
-        string? errorCode = "auth.forbidden",
+        string? errorCode = ExceptionErrorCodes.Forbidden,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -26,7 +26,7 @@ public sealed class ForbiddenException : AtyaException
     public ForbiddenException(
         string message,
         Exception innerException,
-        string? errorCode = "auth.forbidden",
+        string? errorCode = ExceptionErrorCodes.Forbidden,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

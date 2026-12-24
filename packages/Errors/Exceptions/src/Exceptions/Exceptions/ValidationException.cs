@@ -24,7 +24,7 @@ public sealed class ValidationException : AtyaException
     public ValidationException(
         string message,
         IEnumerable<ValidationExceptionItem> errors,
-        string? errorCode = "validation.failed",
+        string? errorCode = ExceptionErrorCodes.ValidationFailed,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -43,7 +43,7 @@ public sealed class ValidationException : AtyaException
         string message,
         IEnumerable<ValidationExceptionItem> errors,
         Exception innerException,
-        string? errorCode = "validation.failed",
+        string? errorCode = ExceptionErrorCodes.ValidationFailed,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

@@ -14,7 +14,7 @@ public sealed class BusinessRuleViolationException : AtyaException
     /// </summary>
     public BusinessRuleViolationException(
         string message,
-        string? errorCode = "business.rule_violation",
+        string? errorCode = ExceptionErrorCodes.BusinessRuleViolation,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -26,7 +26,7 @@ public sealed class BusinessRuleViolationException : AtyaException
     public BusinessRuleViolationException(
         string message,
         Exception innerException,
-        string? errorCode = "business.rule_violation",
+        string? errorCode = ExceptionErrorCodes.BusinessRuleViolation,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

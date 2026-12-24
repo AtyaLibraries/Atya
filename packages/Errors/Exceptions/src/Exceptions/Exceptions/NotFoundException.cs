@@ -14,7 +14,7 @@ public class NotFoundException : AtyaException
     /// </summary>
     public NotFoundException(
         string message,
-        string? errorCode = "resource.not_found",
+        string? errorCode = ExceptionErrorCodes.NotFound,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, errorCode, metadata)
     {
@@ -26,7 +26,7 @@ public class NotFoundException : AtyaException
     public NotFoundException(
         string message,
         Exception innerException,
-        string? errorCode = "resource.not_found",
+        string? errorCode = ExceptionErrorCodes.NotFound,
         IReadOnlyDictionary<string, object?>? metadata = null)
         : base(message, innerException, errorCode, metadata)
     {

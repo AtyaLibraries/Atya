@@ -502,7 +502,7 @@
       "Atya.Diagnostics.OpenTelemetry": {
         "type": "Project",
         "dependencies": {
-          "Atya.Diagnostics.Observation": "[1.0.2, )",
+          "Atya.Diagnostics.Observation": "[1.0.3, )",
           "Atya.Foundation.Guards": "[1.1.0, )",
           "Microsoft.Extensions.Configuration.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Configuration.Binder": "[10.0.15, )",
@@ -542,15 +542,16 @@
       },
       "Atya.Diagnostics.Observation": {
         "type": "CentralTransitive",
-        "requested": "[1.0.2, )",
-        "resolved": "1.0.2",
-        "contentHash": "kuIS2RcYyn6zguHmpe962Xyu4FpMdfsMYHSAi6XI3CZYZsMCdW3obKRvak9aPTI5RXkJ1HrgDOB+iqD19BsI9Q==",
+        "requested": "[1.0.3, )",
+        "resolved": "1.0.3",
+        "contentHash": "vSRxLZZRoyij7eFk82jfyRMhDLGgbrbXMOjShpTyh1jf3xPO/Xczl5HZwSkyfR87Rj0D3hlgCK+4JN8pli4G0g==",
         "dependencies": {
           "Atya.Diagnostics.Logging": "1.0.3",
           "Atya.Diagnostics.Metrics": "1.0.2",
-          "Atya.Diagnostics.Tracing": "1.1.0",
+          "Atya.Diagnostics.Tracing": "1.2.0",
           "Atya.Foundation.Guards": "1.1.0",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
           "Microsoft.Extensions.Options": "10.0.15"
         }
       },

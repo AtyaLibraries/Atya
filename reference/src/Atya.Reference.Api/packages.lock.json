@@ -128,12 +128,12 @@
       },
       "Atya.Foundation.Primitives": {
         "type": "Direct",
-        "requested": "[1.0.2, )",
-        "resolved": "1.0.2",
-        "contentHash": "Y4N0+/PPUYSRB2n7r2ydaeiW8A5fYubjRvaWNoOc4C6XkK2bUCCZd4fzK8ZTpeiqs4APNFMFH3fdNO1Cc70zNA==",
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "NjzAnk9fgqMP4gy6smtbWNSut1s+2ZbPXaocK8jq/tqBZcKmwgkYfavy7cHM8ESxiNvZjrwtBj0rLDRqgV7UyA==",
         "dependencies": {
-          "Atya.Foundation.Abstractions": "1.0.3",
-          "Atya.Foundation.Guards": "1.0.0"
+          "Atya.Foundation.Abstractions": "1.0.4",
+          "Atya.Foundation.Guards": "1.1.0"
         }
       },
       "Atya.Foundation.Results": {
@@ -171,8 +171,8 @@
       },
       "Atya.Foundation.Abstractions": {
         "type": "Transitive",
-        "resolved": "1.0.3",
-        "contentHash": "sfh4BEtjvlXzB3fDCfdgDdiZUmxhSAp3aVyIJKH01x2ycJnkOAgKKNTEAEeWDRXcLjdUJHPsjVILzuPEQvezYQ=="
+        "resolved": "1.0.4",
+        "contentHash": "tGwyFAY17vXv76ioyK9LSH8wd/uuPw6HDjXTGl4vlxN1Yuxd+tZMxxEpqFnhyQcqbiplMQTpEuimu3f5PZq8Sg=="
       },
       "OpenTelemetry.Api.ProviderBuilderExtensions": {
         "type": "Transitive",

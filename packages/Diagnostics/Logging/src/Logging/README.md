@@ -95,3 +95,20 @@ The `ILogger` extension methods never throw. A null logger or a disabled log lev
 ## Versioning
 
 Stable releases use SemVer package versions derived from `vMAJOR.MINOR.PATCH` release tags.
+
+## Error Codes
+
+This package does not define Result error codes. Invalid programmer input is rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.
+
+## Why These Dependencies
+
+- `Atya.Foundation.Guards` validates public entry points.
+- `Microsoft.Extensions.Logging.Abstractions` is the logging contract the scope helpers extend; no logging provider is chosen for you.
+- `Microsoft.Extensions.DependencyInjection.Abstractions` provides the registration surface without forcing a container.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Diagnostics.Logging
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Logging
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Logging/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Diagnostics/Logging/LICENSE

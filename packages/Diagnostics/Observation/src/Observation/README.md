@@ -37,6 +37,7 @@ dotnet add package Atya.Diagnostics.Observation
 
 ## Basic usage
 
+<!-- compile -->
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
 
@@ -166,3 +167,21 @@ A missing `ServiceName` is reported by options validation (at host start with `V
 - The three toggles are decided when `AddAtyaObservation` runs. Changing them with a later `Configure<ObservationOptions>` does not add or remove registrations.
 
 Behavior note (release note for 1.0.3): earlier versions ran the callback twice and returned before registering the tracing and metrics services when the callback left `ServiceName` empty.
+
+## Error Codes
+
+This package does not define Result error codes. Invalid programmer input is rejected with standard .NET argument exceptions through `Atya.Foundation.Guards`.
+
+## Why These Dependencies
+
+- `Atya.Diagnostics.Logging`, `Atya.Diagnostics.Metrics` and `Atya.Diagnostics.Tracing` are the three layers this package composes behind one identity.
+- `Atya.Foundation.Guards` validates public entry points.
+- `Microsoft.Extensions.Options` binds and validates `ObservationOptions`.
+- `Microsoft.Extensions.DependencyInjection.Abstractions` provides the registration surface without forcing a container.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Diagnostics.Observation
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Observation
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Diagnostics/Observation/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Diagnostics/Observation/LICENSE

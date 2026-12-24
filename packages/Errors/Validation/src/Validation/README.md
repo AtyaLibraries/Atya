@@ -19,6 +19,7 @@ dotnet add package Atya.Errors.Validation
 
 ## Quick start
 
+<!-- compile -->
 ```csharp
 using Atya.Errors.Validation.Abstractions;
 using Atya.Errors.Validation.Extensions;

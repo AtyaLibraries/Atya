@@ -53,6 +53,7 @@ Install-Package Atya.Messaging.InMemory
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Messaging.Abstractions;
 using Atya.Messaging.InMemory;

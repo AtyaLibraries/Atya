@@ -43,6 +43,7 @@ Install-Package Atya.Foundation.Serialization
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using System.Text.Json;
 using Atya.Foundation.Serialization;

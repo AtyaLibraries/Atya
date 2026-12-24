@@ -172,6 +172,37 @@ jobs:
         shell: pwsh
         run: ./eng/Test-TelemetryPolicy.ps1
 
+  readme-contract:
+    name: README contract and snippets
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: global.json
+
+      # ATYA-073: every package README keeps the consumer sections, and the snippets marked as complete programs compile.
+      - name: README contract self-test (seeded gaps must fail)
+        shell: pwsh
+        run: ./eng/Test-ReadmeContract.SelfTest.ps1
+
+      - name: README contract
+        shell: pwsh
+        run: ./eng/Test-ReadmeContract.ps1
+
+      - name: README snippets self-test (a broken snippet must fail)
+        shell: pwsh
+        run: ./eng/Test-ReadmeSnippets.SelfTest.ps1
+
+      - name: README snippets compile
+        shell: pwsh
+        run: ./eng/Test-ReadmeSnippets.ps1
+
   solution-filters:
     name: solution filters
     runs-on: ubuntu-latest

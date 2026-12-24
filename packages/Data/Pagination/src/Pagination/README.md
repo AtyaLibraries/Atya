@@ -27,6 +27,7 @@ Install-Package Atya.Data.Pagination
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Data.Pagination;
 

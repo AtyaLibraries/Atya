@@ -232,4 +232,21 @@ public sealed class AtyaHttpClientVerbTests
             await call.Should().ThrowAsync<ArgumentException>();
         }
     }
+
+    /// <summary>
+    /// ATYA-137: the client keeps Web JSON defaults for its options instead of Atya.Foundation.Serialization defaults. The shared defaults
+    /// omit nulls, write enums as strings and refuse numbers sent as strings, each a wire change for existing callers.
+    /// </summary>
+    [Fact]
+    public async Task DefaultJsonOptions_KeepExplicitNulls_NumericEnums_AndTolerantNumberReading()
+    {
+        var (client, requests) = Create(() => Ok("""{"id":"7","name":"seven"}"""));
+
+        var result = await client.PostJsonAsync<Wire, Item>("https://example.test/items", new Wire("a", DayOfWeek.Friday, null), Ct);
+
+        requests.Single().Body.Should().Be("""{"name":"a","day":5,"note":null}""");
+        result.Value.Should().Be(new Item(7, "seven"), "a number sent as a string is still read");
+    }
+
+    private sealed record Wire(string Name, DayOfWeek Day, string? Note);
 }

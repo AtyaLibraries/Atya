@@ -7,7 +7,7 @@ worker, and API layers without any transport-specific concepts. It intentionally
 does not include a rules DSL, reflection-based validation, ASP.NET integration,
 or localization.
 
-## Install
+## Installation
 
 ```bash
 dotnet add package Atya.Errors.Validation
@@ -133,6 +133,33 @@ child uses the failure error code when present, otherwise
 
 The default result error code is `atya.errors.validation.failed`; pass explicit
 error code and message values when an API owns a more specific contract.
+
+## Error Codes
+
+`ValidationFailureFactory` creates failures with these codes, and the conversion helpers add their own:
+
+| Code | Where it comes from |
+|---|---|
+| `validation.required` | `ValidationFailureFactory.Required`: a required value is missing. |
+| `validation.invalid` | `ValidationFailureFactory.Invalid`: a value is present but not acceptable. |
+| `validation.out_of_range` | `ValidationFailureFactory.OutOfRange`: a value is outside the allowed range. |
+| `validation.failed` | The default error code of `ValidateAndThrowAsync` and `ThrowIfInvalid` (the `ValidationException`). |
+| `atya.errors.validation.failed` | The default `Result` error code from `ToResult`, and the code of a failure that carries none. |
+
+Your own validators may use any code; these are only the package defaults.
+
+## Why These Dependencies
+
+- `Atya.Foundation.Results` supplies `Error`, `ErrorKind.Validation` and `Result` for `ToResult`.
+- `Atya.Errors.Exceptions` supplies `ValidationException` for `ThrowIfInvalid`.
+- `Atya.Foundation.Guards` validates public entry points.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Errors.Validation
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Errors/Validation
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Errors/Validation/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Errors/Validation/LICENSE
 
 ## Versioning and support
 

@@ -2,13 +2,37 @@
 
 A durable PostgreSQL store for the [`Atya.Messaging.Outbox`](https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging/Outbox) contracts. It implements `IOutboxStore` over plain ADO.NET (`System.Data.Common.DbDataSource`), so it works with EF Core, Dapper and raw Npgsql alike and adds no third-party runtime dependency.
 
-## Install
+## Installation
 
 ```powershell
 dotnet add package Atya.Messaging.Outbox.PostgreSql
 ```
 
 Targets `net10.0`. Supports PostgreSQL 15 and later (tested on 15 and 18).
+
+## Quick Start
+
+<!-- compile -->
+```csharp
+using Atya.Messaging.Outbox.PostgreSql;
+using Microsoft.Extensions.DependencyInjection;
+
+// 1. The migration script for the "orders" schema, version 1. Apply it with your own migration tool.
+string script = PostgresOutboxSchema.GetScript("orders", version: 1);
+Console.WriteLine($"Schema script: {script.Length} characters");
+
+// 2. Register the store. The delegate returns the transaction your unit of work currently holds
+//    (an EF Core app returns db.Database.CurrentTransaction?.GetDbTransaction()); a relay-only
+//    host returns null. The store resolves the DbDataSource your PostgreSQL driver registers.
+var services = new ServiceCollection();
+services.AddAtyaPostgresOutboxStore(_ => null, options => options.Schema = "orders");
+
+Console.WriteLine(services.Any(d => d.ServiceType == typeof(PostgresOutboxStore))
+    ? "Store registered."
+    : "Store missing.");
+```
+
+The sections below show the migration, the transactional write and the relay wiring in full.
 
 ## Create the schema
 
@@ -70,9 +94,19 @@ UPDATE orders.outbox_messages SET status = 0, attempt_count = 0, next_attempt_at
 
 `PostgresOutboxStore.PurgeAsync(new PostgresOutboxPurge(PublishedRetention: TimeSpan.FromDays(7)))` deletes published rows older than the retention in batches (failed rows only when `FailedRetention` is set). The store has no timer: call it from a periodic job (for example `Atya.Hosting.BackgroundServices`). For very high volume, tune autovacuum on the table.
 
+## Error Codes
+
+The store defines no Result error codes. Invalid arguments are rejected with standard .NET argument exceptions: an invalid `Schema` (not a lower-case PostgreSQL identifier) throws `ArgumentException`, and an unknown script `version` throws `ArgumentOutOfRangeException`. With `RequireTransaction = true`, `AddAsync` throws `InvalidOperationException` when no transaction is current. Delivery outcomes are not errors: a stale relay receives `ClaimLost` from the store, and the relay decides which failures are terminal (see `Atya.Messaging.Outbox`).
+
 ## Why these dependencies
 
 `Atya.Messaging.Outbox` (the contract), `Atya.Foundation.Guards`, and `Microsoft.Extensions.DependencyInjection.Abstractions` for the registration extension. There is no Npgsql or EF Core dependency: you bring your own `DbDataSource`.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Messaging.Outbox.PostgreSql
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging/Outbox.PostgreSql
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging/Outbox.PostgreSql/LICENSE
 
 ## License
 

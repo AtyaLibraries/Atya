@@ -3,7 +3,7 @@
 Transactional outbox store and relay primitives for reliable Atya messaging.
 
 [![NuGet](https://img.shields.io/nuget/v/Atya.Messaging.Outbox)](https://www.nuget.org/packages/Atya.Messaging.Outbox)
-[![Build](https://github.com/AtyaLibraries/Atya/actions/workflows/ci.yml/badge.svg?branch=development)](https://github.com/AtyaLibraries/Atya/actions)
+[![Build](https://github.com/AtyaLibraries/Atya/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AtyaLibraries/Atya/actions)
 
 ## Overview
 
@@ -19,6 +19,7 @@ dotnet add package Atya.Messaging.Outbox
 
 ## Quick Start
 
+<!-- compile -->
 ```csharp
 using Atya.Messaging.Abstractions;
 using Atya.Messaging.Outbox;
@@ -27,15 +28,27 @@ var registry = new OutboxContractRegistry().Register<OrderSubmitted>("orders.sub
 var store = new InMemoryOutboxStore(TimeProvider.System);
 var outboxPublisher = new OutboxPublisher<OrderSubmitted>(store, TimeProvider.System, new OutboxMessageSerializer(registry));
 
+// The application publishes through the ordinary IMessagePublisher<T> contract; the message lands in the store.
 await outboxPublisher.PublishAsync(
     new OrderSubmitted("order-123"),
     new MessagePublishOptions(messageId: "message-123", correlationId: "correlation-123"));
 
-IMessagePublisher transportPublisher = /* adapter implemented by a transport package */;
-var relay = new OutboxRelay(store, transportPublisher, TimeProvider.System, registry, new OutboxRelayOptions());
+// The relay later claims pending messages and hands them to the real transport.
+var relay = new OutboxRelay(store, new ConsoleTransport(), TimeProvider.System, registry, new OutboxRelayOptions());
 OutboxRelayResult result = await relay.PublishPendingAsync();
+Console.WriteLine($"Published {result.PublishedCount} of {result.AttemptedCount} claimed messages.");
 
 public sealed record OrderSubmitted(string OrderId);
+
+// Stand-in for an adapter implemented by a transport package.
+public sealed class ConsoleTransport : IMessagePublisher
+{
+    public ValueTask PublishAsync(Type messageType, object message, MessagePublishOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        Console.WriteLine($"transport <- {messageType.Name} {message}");
+        return ValueTask.CompletedTask;
+    }
+}
 ```
 
 ## Public Surface
@@ -62,6 +75,15 @@ Run the relay on `PeriodicBackgroundService` from `Atya.Hosting.BackgroundServic
 - `OutboxMessage.LastError` became `LastFailure`; `OutboxMessageSerializer.ResolveMessageType` was removed; `Atya.Foundation.Time` is no longer used.
 - Last compatible version: 1.0.0.
 
+## Error Codes
+
+This package defines no Result error codes; failures are exceptions or recorded delivery outcomes:
+
+- `OutboxContractRegistry` throws `InvalidOperationException` for a duplicate contract or type, for registering after it is frozen, and for looking up an unregistered type.
+- `OutboxMessageSerializer.Deserialize` throws `OutboxUnknownContractException` for a contract name or version that is not registered, and `OutboxPayloadException` when a payload cannot be deserialized. The relay records both as terminal failures.
+- A message that fails to publish is recorded with a redacted `OutboxFailure` and retried with backoff until `MaxAttempts`; it then becomes terminal.
+- Invalid arguments and options (for example a non-positive `ClaimLease`) are rejected with standard .NET argument exceptions.
+
 ## Testing
 
 ```bash
@@ -73,6 +95,22 @@ dotnet test
 ```bash
 dotnet run -c Release --project benchmarks/Outbox.Benchmarks
 ```
+
+## Why These Dependencies
+
+- `Atya.Messaging.Abstractions` supplies the publisher contract the outbox implements and the relay delivers to.
+- `Atya.Foundation.Serialization` supplies the JSON conventions used for stored payloads.
+- `Atya.Foundation.Guards` validates public entry points.
+- `Microsoft.Extensions.Logging.Abstractions` lets the relay log failures through your logger; no logging provider is chosen for you.
+
+There is no Entity Framework, database driver or broker dependency; durable stores and transports are separate packages.
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Messaging.Outbox
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging/Outbox
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Messaging/Outbox/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Messaging/Outbox/LICENSE
 
 ## License
 

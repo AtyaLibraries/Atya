@@ -1,12 +1,6 @@
 {
   "description": "Accepted README contract gaps per package. The list only shrinks: fix a README, delete its entry.",
   "knownGaps": {
-    "Application/Idempotency.PostgreSql": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Links"
-    ],
     "Errors/Exceptions": [
       "Installation",
       "Quick Start",
@@ -19,35 +13,8 @@
       "Why These Dependencies",
       "Links"
     ],
-    "Errors/Validation": [
-      "Installation",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Foundation/Abstractions": [
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Foundation/Guards": [
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Foundation/Primitives": [
-      "Quick Start",
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
     "Foundation/Results": [
       "Why These Dependencies"
-    ],
-    "Foundation/Serialization": [
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
     ],
     "Governance/CodeQuality": [
       "Installation",
@@ -64,21 +31,6 @@
       "Links"
     ],
     "Http/Client": [
-      "Why These Dependencies"
-    ],
-    "Messaging/Outbox.PostgreSql": [
-      "Installation",
-      "Quick Start",
-      "Error Codes",
-      "Links"
-    ],
-    "Messaging/Outbox": [
-      "Error Codes",
-      "Why These Dependencies",
-      "Links"
-    ],
-    "Tooling/Cli": [
-      "Installation",
       "Why These Dependencies"
     ],
     "Web/HealthChecks": [

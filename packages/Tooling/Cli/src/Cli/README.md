@@ -6,7 +6,7 @@ Read-only diagnostics and release-state checks for Atya package repositories.
 [![Build](https://img.shields.io/github/actions/workflow/status/AtyaLibraries/Atya/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Build)](https://github.com/AtyaLibraries/Atya/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-512BD4?style=for-the-badge)](https://github.com/AtyaLibraries/Atya/blob/main/packages/Tooling/Cli/LICENSE)
 
-## Install
+## Installation
 
 ```bash
 dotnet tool install --global Atya.Tooling.Cli
@@ -72,6 +72,10 @@ The CLI reports diagnostic codes, not domain error codes.
 | `CI-*` | Workflow and publisher-chain checks |
 | `PKG-*` | Package metadata |
 | `REL-*` | Release state |
+
+## Why These Dependencies
+
+The tool has no package dependencies beyond the .NET runtime: it reads repository files, `global.json`, workflows and project files with the BCL, and only talks to NuGet or GitHub when you pass `--online`. Nothing is installed or changed in the repository it inspects.
 
 ## Links
 

@@ -111,9 +111,13 @@ JsonSerializerOptions options = new JsonSerializerOptions()
 | `AtyaJsonDefaults.PropertyNameCaseInsensitive` | Constant value for case-insensitive property reads. |
 | `AtyaJsonDefaults.WriteIndented` | Constant value for compact JSON output. |
 
-## Dependencies
+## Why These Dependencies
 
-The package has no direct runtime package dependencies. It uses `System.Text.Json` APIs from the target .NET framework.
+None: the package has no direct runtime package dependencies. It uses `System.Text.Json` APIs from the target .NET framework.
+
+## Error Codes
+
+This package defines no Result error codes. `ApplyDefaults`, `ApplyAtyaDefaults` and the other entry points throw `ArgumentNullException` for a null `JsonSerializerOptions`; serialization failures are `System.Text.Json` exceptions from the serializer you call.
 
 ## Package Boundaries and Limitations
 
@@ -150,6 +154,13 @@ Benchmarks are available under `benchmarks/Serialization.Benchmarks/` for the co
 ```bash
 dotnet run --project ./benchmarks/Serialization.Benchmarks/Serialization.Benchmarks.csproj --configuration Release
 ```
+
+## Links
+
+- NuGet: https://www.nuget.org/packages/Atya.Foundation.Serialization
+- Repository: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Serialization
+- Samples: https://github.com/AtyaLibraries/Atya/tree/main/packages/Foundation/Serialization/samples
+- License: https://github.com/AtyaLibraries/Atya/blob/main/packages/Foundation/Serialization/LICENSE
 
 ## Contributing
 

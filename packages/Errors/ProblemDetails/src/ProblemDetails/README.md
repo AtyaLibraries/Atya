@@ -119,6 +119,21 @@ uses an empty-string key.
 }
 ```
 
+### Validation `errors` shape (opt-in unification)
+
+The Result path writes `errors` as the golden validation wire shape: an object keyed by target whose values are arrays of `{ propertyName, message, errorCode }`. The exception path (`ValidationException`) writes a flat array by default, which is today's output and is unchanged. Set `ValidationErrorsShape` to make the exception path write the same map as the Result path:
+
+```csharp
+builder.Services.AddAtyaProblemDetails(options =>
+{
+    options.ValidationErrorsShape = ValidationErrorsShape.TargetMap; // default: Array
+});
+```
+
+With `TargetMap`, entries of one property keep their order, a blank property name is keyed by the empty string, and the configured `ExtensionNames` are used for the entry members. `Atya.Http.Client` reads both shapes and rebuilds the same details. **The default flips to `TargetMap` in the next major version**; set it now to move early.
+
+Attempted values are sensitive input: they are never written unless `IncludeValidationAttemptedValues` is set, in either shape (the Result path never has them).
+
 ## Results Mapping
 
 `IResultToProblemDetailsMapper` maps failed `Result`, failed `Result<TValue>`,

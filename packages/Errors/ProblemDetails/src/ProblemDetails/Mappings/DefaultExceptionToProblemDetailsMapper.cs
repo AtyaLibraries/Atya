@@ -118,7 +118,33 @@ public sealed class DefaultExceptionToProblemDetailsMapper : IExceptionToProblem
         }
     }
 
-    private Dictionary<string, object?>[] CreateValidationErrors(ValidationException validationException)
+    private object CreateValidationErrors(ValidationException validationException)
+    {
+        var items = validationException.Errors.Select(error => (error.PropertyName, Item: CreateValidationItem(error))).ToArray();
+
+        if (_policy.ValidationErrorsShape == ValidationErrorsShape.Array)
+        {
+            return items.Select(static pair => pair.Item).ToArray();
+        }
+
+        // The Result-path shape: keyed by target, entries of one target kept in order.
+        var map = new Dictionary<string, List<Dictionary<string, object?>>>(StringComparer.Ordinal);
+        foreach (var (propertyName, item) in items)
+        {
+            var key = propertyName?.Trim() ?? string.Empty;
+            if (!map.TryGetValue(key, out var group))
+            {
+                group = [];
+                map[key] = group;
+            }
+
+            group.Add(item);
+        }
+
+        return map.ToDictionary(static pair => pair.Key, static pair => pair.Value.ToArray(), StringComparer.Ordinal);
+    }
+
+    private Dictionary<string, object?> CreateValidationItem(Atya.Errors.Exceptions.Models.ValidationExceptionItem error)
     {
         var names = _policy.ExtensionNames;
 
@@ -130,22 +156,17 @@ public sealed class DefaultExceptionToProblemDetailsMapper : IExceptionToProblem
             }
         }
 
-        return validationException.Errors
-            .Select(error =>
-            {
-                Dictionary<string, object?> item = new(StringComparer.Ordinal);
+        Dictionary<string, object?> item = new(StringComparer.Ordinal);
 
-                AddValidationMember(item, names.ValidationPropertyName, error.PropertyName);
-                AddValidationMember(item, names.ValidationMessage, error.Message);
-                AddValidationMember(item, names.ValidationErrorCode, error.ErrorCode);
+        AddValidationMember(item, names.ValidationPropertyName, error.PropertyName);
+        AddValidationMember(item, names.ValidationMessage, error.Message);
+        AddValidationMember(item, names.ValidationErrorCode, error.ErrorCode);
 
-                if (_policy.IncludeValidationAttemptedValues)
-                {
-                    AddValidationMember(item, names.ValidationAttemptedValue, error.AttemptedValue);
-                }
+        if (_policy.IncludeValidationAttemptedValues)
+        {
+            AddValidationMember(item, names.ValidationAttemptedValue, error.AttemptedValue);
+        }
 
-                return item;
-            })
-            .ToArray();
+        return item;
     }
 }

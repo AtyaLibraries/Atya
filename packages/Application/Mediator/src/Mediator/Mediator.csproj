@@ -12,7 +12,7 @@
     <PackageTags>dotnet;atya;mediator;source-generator;results</PackageTags>
     <RepositoryUrl>https://github.com/AtyaLibraries/Atya</RepositoryUrl>
     <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
-    <PackageValidationBaselineVersion>2.0.1</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>2.1.0</PackageValidationBaselineVersion>
 
     <!-- MinVer derives the version from git tags (e.g. tag `v1.2.3` -> 1.2.3). -->
     <MinVerTagPrefix>Atya.Application.Mediator/v</MinVerTagPrefix>

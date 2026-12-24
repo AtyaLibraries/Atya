@@ -33,6 +33,16 @@ The package uses `buildTransitive`, so the analyzer policy flows automatically i
 
 Use the shared repository `.editorconfig` alongside this package for formatting/editor behavior. If the same analyzer key is defined in both `.editorconfig` and this package's global analyzer config, the repository `.editorconfig` wins.
 
+## Charter
+
+`Atya.Governance.CodeQuality` is **the Atya style and analyzer severity baseline**, delivered as a packed analyzer product. It is not a general policy engine.
+
+- **In scope:** the StyleCop analyzers (bundled in the package, so consumers need no `StyleCop.Analyzers` reference), a small set of selected `.NET` analyzer severities (CA and IDE rules), `stylecop.json`, and the global analyzer config that applies them.
+- **Out of scope:** formatting (`dotnet format` and `.editorconfig` own it), security and dependency policy (the dependency matrix, NuGet audit and CodeQL own them), and anything that needs a custom analyzer. A rule that cannot be expressed as a severity belongs in a different package.
+- **Severity ladder:** a rule is added as `suggestion`, promoted to `warning` once the fleet is clean, and an `error` only through a consumer's own `.editorconfig` or `TreatWarningsAsErrors`. The package never sets a rule to `error`, and a new rule never ships as `warning` before its suggestion phase, so adopting a release can never break a consumer's build. Repository `.editorconfig` files win over the package (`global_level = 50`).
+- **Async (ATYA-025):** `CA2007` (`ConfigureAwait`) ships as a `suggestion`. It targets library code; the analyzer skips console and web hosts by default, and a team that wants it enforced sets `dotnet_diagnostic.CA2007.severity = warning` in its own `.editorconfig`.
+- **Verified as packed:** the tests pack the nupkg and build a C# 14 consumer from it (extension members, `field`, null-conditional assignment) and assert that no `AD0001` analyzer crash appears, that the consumer's project has no `NoWarn`, that the shipped severities are the documented ones (a StyleCop rule as `warning`, `CA2007` as `note`), and that nothing is an error.
+
 ## Policy scope
 
 The package currently enforces:

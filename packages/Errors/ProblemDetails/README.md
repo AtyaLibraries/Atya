@@ -33,6 +33,7 @@ The `errors` validation shape is frozen as a golden fixture in `Atya.Governance.
 - `ExceptionProblemDetailsMapping`
 - `ErrorProblemDetailsMapping`
 - `ValidationProblemError`
+- `ValidationErrorsShape` (opt-in exception-path `errors` map; the default flips in the next major version)
 
 ## Layout
 

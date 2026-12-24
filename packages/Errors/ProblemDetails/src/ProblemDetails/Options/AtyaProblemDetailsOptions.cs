@@ -73,6 +73,17 @@ public sealed class AtyaProblemDetailsOptions
     public bool IncludeValidationAttemptedValues { get; set; }
 
     /// <summary>
+    /// Gets or sets the wire shape of the <c>errors</c> member written for a <see cref="ValidationException"/> (the exception path).
+    /// </summary>
+    /// <remarks>
+    /// The default is <see cref="ValidationErrorsShape.Array"/>, today's output. Set <see cref="ValidationErrorsShape.TargetMap"/> to write
+    /// the same object-keyed-by-target shape as the Result path (the golden validation wire shape). The default changes to
+    /// <see cref="ValidationErrorsShape.TargetMap"/> in the next major version. Attempted values are never written unless
+    /// <see cref="IncludeValidationAttemptedValues"/> is set, in either shape.
+    /// </remarks>
+    public ValidationErrorsShape ValidationErrorsShape { get; set; } = ValidationErrorsShape.Array;
+
+    /// <summary>
     /// Gets or sets a function for resolving a correlation id.
     /// </summary>
     public Func<HttpContext, string?> CorrelationIdAccessor

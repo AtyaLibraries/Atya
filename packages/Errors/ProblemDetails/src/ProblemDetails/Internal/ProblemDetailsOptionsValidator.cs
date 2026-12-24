@@ -36,6 +36,11 @@ internal sealed class ProblemDetailsOptionsValidator : IValidateOptions<AtyaProb
 
         ValidateExtensionNames(options.ExtensionNames, failures);
 
+        if (!Enum.IsDefined(options.ValidationErrorsShape))
+        {
+            failures.Add($"ValidationErrorsShape '{options.ValidationErrorsShape}' is not a defined value.");
+        }
+
         return failures;
     }
 

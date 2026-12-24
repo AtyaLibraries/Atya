@@ -33,6 +33,7 @@ internal sealed class ProblemDetailsPolicy
         IncludeErrorCode = options.IncludeErrorCode;
         IncludeExceptionMetadata = options.IncludeExceptionMetadata;
         IncludeValidationAttemptedValues = options.IncludeValidationAttemptedValues;
+        ValidationErrorsShape = options.ValidationErrorsShape;
         CorrelationIdAccessor = options.CorrelationIdAccessor;
         IncludeExceptionDetailsPredicate = options.IncludeExceptionDetailsPredicate;
         Customize = options.Customize;
@@ -50,6 +51,8 @@ internal sealed class ProblemDetailsPolicy
     internal bool IncludeExceptionMetadata { get; }
 
     internal bool IncludeValidationAttemptedValues { get; }
+
+    internal ValidationErrorsShape ValidationErrorsShape { get; }
 
     internal Func<HttpContext, string?> CorrelationIdAccessor { get; }
 

@@ -1,7 +1,3 @@
-// <copyright file="Program.cs" company="PlaceholderCompany">
-// Copyright (c) PlaceholderCompany. All rights reserved.
-// </copyright>
-
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 
@@ -29,7 +25,7 @@ public static class Program
 [MemoryDiagnoser]
 public class TemplateBenchmarks
 {
-    private readonly string value = "Atya.Governance.CodeQuality";
+    private readonly string _value = "Atya.Governance.CodeQuality";
 
     /// <summary>
     /// Reads the length of a representative value.
@@ -38,6 +34,6 @@ public class TemplateBenchmarks
     [Benchmark]
     public int ReadStarterValueLength()
     {
-        return this.value.Length;
+        return _value.Length;
     }
 }

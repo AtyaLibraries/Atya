@@ -11,6 +11,8 @@ namespace Atya.Foundation.Primitives.StronglyTypedIds;
 public abstract record StronglyTypedId<TValue>
     where TValue : notnull
 {
+    private TValue _value;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="StronglyTypedId{TValue}"/> record.
     /// </summary>
@@ -22,7 +24,7 @@ public abstract record StronglyTypedId<TValue>
             throw new ArgumentNullException(nameof(value));
         }
 
-        Value = value;
+        _value = value;
     }
 
     /// <summary>
@@ -30,8 +32,9 @@ public abstract record StronglyTypedId<TValue>
     /// </summary>
     public TValue Value
     {
-        get;
-        init;
+        get => _value;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor, which validates its input.")]
+        init => _value = value ?? throw new ArgumentNullException(nameof(Value));
     }
 
     /// <summary>

@@ -11,6 +11,9 @@ namespace Atya.Foundation.Primitives.Errors;
 /// </summary>
 public sealed record Error
 {
+    private string _code;
+    private string _message;
+
     /// <summary>
     /// Gets the sentinel value representing no error.
     /// </summary>
@@ -34,8 +37,8 @@ public sealed record Error
             Guard.AgainstNullOrWhiteSpace(message);
         }
 
-        Code = code;
-        Message = message;
+        _code = code;
+        _message = message;
     }
 
     /// <summary>
@@ -43,8 +46,9 @@ public sealed record Error
     /// </summary>
     public string Code
     {
-        get;
-        init;
+        get => _code;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _code = Guard.AgainstNullOrWhiteSpace(value, nameof(Code));
     }
 
     /// <summary>
@@ -52,8 +56,9 @@ public sealed record Error
     /// </summary>
     public string Message
     {
-        get;
-        init;
+        get => _message;
+        [Obsolete("The public init accessor is removed in 2.0. Use the constructor or a factory, which validate their inputs.")]
+        init => _message = Guard.AgainstNullOrWhiteSpace(value, nameof(Message));
     }
 
     /// <summary>

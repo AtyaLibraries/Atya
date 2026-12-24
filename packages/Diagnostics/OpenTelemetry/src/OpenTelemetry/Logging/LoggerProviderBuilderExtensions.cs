@@ -29,10 +29,37 @@ internal static class LoggerProviderBuilderExtensions
         _ = Guard.AgainstNull(options);
         _ = Guard.AgainstNull(resourceBuilder);
 
-        _ = builder.SetResourceBuilder(resourceBuilder);
-        _ = builder.AddConfiguredExporters(options.Exporters);
+        _ = builder.ConfigureAtyaLoggingIdentity(resourceBuilder);
+        _ = builder.ConfigureAtyaLoggingPipeline(options);
 
         return builder;
+    }
+
+    /// <summary>
+    /// Projects the Observation identity into the logging resource. It registers no services, so it may run when the
+    /// provider is built.
+    /// </summary>
+    public static LoggerProviderBuilder ConfigureAtyaLoggingIdentity(
+        this LoggerProviderBuilder builder,
+        ResourceBuilder resourceBuilder)
+    {
+        _ = Guard.AgainstNull(builder);
+        _ = Guard.AgainstNull(resourceBuilder);
+
+        return builder.SetResourceBuilder(resourceBuilder);
+    }
+
+    /// <summary>
+    /// Adds the configured exporters. These register services, so they run while the builder is still being configured.
+    /// </summary>
+    public static LoggerProviderBuilder ConfigureAtyaLoggingPipeline(
+        this LoggerProviderBuilder builder,
+        OpenTelemetryOptions options)
+    {
+        _ = Guard.AgainstNull(builder);
+        _ = Guard.AgainstNull(options);
+
+        return builder.AddConfiguredExporters(options.Exporters);
     }
 
     private static LoggerProviderBuilder AddConfiguredExporters(

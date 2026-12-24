@@ -31,11 +31,46 @@ internal static class MeterProviderBuilderExtensions
         _ = Guard.AgainstNull(resourceBuilder);
         _ = Guard.AgainstNullOrWhiteSpace(meterName);
 
+        _ = builder.ConfigureAtyaMetricsIdentity(options, resourceBuilder, meterName);
+        _ = builder.ConfigureAtyaMetricsPipeline(options);
+
+        return builder;
+    }
+
+    /// <summary>
+    /// Projects the Observation identity: the resource and the Meter names. It registers no services, so it may run
+    /// when the provider is built, after the identity has been resolved from the container.
+    /// </summary>
+    public static MeterProviderBuilder ConfigureAtyaMetricsIdentity(
+        this MeterProviderBuilder builder,
+        OpenTelemetryOptions options,
+        ResourceBuilder resourceBuilder,
+        string meterName)
+    {
+        _ = Guard.AgainstNull(builder);
+        _ = Guard.AgainstNull(options);
+        _ = Guard.AgainstNull(resourceBuilder);
+        _ = Guard.AgainstNullOrWhiteSpace(meterName);
+
         _ = builder.SetResourceBuilder(resourceBuilder);
         foreach (var configuredMeterName in TelemetryNameNormalizer.Normalize(meterName, options.Meters))
         {
             _ = builder.AddMeter(configuredMeterName);
         }
+
+        return builder;
+    }
+
+    /// <summary>
+    /// Adds the configured instrumentations and exporters. These register services, so they run while the builder is
+    /// still being configured.
+    /// </summary>
+    public static MeterProviderBuilder ConfigureAtyaMetricsPipeline(
+        this MeterProviderBuilder builder,
+        OpenTelemetryOptions options)
+    {
+        _ = Guard.AgainstNull(builder);
+        _ = Guard.AgainstNull(options);
 
         _ = builder.AddConfiguredInstrumentations(options.Instrumentations);
         _ = builder.AddConfiguredExporters(options.Exporters);

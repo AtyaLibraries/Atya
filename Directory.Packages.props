@@ -26,10 +26,10 @@
     <PackageVersion Include="Atya.Diagnostics.Metrics" Version="1.0.2" />
     <PackageVersion Include="Atya.Diagnostics.Observation" Version="1.0.3" />
     <PackageVersion Include="Atya.Diagnostics.Tracing" Version="1.2.0" />
-    <PackageVersion Include="Atya.Errors.Exceptions" Version="1.0.0" />
+    <PackageVersion Include="Atya.Errors.Exceptions" Version="1.1.0" />
     <PackageVersion Include="Atya.Foundation.Abstractions" Version="1.0.4" />
     <PackageVersion Include="Atya.Foundation.Guards" Version="1.1.0" />
-    <PackageVersion Include="Atya.Foundation.Results" Version="1.2.0" />
+    <PackageVersion Include="Atya.Foundation.Results" Version="1.3.0" />
     <PackageVersion Include="Atya.Foundation.Serialization" Version="1.1.0" />
     <PackageVersion Include="Atya.Application.Idempotency" Version="2.0.0" />
     <PackageVersion Include="Atya.Messaging.Abstractions" Version="1.1.0" />

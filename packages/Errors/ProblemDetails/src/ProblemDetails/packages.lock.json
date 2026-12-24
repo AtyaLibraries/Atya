@@ -4,11 +4,11 @@
     "net10.0": {
       "Atya.Errors.Exceptions": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "sO2d1REbj3mLCFHHsltjZHpMQY8G2wJZANjIzS9XUSd8OgpoSe4O4pHINURwTu89151vhFK/A96I2qjgEdxzUQ==",
+        "requested": "[1.1.0, )",
+        "resolved": "1.1.0",
+        "contentHash": "mmdf4Gj9w2L5L4XhGRkdFUqKRdPRdQUaQntnAjtzhQWvWmh26AdNDLeVvb2UcqJDISgl+UoeBQkH7Un6Vb8gVQ==",
         "dependencies": {
-          "Atya.Foundation.Guards": "1.0.0"
+          "Atya.Foundation.Guards": "1.1.0"
         }
       },
       "Atya.Foundation.Guards": {
@@ -19,9 +19,9 @@
       },
       "Atya.Foundation.Results": {
         "type": "Direct",
-        "requested": "[1.2.0, )",
-        "resolved": "1.2.0",
-        "contentHash": "S8JCIj89tHgzbRP76QRQBkLuBROi6CtfGAUzAg6+xuDsKURvzYblR1I40a8wmVWj4byVI8ixmF6PFKlvz6/hrA=="
+        "requested": "[1.3.0, )",
+        "resolved": "1.3.0",
+        "contentHash": "LOLiuQVVBQ5FaUvcqdUe+K3f5IEqe7kZ2mhHmIbmmuH8iuao2iD6AvjOHrLTtlgrec3zOB1pNL8xBE/Fq/bciQ=="
       },
       "Atya.Governance.CodeQuality": {
         "type": "Direct",

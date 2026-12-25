@@ -3,6 +3,37 @@ using Atya.Foundation.Guards;
 namespace Atya.Application.Idempotency;
 
 /// <summary>
+/// The outcome of a compare-and-set transition (complete, renew or abandon) against the fence of an execution.
+/// </summary>
+public enum IdempotencyTransition
+{
+    /// <summary>The fence matched the current in-progress entry and the transition was applied.</summary>
+    Applied = 0,
+
+    /// <summary>The entry exists but belongs to a different execution, or is no longer in progress.</summary>
+    Superseded = 1,
+
+    /// <summary>No entry exists for the key.</summary>
+    NotFound = 2,
+}
+
+/// <summary>
+/// Selects which operation outcomes are stored for replay.
+/// </summary>
+public enum IdempotencyCompletionPolicy
+{
+    /// <summary>
+    /// Only successful results are stored. A failed result releases the key so the caller can retry. This is the default.
+    /// </summary>
+    SuccessOnly = 0,
+
+    /// <summary>
+    /// Both successful and failed results are stored and replayed.
+    /// </summary>
+    SuccessAndFailure = 1,
+}
+
+/// <summary>
 /// An opaque token that identifies one execution of a key. It is compared by ordinal equality only.
 /// </summary>
 public readonly record struct IdempotencyFence
@@ -58,35 +89,4 @@ public sealed record class IdempotencyExecution
     /// Gets the UTC instant at which the execution lease expires.
     /// </summary>
     public DateTimeOffset LeaseExpiresAtUtc { get; }
-}
-
-/// <summary>
-/// The outcome of a compare-and-set transition (complete, renew or abandon) against the fence of an execution.
-/// </summary>
-public enum IdempotencyTransition
-{
-    /// <summary>The fence matched the current in-progress entry and the transition was applied.</summary>
-    Applied = 0,
-
-    /// <summary>The entry exists but belongs to a different execution, or is no longer in progress.</summary>
-    Superseded = 1,
-
-    /// <summary>No entry exists for the key.</summary>
-    NotFound = 2,
-}
-
-/// <summary>
-/// Selects which operation outcomes are stored for replay.
-/// </summary>
-public enum IdempotencyCompletionPolicy
-{
-    /// <summary>
-    /// Only successful results are stored. A failed result releases the key so the caller can retry. This is the default.
-    /// </summary>
-    SuccessOnly = 0,
-
-    /// <summary>
-    /// Both successful and failed results are stored and replayed.
-    /// </summary>
-    SuccessAndFailure = 1,
 }

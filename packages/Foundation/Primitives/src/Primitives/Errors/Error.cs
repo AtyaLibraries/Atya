@@ -11,13 +11,13 @@ namespace Atya.Foundation.Primitives.Errors;
 /// </summary>
 public sealed record Error
 {
-    private string _code;
-    private string _message;
-
     /// <summary>
     /// Gets the sentinel value representing no error.
     /// </summary>
     public static readonly Error None = new(string.Empty, string.Empty, allowEmpty: true);
+
+    private string _code;
+    private string _message;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Error"/> record.

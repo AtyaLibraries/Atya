@@ -54,11 +54,6 @@ public sealed record class Result<TValue>
     /// <returns><c>Success</c> or <c>Failure(code)</c>.</returns>
     public override string ToString() => IsSuccess ? "Success" : $"Failure({_error!.Code})";
 
-    internal static Result<TValue> CreateSuccess(TValue value) => new(isSuccess: true, value, error: null);
-
-    internal static Result<TValue> CreateFailure(Error error) =>
-        new(isSuccess: false, value: default, error);
-
     /// <summary>
     /// Executes one of two delegates based on the result state.
     /// </summary>
@@ -164,4 +159,9 @@ public sealed record class Result<TValue>
 
         return IsSuccess ? onSuccess(Value) : onFailure(Error);
     }
+
+    internal static Result<TValue> CreateSuccess(TValue value) => new(isSuccess: true, value, error: null);
+
+    internal static Result<TValue> CreateFailure(Error error) =>
+        new(isSuccess: false, value: default, error);
 }

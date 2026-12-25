@@ -74,6 +74,46 @@ public sealed record TraceContextSnapshot
     public string? CorrelationId { get; init; }
 
     /// <summary>
+    /// Captures the current activity context.
+    /// </summary>
+    /// <returns>A snapshot when <see cref="Activity.Current"/> exists; otherwise <see langword="null"/>.</returns>
+    public static TraceContextSnapshot? CaptureCurrent()
+    {
+        var activity = Activity.Current;
+        return activity is null ? null : FromActivity(activity);
+    }
+
+    /// <summary>
+    /// Tries to capture the current trace context.
+    /// </summary>
+    /// <param name="snapshot">The captured snapshot, when available.</param>
+    /// <returns><see langword="true"/> when a current activity exists; otherwise <see langword="false"/>.</returns>
+    public static bool TryCaptureCurrent(out TraceContextSnapshot? snapshot)
+    {
+        snapshot = CaptureCurrent();
+        return snapshot is not null;
+    }
+
+    /// <summary>
+    /// Creates a snapshot from an explicit <see cref="Activity"/>.
+    /// </summary>
+    /// <param name="activity">The activity.</param>
+    /// <returns>A new snapshot instance.</returns>
+    public static TraceContextSnapshot FromActivity(Activity activity)
+    {
+        _ = Guard.AgainstNull(activity);
+
+        var correlationId = activity.GetTagItem(TracingTagNames.CorrelationId)?.ToString();
+
+        return new TraceContextSnapshot(
+            activity.TraceId.ToString(),
+            activity.SpanId.ToString(),
+            activity.IdFormat == ActivityIdFormat.W3C ? activity.Id : null,
+            activity.TraceStateString,
+            correlationId);
+    }
+
+    /// <summary>
     /// Deconstructs the snapshot into its component values.
     /// </summary>
     /// <param name="traceId">Receives the trace id.</param>
@@ -93,27 +133,6 @@ public sealed record TraceContextSnapshot
         traceParent = TraceParent;
         traceState = TraceState;
         correlationId = CorrelationId;
-    }
-
-    /// <summary>
-    /// Captures the current activity context.
-    /// </summary>
-    /// <returns>A snapshot when <see cref="Activity.Current"/> exists; otherwise <see langword="null"/>.</returns>
-    public static TraceContextSnapshot? CaptureCurrent()
-    {
-        var activity = Activity.Current;
-        return activity is null ? null : FromActivity(activity);
-    }
-
-    /// <summary>
-    /// Tries to capture the current trace context.
-    /// </summary>
-    /// <param name="snapshot">The captured snapshot, when available.</param>
-    /// <returns><see langword="true"/> when a current activity exists; otherwise <see langword="false"/>.</returns>
-    public static bool TryCaptureCurrent(out TraceContextSnapshot? snapshot)
-    {
-        snapshot = CaptureCurrent();
-        return snapshot is not null;
     }
 
     /// <summary>
@@ -166,25 +185,6 @@ public sealed record TraceContextSnapshot
         }
 
         return ActivityContext.TryParse(TraceParent, TraceState, out activityContext);
-    }
-
-    /// <summary>
-    /// Creates a snapshot from an explicit <see cref="Activity"/>.
-    /// </summary>
-    /// <param name="activity">The activity.</param>
-    /// <returns>A new snapshot instance.</returns>
-    public static TraceContextSnapshot FromActivity(Activity activity)
-    {
-        _ = Guard.AgainstNull(activity);
-
-        var correlationId = activity.GetTagItem(TracingTagNames.CorrelationId)?.ToString();
-
-        return new TraceContextSnapshot(
-            activity.TraceId.ToString(),
-            activity.SpanId.ToString(),
-            activity.IdFormat == ActivityIdFormat.W3C ? activity.Id : null,
-            activity.TraceStateString,
-            correlationId);
     }
 
     // Only a well-formed W3C traceparent is ever carried; anything else (hierarchical ids, junk) is dropped

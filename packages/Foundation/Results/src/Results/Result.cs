@@ -39,12 +39,6 @@ public sealed record class Result
             : throw new InvalidOperationException("A successful result does not have an error.");
 
     /// <summary>
-    /// Returns a stable, total description of the result that never exposes a success value.
-    /// </summary>
-    /// <returns><c>Success</c> or <c>Failure(code)</c>.</returns>
-    public override string ToString() => IsSuccess ? "Success" : $"Failure({_error!.Code})";
-
-    /// <summary>
     /// Creates a successful result.
     /// </summary>
     /// <returns>A successful result.</returns>
@@ -106,6 +100,12 @@ public sealed record class Result
     /// <returns>A failed typed result.</returns>
     public static Result<TValue> Failure<TValue>(string code, string message, ErrorKind kind = ErrorKind.Failure) =>
         Failure<TValue>(new Error(code, message, kind));
+
+    /// <summary>
+    /// Returns a stable, total description of the result that never exposes a success value.
+    /// </summary>
+    /// <returns><c>Success</c> or <c>Failure(code)</c>.</returns>
+    public override string ToString() => IsSuccess ? "Success" : $"Failure({_error!.Code})";
 
     /// <summary>
     /// Executes one of two delegates based on the result state.

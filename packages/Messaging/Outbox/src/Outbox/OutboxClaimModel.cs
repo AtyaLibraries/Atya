@@ -3,6 +3,21 @@ using Atya.Foundation.Guards;
 namespace Atya.Messaging.Outbox;
 
 /// <summary>
+/// The outcome of a compare-and-set transition against a claim token.
+/// </summary>
+public enum OutboxTransition
+{
+    /// <summary>The token matched the current claim and the transition was applied.</summary>
+    Applied = 0,
+
+    /// <summary>The message exists but is no longer held by this claim (the lease lapsed and another claim took it, or it already finished).</summary>
+    ClaimLost = 1,
+
+    /// <summary>The message does not exist.</summary>
+    NotFound = 2,
+}
+
+/// <summary>
 /// An opaque token that identifies one claim over a batch of outbox messages. It is unique per claim.
 /// </summary>
 public sealed record class OutboxClaimToken
@@ -57,21 +72,6 @@ public sealed record class OutboxFailure
     /// Gets the handle under which the full exception was logged, if any.
     /// </summary>
     public string? Handle { get; }
-}
-
-/// <summary>
-/// The outcome of a compare-and-set transition against a claim token.
-/// </summary>
-public enum OutboxTransition
-{
-    /// <summary>The token matched the current claim and the transition was applied.</summary>
-    Applied = 0,
-
-    /// <summary>The message exists but is no longer held by this claim (the lease lapsed and another claim took it, or it already finished).</summary>
-    ClaimLost = 1,
-
-    /// <summary>The message does not exist.</summary>
-    NotFound = 2,
 }
 
 /// <summary>

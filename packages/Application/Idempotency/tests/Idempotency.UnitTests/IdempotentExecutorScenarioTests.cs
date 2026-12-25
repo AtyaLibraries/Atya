@@ -124,7 +124,10 @@ public sealed class IdempotentExecutorScenarioTests
 
             effects.Should().Be(1);
             results.Count(result => result.IsSuccess).Should().BeGreaterThanOrEqualTo(1);
-            results.Where(result => result.IsFailure).Should().OnlyContain(result => result.Error.Code == IdempotencyErrors.InProgressCode);
+            // A duplicate that arrives after completion replays the success, so the failures may legitimately be none: assert that no
+            // failure carries any code other than "in progress", not that failures exist.
+            results.Should().NotContain(result => result.IsFailure && result.Error.Code != IdempotencyErrors.InProgressCode);
+            results.Where(result => result.IsSuccess).Should().OnlyContain(result => result.Value == "done");
         }
     }
 }

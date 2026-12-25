@@ -5,7 +5,7 @@ Reusable NuGet package for centralized .NET analyzer, StyleCop, and C# style pol
 ## Usage
 
 ```xml
-<PackageReference Include="Atya.Governance.CodeQuality" Version="1.1.0" PrivateAssets="all" />
+<PackageReference Include="Atya.Governance.CodeQuality" Version="1.2.1" PrivateAssets="all" />
 ```
 
 Use the repository `.editorconfig` with the package for formatting/editor behavior. The NuGet package carries the build-time analyzer policy through `buildTransitive`.
